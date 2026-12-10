@@ -1,0 +1,56 @@
+# 单词速记
+
+一个面向四六级 / 考研的背单词 Web App（可打包成 Android App）：词书、卡片学习、拼写测试、选择题、真题例句、词根词缀、词伙搭配、学习统计、账号同步。
+
+React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui，原生壳用 Capacitor。
+
+## 功能
+
+- **词书**：CET-4、CET-6、考研核心 / 考研基础，按词书切换进度
+- **学习**：卡片式逐词学习，认识 / 模糊 / 不认识三档，自动安排复习
+- **拼写测试**：听音 / 看义拼写，逐字母校验
+- **选择题**：四选一词义辨析
+- **单词详情**：释义、真题例句、词根词缀拆解、词伙搭配、近义词 / 词关系、配图
+- **真题例句库**：四六级与考研真题句子，按词反查出现位置
+- **统计**：学习曲线、每日打卡、掌握度分布
+- **一起背**（Together）：同书同进度房间
+- **搜索 / 词表 / 计数清单**：按字母、按书、按掌握度检索
+- 离线可用：数据全在本地，PWA manifest + service worker
+
+## 快速开始
+
+```bash
+npm install
+npm run dev          # 开发服务器
+npm run build        # 生产构建
+npm run build:phone  # 手机版构建（vite.config.mobile.ts）
+npm run typecheck    # tsc 类型检查
+npm run lint         # typecheck + eslint
+```
+
+Android 壳：`npx cap sync android && npx cap open android`（原生工程未入库，见下）。
+
+## 目录
+
+```
+src/
+├── pages/           # 各功能页面（Home/Learn/Book/ChoiceQuiz/SpellingTest/Stats/...）
+├── components/      # UI 组件 + 业务组件
+├── data/            # 词库与语料（cet4/cet6/kaoyan、真题例句、词根词缀、搭配、词关系、配图映射）
+├── hooks/           # 状态与业务 hooks
+└── lib/             # 工具函数（cn、发音等）
+public/              # manifest、图标、service worker
+```
+
+## 这个仓库里没有的东西
+
+体积原因没有入库，本地保留：
+
+- `node_modules/`、`dist/`、`dist-phone/`：依赖与构建产物
+- `public/word-images/`（约 1.5 GB，2644 张）、`public/word-images-512/`（约 253 MB）：单词配图。缺图时界面回落到占位图，功能不受影响
+- `android/`：Capacitor 原生工程与 Gradle 构建缓存
+- `scripts/`：数据整理期的一次性脚本与网页抓取缓存
+
+## 数据来源
+
+词库、真题例句、词根词缀与搭配由项目自行整理；真题原句版权归原考试机构/出版方，仅作个人学习使用。

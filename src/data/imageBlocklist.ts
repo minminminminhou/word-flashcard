@@ -1,0 +1,2 @@
+// 自动体检判定为文字海报/纯色图/比例异常的配图，构建时不再引用
+export const IMAGE_BLOCKLIST = new Set<string>(["accessory","anchor","approximate","arrow","ash","attribute","balance","because","bicycle","bit","bounce","branch","breast","brow","bulk","capacity","chalk","cigarette","clarify","comparative","complete","connect","connection","criminal","curve","definite","diary","differ","directly","drag","essential","fairly","flour","formula","fragment","harden","hook","lack","ladder","moral","scale","batch","bride","black"]);

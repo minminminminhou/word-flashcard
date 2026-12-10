@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 页面切换动画只做位移，不做透明度：内容任何时刻都不会是隐形的 */
+@keyframes pageEnter {
+  from {
+    transform: translateX(16px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
