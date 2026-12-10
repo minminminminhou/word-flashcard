@@ -42,6 +42,11 @@ src/
 public/              # manifest、图标、service worker
 ```
 
+## 真题语料
+
+- `src/data/examData.ts`（CET-4/6 真题题源）、`src/data/examExamplesV2.ts`（4.4 MB 真题例句，按词反查出现位置）、`src/data/kaoyanExamData.ts`（考研真题）、`src/data/kaoyanMeaningFreq.ts`（考研词义频次）
+- `exam_papers/`：2015–2025 四六级真题原文（105 份 md / html），是上面语料的原始来源，便于核对与再抽取
+
 ## 这个仓库里没有的东西
 
 体积原因没有入库，本地保留：
@@ -53,4 +58,4 @@ public/              # manifest、图标、service worker
 
 ## 数据来源
 
-词库、真题例句、词根词缀与搭配由项目自行整理；真题原句版权归原考试机构/出版方，仅作个人学习使用。
+词库、真题例句、词根词缀与搭配由项目自行整理、校对、去重；真题原文与例句版权归原考试机构/出版方，仓库仅作学习用途的整理，不做商业使用。
