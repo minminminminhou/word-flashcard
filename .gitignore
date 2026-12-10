@@ -65,7 +65,6 @@ pnpm-lock.yaml
 
 # 体积过大的本地素材（未入库）
 public/word-images/
-public/word-images-512/
 android/
 scripts/
 

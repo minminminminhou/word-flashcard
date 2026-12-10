@@ -47,12 +47,17 @@ public/              # manifest、图标、service worker
 - `src/data/examData.ts`（CET-4/6 真题题源）、`src/data/examExamplesV2.ts`（4.4 MB 真题例句，按词反查出现位置）、`src/data/kaoyanExamData.ts`（考研真题）、`src/data/kaoyanMeaningFreq.ts`（考研词义频次）
 - `exam_papers/`：2015–2025 四六级真题原文（105 份 md / html），是上面语料的原始来源，便于核对与再抽取
 
+## 配图
+
+`public/word-images-512/` 已入库：5265 张 512px 配图（253 MB），路径规则 `/word-images-512/<单词小写>.jpg`，由 `src/data/wordImages.ts` 映射、`src/data/imageGate.ts` 做相关性闸门（1827 个词被判定配图不相关，直接不显示，不请求文件）。跑起来就有图。
+
+`public/word-images/`（2644 张原图，1.5 GB）是早期高清版，已被 512 版取代，不入库。
+
 ## 这个仓库里没有的东西
 
 体积原因没有入库，本地保留：
 
 - `node_modules/`、`dist/`、`dist-phone/`：依赖与构建产物
-- `public/word-images/`（约 1.5 GB，2644 张）、`public/word-images-512/`（约 253 MB）：单词配图。缺图时界面回落到占位图，功能不受影响
 - `android/`：Capacitor 原生工程与 Gradle 构建缓存
 - `scripts/`：数据整理期的一次性脚本与网页抓取缓存
 
