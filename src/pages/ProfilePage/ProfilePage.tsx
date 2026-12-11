@@ -176,7 +176,7 @@ export default function ProfilePage() {
     { icon: Bell, label: '学习提醒', desc: reminder.enabled ? `已开启（${reminder.time}）` : '未开启', action: () => setSheet('reminder') },
     { icon: theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor, label: '主题模式', desc: themeLabel, action: () => setSheet('theme') },
     { icon: HelpCircle, label: '帮助与反馈', desc: '常见问题与使用帮助', action: () => setSheet('help') },
-    { icon: Info, label: '关于单词速记', desc: '版本 1.24.31', action: () => setSheet('about') },
+    { icon: Info, label: '关于单词速记', desc: '版本 1.24.32', action: () => setSheet('about') },
   ];
 
   return (
@@ -478,7 +478,7 @@ export default function ProfilePage() {
                 词
               </div>
               <p className="font-semibold text-foreground">单词速记</p>
-              <p className="text-xs text-muted-foreground mt-1">版本 1.24.31</p>
+              <p className="text-xs text-muted-foreground mt-1">版本 1.24.32</p>
             </div>
             <div className="space-y-2 text-sm text-foreground/80">
               <p>一款简洁高效的背单词应用，帮助你系统化管理词汇学习。</p>

@@ -17,6 +17,12 @@ React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui，原生壳用 Capaci
 - **搜索 / 词表 / 计数清单**：按字母、按书、按掌握度检索
 - 离线可用：数据全在本地，PWA manifest + service worker
 
+## 下载
+
+- **Android APK（最新 1.24.32，versionCode 234）**：https://github.com/minminminminhou/word-flashcard/releases/latest
+- Web 版：
+pm run build 后把 dist/ 丢任意静态服务器即可，纯前端、无后端
+
 ## 快速开始
 
 ```bash
@@ -49,7 +55,7 @@ public/              # manifest、图标、service worker
 
 ## 配图
 
-`public/word-images-512/` 已入库：5265 张 512px 配图（253 MB），路径规则 `/word-images-512/<单词小写>.jpg`，由 `src/data/wordImages.ts` 映射、`src/data/imageGate.ts` 做相关性闸门（1827 个词被判定配图不相关，直接不显示，不请求文件）。跑起来就有图。
+`public/word-images-512/` 已入库：5179 张 512px 配图（约 249 MB），路径规则 `/word-images-512/<单词小写>.jpg`，由 `src/data/wordImages.ts` 映射、`src/data/imageGate.ts` 做相关性闸门（约 1827 个词被判定配图不相关，直接不显示，不请求文件）。跑起来就有图。`src/data/contentSafety.ts` 是人工逐张复核后的内容安全名单，额外挡住 86 张性暗示/裸露/血腥/尸体/恐怖怪物/灾难/手术类配图，构建时直接不打进包，运行时也不请求。
 
 `public/word-images/`（2644 张原图，1.5 GB）是早期高清版，已被 512 版取代，不入库。
 

@@ -8,6 +8,7 @@ import { KAOYAN_MEANING_FREQ } from './kaoyanMeaningFreq';
 import { EXAM_DATA } from './examData';
 import { WORD_IMAGES } from './wordImages';
 import { IMAGE_HIDDEN } from './imageGate';
+import { CONTENT_HIDDEN } from './contentSafety';
 import { EXAM_EXAMPLES_V2 } from './examExamplesV2';
 import { NEAR_WORDS_V2 } from './nearWordsV2';
 import { WORD_RELATIONS } from './wordRelations';
@@ -163,7 +164,7 @@ function buildWords(bookId: string, raw: RawWord[]): IWord[] {
       frequency: getFrequency(exam.examCount),
       emoji: getEmoji(translation),
       // 只显示能跟释义对上的图；海报文字、乱码字、功能词、人工复核不符的一律不显示
-      image: IMAGE_HIDDEN.has(lower) ? null : (WORD_IMAGES[lower] || WORD_IMAGES[r[0]] || null),
+      image: (IMAGE_HIDDEN.has(lower) || CONTENT_HIDDEN.has(lower)) ? null : (WORD_IMAGES[lower] || WORD_IMAGES[r[0]] || null),
     };
   });
 }
