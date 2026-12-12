@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, SearchX, Clock } from 'lucide-react';
 import { useWordStore } from '@/hooks/useWordStore';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { setJapaneseLevel } from '@/data/japaneseLevel';
 
 const HISTORY_KEY = 'vocabulary-app:search-history';
 
@@ -36,7 +38,7 @@ export default function SearchPage() {
     const matched: typeof allWords = [];
     for (const w of allWords) {
       const key = w.word.toLowerCase();
-      if ((key.includes(q) || w.translation.includes(query.trim())) && !seen.has(key)) {
+      if ((key.includes(q) || w.phonetic.toLowerCase().includes(q) || w.translation.includes(query.trim())) && !seen.has(key)) {
         seen.add(key);
         matched.push(w);
       }
@@ -58,6 +60,7 @@ export default function SearchPage() {
 
   const openWord = (bookId: string, wordId: string, term: string) => {
     saveHistory(term);
+    if (bookId === JP_BOOK_ID) setJapaneseLevel(wordId.split('-')[1]);
     navigate(`/word/${bookId}/${wordId}?from=search&returnTo=${encodeURIComponent('/search')}`);
   };
 
@@ -77,7 +80,7 @@ export default function SearchPage() {
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索英文单词或中文释义"
+              placeholder="搜索单词、假名或中文释义"
               className="w-full pl-9 pr-4 py-2 bg-muted rounded-xl text-sm outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
@@ -137,6 +140,7 @@ export default function SearchPage() {
                   </div>
                   <span className="text-[10px] text-muted-foreground/70 shrink-0">
                     {bookName(w.bookId)}
+                    {w.bookId === JP_BOOK_ID && ` · ${getJPLevel(w.id.split('-')[1]).short}`}
                   </span>
                 </div>
               </div>

@@ -1,9 +1,12 @@
-import { useState, useRef, useMemo, useEffect } from 'react';
+import { useState, useRef, useMemo, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { ArrowLeft, Search, SearchX, Check, Shuffle, ArrowDown, ArrowUp, ChevronDown, Volume2, Star, Eye, EyeOff, Zap } from 'lucide-react';
 import { useWordStore } from '@/hooks/useWordStore';
 import type { IWord } from '@/data/wordPool';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
+import JapaneseLevelBar from '@/components/JapaneseLevelBar';
 import ReviewCountSheet from '@/components/ReviewCountSheet';
 import RapidReview from '@/components/RapidReview';
 import { speakWord } from '@/lib/speak';
@@ -35,7 +38,9 @@ export default function WordListPage() {
   const { bookId = '', type = 'all' } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { getWordsByBook, setReviewCount, passWord } = useWordStore();
+  const { getWordsByBook, setReviewCount, passWord, unpassWord } = useWordStore();
+  const isJapanese = bookId === JP_BOOK_ID;
+  const jpLevel = getJPLevel(useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel));
 
   const allBookWords = getWordsByBook(bookId);
 
@@ -88,7 +93,10 @@ export default function WordListPage() {
     if (search) {
       const q = search.toLowerCase();
       result = result.filter(
-        (w) => w.word.toLowerCase().includes(q) || w.translation.includes(search)
+        (w) =>
+          w.word.toLowerCase().includes(q) ||
+          w.phonetic.toLowerCase().includes(q) ||
+          w.translation.includes(search),
       );
     }
     return result;
@@ -96,8 +104,19 @@ export default function WordListPage() {
 
   const sortedWords = useMemo(() => {
     const arr = [...filteredWords];
-    if (sortMode === 'asc') return arr;
-    if (sortMode === 'desc') return arr.reverse();
+    // 英语按字母序；日语按假名读音（五十音顺序），纯假名词直接用词本身。
+    // 源数据里片假名词的读音列有时是“(イ) pizza”这种词源，不能拿来排序。
+    const jpKey = (w: IWord) => {
+      const kanaOnly = /^[\u3040-\u30ffー〜～]+$/.test(w.word) && !/[\u4e00-\u9fff]/.test(w.word);
+      const raw = kanaOnly ? w.word : (w.phonetic || w.word);
+      return raw.replace(/^[〜～\s]+/, '').replace(/^[（(][^）)]*[）)]\s*/, '') || w.word;
+    };
+    const byWord = (a: IWord, b: IWord) =>
+      isJapanese
+        ? jpKey(a).localeCompare(jpKey(b), 'ja', { sensitivity: 'base' })
+        : a.word.localeCompare(b.word, 'en', { sensitivity: 'base' });
+    if (sortMode === 'asc') return arr.sort(byWord);
+    if (sortMode === 'desc') return arr.sort(byWord).reverse();
     let seed = shuffleSeed || 1;
     const rand = () => {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -108,7 +127,7 @@ export default function WordListPage() {
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
-  }, [filteredWords, sortMode, shuffleSeed]);
+  }, [filteredWords, sortMode, shuffleSeed, isJapanese]);
 
   const startLongPress = (word: IWord, x: number, y: number) => {
     longPressFired.current = false;
@@ -188,6 +207,18 @@ export default function WordListPage() {
     toast.success(`「${word.word}」已标记为已学会`);
   };
 
+  // 速刷页里点“过”：直接标记已学会，速刷队列继续往下走
+  const handleRapidPass = (word: IWord) => {
+    passWord(word.id);
+    toast.success(`「${word.word}」已标记为已学会`);
+  };
+
+  // 速刷页里点斜杠“过”：撤销已掌握，回到未学
+  const handleRapidUnpass = (word: IWord) => {
+    unpassWord(word.id);
+    toast.success(`「${word.word}」已取消过`);
+  };
+
   const handleConfirm = (count: number) => {
     if (selectedWord) {
       setReviewCount(selectedWord.id, count);
@@ -213,7 +244,7 @@ export default function WordListPage() {
   // 筛选/搜索/排序变化时回到第一批
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [type, search, sortMode, shuffleSeed]);
+  }, [type, search, sortMode, shuffleSeed, jpLevel.id]);
 
   // 滚到底部自动加载下一批
   useEffect(() => {
@@ -240,9 +271,18 @@ export default function WordListPage() {
           <button onClick={() => navigate(`/book/${bookId}`, { replace: true })} className="p-2 -ml-2 hover-elevate rounded-lg">
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
-          <h1 className="font-semibold text-base flex-1 text-center">{getTitle(type)}</h1>
+          <h1 className="font-semibold text-base flex-1 text-center">
+            {getTitle(type)}
+            {isJapanese && <span className="ml-1 text-xs font-normal text-muted-foreground">· {jpLevel.short}</span>}
+          </h1>
           <span className="text-xs text-muted-foreground w-9 text-right">{sortedWords.length}</span>
         </div>
+
+        {isJapanese && (
+          <div className="px-4 pb-2">
+            <JapaneseLevelBar />
+          </div>
+        )}
 
         {/* 搜索 + 排序 */}
         <div className="px-4 pb-3 flex gap-2">
@@ -332,21 +372,34 @@ export default function WordListPage() {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          speakWord(word.word);
+                          speakWord(
+                            word.word,
+                            1,
+                            isJapanese ? { lang: 'ja', reading: word.phonetic } : undefined,
+                          );
                         }}
                         className="p-0.5 text-muted-foreground hover:text-primary shrink-0"
                         aria-label="朗读"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
                       </button>
-                      {/* 频率标签 */}
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${
-                        word.frequency === 'high' ? 'bg-red-500/15 text-red-500' :
-                        word.frequency === 'mid' ? 'bg-amber-500/15 text-amber-600' :
-                        'bg-muted text-muted-foreground'
-                      }`}>
-                        {word.frequency === 'high' ? '高频' : word.frequency === 'mid' ? '中频' : word.frequency === 'low' ? '低频' : '未考'}
-                      </span>
+                      {/* 日语显示当前级别，不冒充真题高频/低频 */}
+                      {isJapanese ? (
+                        <span
+                          className="text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 text-white"
+                          style={{ backgroundColor: jpLevel.color }}
+                        >
+                          {jpLevel.short}
+                        </span>
+                      ) : (
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${
+                          word.frequency === 'high' ? 'bg-red-500/15 text-red-500' :
+                          word.frequency === 'mid' ? 'bg-amber-500/15 text-amber-600' :
+                          'bg-muted text-muted-foreground'
+                        }`}>
+                          {word.frequency === 'high' ? '高频' : word.frequency === 'mid' ? '中频' : word.frequency === 'low' ? '低频' : '未考'}
+                        </span>
+                      )}
                       {word.status === 'passed' && (
                         <span className="text-[10px] bg-success/15 text-success px-1.5 py-0.5 rounded font-medium shrink-0 flex items-center gap-0.5">
                           <Check className="w-2.5 h-2.5" />
@@ -430,7 +483,10 @@ export default function WordListPage() {
         open={rapidOpen}
         onClose={() => setRapidOpen(false)}
         words={sortedWords}
-        title={getTitle(type)}
+        title={isJapanese ? `${getTitle(type)} · ${jpLevel.short}` : getTitle(type)}
+        resumeKey={`${bookId}:${type}:${isJapanese ? jpLevel.id : 'en'}:${sortMode}:${sortMode === 'shuffle' ? shuffleSeed : ''}:${search}`}
+        onPass={handleRapidPass}
+        onUnpass={handleRapidUnpass}
       />
 
       <ReviewCountSheet

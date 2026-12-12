@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Volume2, Check, X, Trophy, RefreshCw, ChevronRight } from 'lucide-react';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
 import { useWordStore } from '@/hooks/useWordStore';
 import type { IWord } from '@/data/wordPool';
 import { speakWord } from '@/lib/speak';
@@ -51,11 +53,22 @@ const MODES: { id: Mode; label: string; desc: string }[] = [
   { id: 'audio2meaning', label: '听音选义', desc: '听发音，选中文释义' },
 ];
 
+const JP_MODES: { id: Mode; label: string; desc: string }[] = [
+  { id: 'word2meaning', label: '看词选义', desc: '给日语单词，选中文释义' },
+  { id: 'meaning2word', label: '看义选词', desc: '给中文释义，选日语单词' },
+  { id: 'audio2meaning', label: '听音选义', desc: '听日语假名发音，选中文释义' },
+];
+
 export default function ChoiceQuizPage() {
   const { bookId = 'cet4' } = useParams();
   const navigate = useNavigate();
   const { getWordsByBook, markWrong, answerCorrect } = useWordStore();
   const book = BOOKS.find((b) => b.id === bookId) ?? BOOKS[0];
+  const isJapanese = book.id === JP_BOOK_ID;
+  const jpLevel = getJPLevel(useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel));
+  const modes = isJapanese ? JP_MODES : MODES;
+  const speak = (word: IWord) =>
+    speakWord(word.word, 1, word.bookId === 'japanese' ? { lang: 'ja', reading: word.phonetic } : undefined);
   const words = getWordsByBook(book.id);
   // 已经「过」的词不再出现在选义类题目里（拼写测试里仍然可以出现）
   const quizWords = useMemo(
@@ -85,7 +98,7 @@ export default function ChoiceQuizPage() {
     setWrongWords([]);
     setPhase('playing');
     if (mode === 'audio2meaning' && qs[0]) {
-      setTimeout(() => speakWord(qs[0].word.word), 300);
+      setTimeout(() => speak(qs[0].word), 300);
     }
   };
 
@@ -114,7 +127,7 @@ export default function ChoiceQuizPage() {
     setSelected(null);
     if (mode === 'audio2meaning') {
       const q = questions[nextIndex];
-      if (q) setTimeout(() => speakWord(q.word.word), 250);
+      if (q) setTimeout(() => speak(q.word), 250);
     }
   };
 
@@ -201,7 +214,7 @@ export default function ChoiceQuizPage() {
             <>
               <p className="text-xs text-muted-foreground mb-4">听发音，选出正确释义</p>
               <button
-                onClick={() => speakWord(current.word.word)}
+                onClick={() => speak(current.word)}
                 className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto hover-elevate"
               >
                 <Volume2 className="w-8 h-8 text-primary" />
@@ -211,14 +224,14 @@ export default function ChoiceQuizPage() {
           ) : (
             <>
               <p className="text-xs text-muted-foreground mb-3">
-                {mode === 'word2meaning' ? '选出正确的中文释义' : '选出正确的英文单词'}
+                {mode === 'word2meaning' ? '选出正确的中文释义' : isJapanese ? '选出正确的日语单词' : '选出正确的英文单词'}
               </p>
-              <p className={`font-bold text-foreground ${mode === 'word2meaning' ? 'text-3xl' : 'text-xl leading-relaxed'}`}>
+              <p className={`font-bold text-foreground break-words ${mode === 'word2meaning' ? 'text-3xl' : 'text-xl leading-relaxed'}`}>
                 {current.prompt}
               </p>
               {mode === 'word2meaning' && (
                 <button
-                  onClick={() => speakWord(current.word.word)}
+                  onClick={() => speak(current.word)}
                   className="mt-3 p-1.5 rounded-full bg-muted inline-flex"
                 >
                   <Volume2 className="w-4 h-4 text-primary" />
@@ -287,14 +300,17 @@ export default function ChoiceQuizPage() {
       </div>
 
       <div className="bg-primary/10 rounded-2xl p-4 text-center">
-        <p className="text-sm font-medium text-foreground">{book.name} · 核心词</p>
+        <p className="text-sm font-medium text-foreground">
+          {book.name}
+          {isJapanese ? ` · ${jpLevel.name}` : ' · 核心词'}
+        </p>
         <p className="text-xs text-muted-foreground mt-1">共 {quizWords.length} 词可选，已“过”的词不参与选择题</p>
         <p className="text-xs text-muted-foreground mt-1">选对自动下一题；有剩余次数的减 1 次，没给过次数的直接判“过”</p>
       </div>
 
       <p className="text-sm font-medium mt-6 mb-2">测试模式</p>
       <div className="space-y-2">
-        {MODES.map((m) => (
+        {modes.map((m) => (
           <button
             key={m.id}
             onClick={() => setMode(m.id)}

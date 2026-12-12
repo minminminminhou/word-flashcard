@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import SwipeCards from '@/components/SwipeCards';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, setJapaneseLevel } from '@/data/japaneseLevel';
 import { useWordStore } from '@/hooks/useWordStore';
 import { getRootAffix } from '@/data/rootAffix';
 import { speakWord } from '@/lib/speak';
@@ -29,6 +31,7 @@ const ITEM_H = 44; // 每个数字高度
 const IMAGE_CAPTIONS: Record<string, string> = {
   apparent: '房间里的大象（the elephant in the room）＝ 显而易见',
   advertise: '路边的广告牌（billboard）＝ 做广告',
+  disproportionately: '一大一小两只杯子＝不成比例',
 };
 
 // 词根不是摆着看的：这里给出“词根义 → 字面义 → 为什么落到这个中文释义”的桥。
@@ -86,6 +89,7 @@ function examScopeLabel(bookId: string): string {
   if (bookId === 'cet4') return '四级';
   if (bookId === 'cet6') return '六级';
   if (bookId === 'kaoyan') return '考研';
+  if (bookId === 'japanese') return 'JLPT';
   return '真题';
 }
 
@@ -109,10 +113,11 @@ export default function WordDetailPage() {
 
   const book = BOOKS.find((b) => b.id === bookId);
   const allWords = useMemo(() => getWordsByBook(bookId), [getWordsByBook, bookId]);
+  const globalWords = useMemo(() => getAllWords(), [getAllWords]);
 
   const relationLookup = useMemo(() => {
     const map = new Map<string, RelationEntry>();
-    for (const w of getAllWords()) {
+    for (const w of globalWords) {
       const key = w.word.trim().toLowerCase();
       if (!map.has(key)) map.set(key, { ...w, inBook: true });
     }
@@ -122,7 +127,7 @@ export default function WordDetailPage() {
       if (!map.has(key)) map.set(key, { ...w, inBook: false });
     }
     return map;
-  }, [getAllWords]);
+  }, [globalWords]);
 
   const [relationWord, setRelationWord] = useState<string | null>(null);
   const [relationAnchor, setRelationAnchor] = useState<{
@@ -229,8 +234,18 @@ export default function WordDetailPage() {
     return ordered.length > 0 ? ordered : allWords;
   }, [allWords, listContext]);
 
+  useEffect(() => {
+    if (bookId !== JP_BOOK_ID) return;
+    const level = wordId.split('-')[1];
+    if (level && level !== getJapaneseLevel()) setJapaneseLevel(level);
+  }, [bookId, wordId]);
+
   const currentIndex = activeWords.findIndex((w) => w.id === wordId);
-  const current = activeWords[currentIndex];
+  // 从全局搜索点进其他级别的日语词时，先显示该词，同时把级别切过去；
+  // 否则词书仍停在旧级别，会误报“单词不存在”。
+  const fallbackCurrent =
+    bookId === JP_BOOK_ID ? globalWords.find((w) => w.id === wordId) : undefined;
+  const current = activeWords[currentIndex] ?? fallbackCurrent;
   const currentWordKey = current?.word || '';
   const currentCollocations = current
     ? current.collocations.filter((c) => getCollocationMeaning(current.word, c))
@@ -395,7 +410,14 @@ export default function WordDetailPage() {
     (canDecrease && reviewCountForWheel + selectedNumber <= 0);
 
   const handlePronounce = () => {
-    if (current && !speakWord(current.word)) {
+    if (
+      current &&
+      !speakWord(
+        current.word,
+        1,
+        current.bookId === 'japanese' ? { lang: 'ja', reading: current.phonetic } : undefined,
+      )
+    ) {
       toast.info('当前设备不支持语音朗读，可换用系统浏览器打开');
     }
   };
@@ -684,7 +706,7 @@ export default function WordDetailPage() {
               )}
             </div>
           ) : null}
-          <h1 className="text-4xl font-bold text-foreground">{current.word}</h1>
+          <h1 className="word-headline font-bold text-foreground">{current.word}</h1>
           <div className="flex items-center justify-center gap-2 mt-3">
             <span className="text-muted-foreground text-sm">{current.phonetic}</span>
             <button onClick={handlePronounce} className="p-1.5 rounded-full hover:bg-muted">
@@ -692,15 +714,31 @@ export default function WordDetailPage() {
             </button>
           </div>
           <div className="mt-3 flex items-center justify-center gap-2 flex-wrap">
-            {/* 频率标签 */}
-            <span className={`inline-flex items-center text-xs px-3 py-1 rounded-full font-medium ${
-              current.frequency === 'high' ? 'bg-red-500/15 text-red-500' :
-              current.frequency === 'mid' ? 'bg-amber-500/15 text-amber-600' :
-              'bg-muted text-muted-foreground'
-            }`}>
-              {current.frequency === 'high' ? '高频词' : current.frequency === 'mid' ? '中频词' : current.frequency === 'low' ? '低频词' : '未考'}
-              {current.examCount > 0 && ` · ${examScopeLabel(current.bookId)}真题${current.examCount}次`}
-            </span>
+            {/* 频率标签：日语改成当前级别，不冒充真题高频/低频 */}
+            {current.bookId === JP_BOOK_ID ? (
+              <>
+                <span
+                  className="inline-flex items-center text-xs px-3 py-1 rounded-full font-medium text-white"
+                  style={{ backgroundColor: getJPLevel(current.id.split('-')[1]).color }}
+                >
+                  {getJPLevel(current.id.split('-')[1]).name}
+                </span>
+                {current.examCount > 0 && (
+                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full font-medium bg-muted text-muted-foreground">
+                    JLPT 真题 {current.examCount} 套
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className={`inline-flex items-center text-xs px-3 py-1 rounded-full font-medium ${
+                current.frequency === 'high' ? 'bg-red-500/15 text-red-500' :
+                current.frequency === 'mid' ? 'bg-amber-500/15 text-amber-600' :
+                'bg-muted text-muted-foreground'
+              }`}>
+                {current.frequency === 'high' ? '高频词' : current.frequency === 'mid' ? '中频词' : current.frequency === 'low' ? '低频词' : '未考'}
+                {current.examCount > 0 && ` · ${examScopeLabel(current.bookId)}真题${current.examCount}次`}
+              </span>
+            )}
             {current.status === 'passed' ? (
               <span className="inline-flex items-center gap-1 text-xs bg-success/15 text-success px-3 py-1 rounded-full font-medium">
                 过
@@ -903,7 +941,9 @@ export default function WordDetailPage() {
             icon={<FileText className="w-4 h-4" />}
             title={current.bookId === 'kaoyan'
               ? `真题记录（2016—2026 考研英语 ${current.examCount} 次）`
-              : `真题记录（近十年${examScopeLabel(current.bookId)}阅读 ${current.examCount} 次）`}
+              : current.bookId === JP_BOOK_ID
+                ? `真题记录（JLPT ${getJPLevel(current.id.split('-')[1]).short} 真题 ${current.examCount} 套）`
+                : `真题记录（近十年${examScopeLabel(current.bookId)}阅读 ${current.examCount} 次）`}
           >
             {sortedExamExamples.length > 0 ? (
               sortedExamExamples.length > 1 ? (
@@ -916,13 +956,13 @@ export default function WordDetailPage() {
                 >
                   {sortedExamExamples.map((ex, i) => (
                     <div key={i} className="h-full bg-muted/45 rounded-xl p-3.5 border border-border/60">
-                      <ExamExampleCard ex={ex} />
+                      <ExamExampleCard ex={ex} hideMissingTranslation={current.bookId === JP_BOOK_ID} />
                     </div>
                   ))}
                 </SwipeCards>
               ) : (
                 <div className="bg-muted/30 rounded-xl p-3.5 border border-border/60">
-                  <ExamExampleCard ex={sortedExamExamples[0]} />
+                  <ExamExampleCard ex={sortedExamExamples[0]} hideMissingTranslation={current.bookId === JP_BOOK_ID} />
                 </div>
               )
             ) : (
@@ -981,7 +1021,15 @@ export default function WordDetailPage() {
               <div className="flex items-center gap-1 shrink-0">
                 {(relationEntry || relationFallback) && (
                   <button
-                    onClick={() => speakWord(relationEntry?.word || relationFallback?.word || relationWord || '')}
+                    onClick={() =>
+                      speakWord(
+                        relationEntry?.word || relationFallback?.word || relationWord || '',
+                        1,
+                        current?.bookId === 'japanese'
+                          ? { lang: 'ja', reading: relationEntry?.phonetic || relationFallback?.phonetic }
+                          : undefined,
+                      )
+                    }
                     className="p-1.5 rounded-full bg-muted hover-elevate"
                     title="朗读"
                   >
@@ -1002,7 +1050,7 @@ export default function WordDetailPage() {
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {relationEntry.examCount > 0 && (
                     <span className="text-[10px] bg-muted text-muted-foreground px-2 py-0.5 rounded">
-                      {examScopeLabel(relationEntry.bookId)}真题 {relationEntry.examCount} 次
+                      {examScopeLabel(relationEntry.bookId)}真题 {relationEntry.examCount} {relationEntry.bookId === 'japanese' ? '套' : '次'}
                     </span>
                   )}
                   {relationEntry.status === 'passed' && (
@@ -1199,7 +1247,7 @@ function cleanDictMeaning(value: string): string {
     .trim();
 }
 
-function ExamExampleCard({ ex }: { ex: { source?: string; sentence: string; translation: string; meaning: string } }) {
+function ExamExampleCard({ ex, hideMissingTranslation = false }: { ex: { source?: string; sentence: string; translation: string; meaning: string }; hideMissingTranslation?: boolean }) {
   return (
     <>
       {ex.source && <p className="text-[10px] text-muted-foreground/70 mb-1">{ex.source}</p>}
@@ -1208,7 +1256,7 @@ function ExamExampleCard({ ex }: { ex: { source?: string; sentence: string; tran
       </p>
       {ex.translation ? (
         <p className="text-xs text-muted-foreground mt-1.5 break-words">{ex.translation}</p>
-      ) : (
+      ) : hideMissingTranslation ? null : (
         <p className="text-xs text-muted-foreground/60 mt-1.5">这句暂缺译文</p>
       )}
       {ex.meaning ? (

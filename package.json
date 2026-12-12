@@ -1,6 +1,6 @@
 {
-  "name": "word-flashcard",
-  "version": "1.24.31",
+  "name": "miaoda-react-standard-webapp-app",
+  "version": "1.24.44",
   "private": true,
   "type": "module",
   "scripts": {
@@ -95,6 +95,13 @@
     "typescript": "~5.9",
     "typescript-eslint": "^8",
     "vite": "^8"
-  },
-  "description": "四六级 / 考研背单词 Web App：词书、卡片学习、拼写测试、选择题、真题例句、词根词缀、学习统计"
+  }
 }
+
+
+
+
+
+
+
+

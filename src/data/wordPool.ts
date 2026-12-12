@@ -9,6 +9,7 @@ import { EXAM_DATA } from './examData';
 import { WORD_IMAGES } from './wordImages';
 import { IMAGE_HIDDEN } from './imageGate';
 import { CONTENT_HIDDEN } from './contentSafety';
+import { SAFE_OVERRIDE } from './safeOverride';
 import { EXAM_EXAMPLES_V2 } from './examExamplesV2';
 import { NEAR_WORDS_V2 } from './nearWordsV2';
 import { WORD_RELATIONS } from './wordRelations';
@@ -18,12 +19,17 @@ import { WORD_COLLOCATIONS_V3 } from './wordCollocationsV3';
 import { OFFLINE_MEANING } from './offlineMeaning';
 import { relationKeys } from '@/lib/glossary';
 import { cleanMeaningText, cleanMeaningFrequencyMap } from './meaningClean';
+import { JP_VOCAB_BY_LEVEL, type JPRawWord } from './japaneseWords';
+import { JP_KANA_RAW } from './japaneseKana';
+import { getJapaneseImage } from './japaneseImages';
+import { JP_EXAM_DATA } from './japaneseExamData';
 
 export interface ExamExample {
   sentence: string;
   translation: string;
   meaning: string;
   source?: string;
+  url?: string;
 }
 
 export interface IWord {
@@ -55,7 +61,13 @@ export interface IWord {
   image: string | null;
 }
 
-type RawWord = [string, string, string, string, string];
+type RawWord = [string, string, string, string, string, string?];
+
+interface BuildOptions {
+  idPrefix?: string;
+  japanese?: boolean;
+  japaneseLevel?: string;
+}
 
 // 能给出中文释义的词：本地词书 + 离线词典补充 + 关系词离线释义表。
 // 关系词（近义/反义/形近）只保留能查到释义的，避免点开是“暂无释义”。
@@ -124,21 +136,34 @@ function getFrequency(examCount: number): 'high' | 'mid' | 'low' | 'none' {
   return 'none';
 }
 
-function buildWords(bookId: string, raw: RawWord[]): IWord[] {
+const EMPTY_EXAM = {
+  examCount: 0,
+  examExamples: [] as ExamExample[],
+  meaningFrequencies: {} as { [meaning: string]: number },
+};
+
+function buildWords(bookId: string, raw: RawWord[], options: BuildOptions = {}): IWord[] {
+  const { idPrefix = bookId, japanese = false, japaneseLevel } = options;
   return raw.map((r, i) => {
     const key = `${bookId}:${r[0]}`;
     const lower = r[0].toLowerCase();
-    const exam = bookId === 'kaoyan'
-      ? (KAOYAN_EXAM_DATA[lower] || { examCount: 0, examExamples: [], meaningFrequencies: {} })
-      : (EXAM_DATA[key] || { examCount: 0, examExamples: [], meaningFrequencies: {} });
-    const rawMeaningFrequencies = bookId === 'kaoyan'
-      ? (KAOYAN_MEANING_FREQ[lower] || exam.meaningFrequencies || {})
-      : exam.meaningFrequencies;
+    const jpExam = japanese && japaneseLevel ? JP_EXAM_DATA[`${japaneseLevel}:${r[0]}`] : undefined;
+    const exam = japanese
+      ? (jpExam || EMPTY_EXAM)
+      : bookId === 'kaoyan'
+        ? (KAOYAN_EXAM_DATA[lower] || EMPTY_EXAM)
+        : (EXAM_DATA[key] || EMPTY_EXAM);
+    const examMeaningFrequencies = (exam as { meaningFrequencies?: { [meaning: string]: number } }).meaningFrequencies;
+    const rawMeaningFrequencies = japanese
+      ? {}
+      : bookId === 'kaoyan'
+        ? (KAOYAN_MEANING_FREQ[lower] || examMeaningFrequencies || {})
+        : examMeaningFrequencies;
     const meaningFrequencies = cleanMeaningFrequencyMap(rawMeaningFrequencies);
-    const v2Examples = bookId === 'kaoyan' ? [] : (EXAM_EXAMPLES_V2[key] || []);
+    const v2Examples = japanese || bookId === 'kaoyan' ? [] : (EXAM_EXAMPLES_V2[key] || []);
     const translation = cleanMeaningText(r[2]);
     return {
-      id: `${bookId}-${i}`,
+      id: `${idPrefix}-${i}`,
       bookId,
       word: r[0],
       phonetic: r[1],
@@ -156,15 +181,20 @@ function buildWords(bookId: string, raw: RawWord[]): IWord[] {
       wrongCount: 0,
       examCount: exam.examCount,
       examExamples: exam.examExamples.length > 0 ? exam.examExamples : v2Examples,
-      nearWords: keepMeaning(NEAR_WORDS_V2[lower] || NEAR_WORDS_V2[r[0]] || []),
-      synonyms: keepMeaning((WORD_RELATIONS_V3[lower]?.s || WORD_RELATIONS[lower]?.s) as string[] | undefined),
-      antonyms: keepMeaning((WORD_RELATIONS_V3[lower]?.a || WORD_RELATIONS[lower]?.a) as string[] | undefined),
-      collocations: WORD_COLLOCATIONS_V3[lower] || WORD_COLLOCATIONS[lower] || WORD_COLLOCATIONS[r[0]] || [],
+      nearWords: japanese ? [] : keepMeaning(NEAR_WORDS_V2[lower] || NEAR_WORDS_V2[r[0]] || []),
+      synonyms: japanese ? [] : keepMeaning((WORD_RELATIONS_V3[lower]?.s || WORD_RELATIONS[lower]?.s) as string[] | undefined),
+      antonyms: japanese ? [] : keepMeaning((WORD_RELATIONS_V3[lower]?.a || WORD_RELATIONS[lower]?.a) as string[] | undefined),
+      collocations: japanese ? [] : (WORD_COLLOCATIONS_V3[lower] || WORD_COLLOCATIONS[lower] || WORD_COLLOCATIONS[r[0]] || []),
       meaningFrequencies: meaningFrequencies,
       frequency: getFrequency(exam.examCount),
       emoji: getEmoji(translation),
-      // 只显示能跟释义对上的图；海报文字、乱码字、功能词、人工复核不符的一律不显示
-      image: (IMAGE_HIDDEN.has(lower) || CONTENT_HIDDEN.has(lower)) ? null : (WORD_IMAGES[lower] || WORD_IMAGES[r[0]] || null),
+      // 日语优先复用英语词库已审核过的图；没有合适的就不显示。
+      // 英语仍走原来的三重闸门：自动相关性、内容安全、人工放行。
+      image: japanese
+        ? getJapaneseImage(r[0], translation)
+        : (((IMAGE_HIDDEN.has(lower) && !SAFE_OVERRIDE.has(lower)) || CONTENT_HIDDEN.has(lower)))
+          ? null
+          : (WORD_IMAGES[lower] || WORD_IMAGES[r[0]] || null),
     };
   });
 }
@@ -182,8 +212,13 @@ const KAOYAN_RAW: RawWord[] = KAOYAN_WORD_ORDER.map((word) => {
   return CET_RAW_BY_LOWER.get(key) || KAOYAN_ONLY_MAP.get(key) || [key, '', '', '', ''];
 });
 
-export const CET4_WORDS = buildWords('cet4', CET4_RAW);
-export const CET6_WORDS = buildWords('cet6', CET6_RAW);
+// 按字母排列显示与学习顺序。CET6 词表后段有一批追加词（zone/zoo/zoom 之后
+// 又接了 exotic、accomplish 等），不排序时"顺序"模式会从 z 跳回 e。
+const byWordAlphabet = (a: { word: string }, b: { word: string }) =>
+  a.word.localeCompare(b.word, 'en', { sensitivity: 'base' });
+
+export const CET4_WORDS = buildWords('cet4', CET4_RAW).sort(byWordAlphabet);
+export const CET6_WORDS = buildWords('cet6', CET6_RAW).sort(byWordAlphabet);
 const KAOYAN_ALL_WORDS = buildWords('kaoyan', KAOYAN_RAW);
 export const KAOYAN_HIDDEN_WORDS = KAOYAN_ALL_WORDS.filter((w) =>
   KAOYAN_BASIC_WORDS.has(w.word.toLowerCase()),
@@ -194,11 +229,33 @@ export const KAOYAN_WORDS = KAOYAN_ALL_WORDS
   // 按字母排列显示与学习顺序，避免“顺序”模式实际是原始频率表的杂乱顺序
   .sort((a, b) => a.word.localeCompare(b.word, 'en', { sensitivity: 'base' }));
 
-export const ALL_WORDS: IWord[] = [...CET4_WORDS, ...CET6_WORDS, ...KAOYAN_WORDS];
+const JP_RAW_BY_LEVEL: { [level: string]: JPRawWord[] } = {
+  intro: JP_KANA_RAW,
+  ...JP_VOCAB_BY_LEVEL,
+};
 
-export function buildWordsForBook(bookId: string): IWord[] {
+const japaneseWordsByLevel: { [level: string]: IWord[] } = {};
+for (const level of ['intro', 'n5', 'n4', 'n3', 'n2', 'n1']) {
+  japaneseWordsByLevel[level] = buildWords('japanese', JP_RAW_BY_LEVEL[level] || [], {
+    idPrefix: `japanese-${level}`,
+    japanese: true,
+    japaneseLevel: level,
+  });
+}
+export const JAPANESE_WORDS_BY_LEVEL = japaneseWordsByLevel;
+export const JAPANESE_ALL_WORDS: IWord[] = Object.values(japaneseWordsByLevel).flat();
+
+export const ALL_WORDS: IWord[] = [
+  ...CET4_WORDS,
+  ...CET6_WORDS,
+  ...KAOYAN_WORDS,
+  ...JAPANESE_ALL_WORDS,
+];
+
+export function buildWordsForBook(bookId: string, japaneseLevel = 'intro'): IWord[] {
   if (bookId === 'cet4') return CET4_WORDS;
   if (bookId === 'cet6') return CET6_WORDS;
   if (bookId === 'kaoyan') return KAOYAN_WORDS;
+  if (bookId === 'japanese') return JAPANESE_WORDS_BY_LEVEL[japaneseLevel] || JAPANESE_WORDS_BY_LEVEL.intro || [];
   return [];
 }

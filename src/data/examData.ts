@@ -1,10 +1,12 @@
 // 真题数据层：存储每个单词在近十年四六级真题阅读正文中的出现次数、例句、来源
 // key 格式: "cet4:word" 或 "cet6:word"
 //
-// 数据口径（2026-11-17 重建）：
-// - 语料：2015-2026 四六级真题 102 套（四级 62 套 + 六级 40 套）的阅读正文
+// 数据口径（2026-12-12 增补）：
+// - 语料：2015-2026 四六级真题 105 套（四级 63 套 + 六级 42 套）的阅读正文
 //   （Section A 选词填空正文、Section B 长篇阅读、Section C 仔细阅读），
 //   已剔除题目、选项、答题指令、词库和听力题干。
+// - 本轮新增 2024-12 四级第 3 套、2024-12 六级第 3 套、2023-12 六级第 3 套；
+//   2026-12 笔试在 2026-12-12 上午/下午开考，考前没有可核对正文，未把预测页当真题入库。
 // - examCount：该词在对应级别阅读正文中的原始词次，统计精确词形与规则屈折形式
 //   （复数、-ed、-ing、比较级等）；不把派生词（如 according 之于 accord）算到词头。
 // - examExamples：只保留能在原文中逐字定位、且句中确实出现该词的例句；
@@ -12,7 +14,7 @@
 // - meaningFrequencies：旧数据把“该词全部次数”复制给单个释义，属于虚标；
 //   本版不再生成不可靠的逐释义频次，统一留空，UI 不显示释义频次角标。
 //
-// 本文件由 _generate_exam_data.py 生成，请勿手工改数。
+// 本文件由 scripts/exam_audit/_apply_exam_additions.py 在 2026-12-12 增量更新，请勿手工改数。
 
 export interface ExamEntry {
   examCount: number;
@@ -32,7 +34,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:able': {
-    examCount: 70,
+    examCount: 71,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -134,7 +136,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:accident': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -202,7 +204,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:achieve': {
-    examCount: 44,
+    examCount: 47,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -237,12 +239,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:action': {
-    examCount: 41,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:active': {
-    examCount: 16,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -269,7 +271,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:actually': {
-    examCount: 62,
+    examCount: 68,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -308,7 +310,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:additional': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [
       { sentence: 'An additional bonus is when the winners see their design on sale in the spring of the following year.', translation: '额外的好处是，获奖者能在第二年春天看到自己的设计在售。', meaning: 'adj. 附加的，额外的', source: '2025年6月四级第1套' }
     ],
@@ -497,7 +499,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:age': {
-    examCount: 146,
+    examCount: 147,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -529,12 +531,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:agree': {
-    examCount: 28,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:agreement': {
-    examCount: 4,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -620,7 +622,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:allow': {
-    examCount: 55,
+    examCount: 57,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -655,7 +657,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:although': {
-    examCount: 37,
+    examCount: 38,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -704,7 +706,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:among': {
-    examCount: 62,
+    examCount: 63,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -778,7 +780,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:annoy': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -812,7 +814,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:anything': {
-    examCount: 34,
+    examCount: 35,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -866,7 +868,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:appearance': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -900,7 +902,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:apply': {
-    examCount: 27,
+    examCount: 28,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -1026,7 +1028,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:article': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [
       { sentence: 'To do this, researchers had students read an article on the food industry.', translation: '为此，研究人员让学生阅读一篇关于食品工业的文章。', meaning: 'n. 文章，论文', source: '2025年12月四级第2套' }
     ],
@@ -1128,7 +1130,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:assume': {
-    examCount: 17,
+    examCount: 19,
     examExamples: [
       { sentence: 'So, it might be fair to assume that babies have tons of dreams.', translation: '因此，假设婴儿有大量梦境可能是合理的。', meaning: 'v. 假定，假设', source: '2025年12月四级第2套' }
     ],
@@ -1329,7 +1331,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:avoid': {
-    examCount: 45,
+    examCount: 46,
     examExamples: [
       { sentence: 'But research shows that, when it comes to actually making a selection from all of these choices, people can become confused and avoid making a decision altogether.', translation: '但研究表明，当真正要做出选择时，人们会变得困惑，并完全避免做出决定。', meaning: 'v. 避免，避开', source: '2025年12月四级第1套' }
     ],
@@ -1516,12 +1518,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:because': {
-    examCount: 183,
+    examCount: 186,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:become': {
-    examCount: 177,
+    examCount: 179,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -1560,17 +1562,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:behind': {
-    examCount: 34,
+    examCount: 35,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:belief': {
-    examCount: 48,
+    examCount: 49,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:believe': {
-    examCount: 85,
+    examCount: 86,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -1620,7 +1622,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:best': {
-    examCount: 70,
+    examCount: 74,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -1635,7 +1637,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:beyond': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2054,7 +2056,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:business': {
-    examCount: 95,
+    examCount: 99,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2189,7 +2191,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:car': {
-    examCount: 108,
+    examCount: 111,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2251,7 +2253,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:case': {
-    examCount: 45,
+    examCount: 50,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2285,7 +2287,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:cause': {
-    examCount: 81,
+    examCount: 83,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2408,7 +2410,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:challenge': {
-    examCount: 44,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2447,7 +2449,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:characteristic': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2560,7 +2562,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:choice': {
-    examCount: 94,
+    examCount: 95,
     examExamples: [
       { sentence: 'This means that the experience of wearing something affects our attitudes and our choice of behavior.', translation: '穿着某物的体验会影响我们的态度和行为选择。', meaning: 'n. 选择', source: '2025年6月四级第2套' }
     ],
@@ -2574,7 +2576,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:choose': {
-    examCount: 44,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -2640,7 +2642,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:claim': {
-    examCount: 25,
+    examCount: 26,
     examExamples: [
       { sentence: 'Those that believed they fell claimed that the capitalists squeezed every ounce of surplus they could from the working class.', translation: '那些认为生活水平下降的人声称，资本家从工人阶级身上榨取了他们所能榨取的每一分剩余价值。', meaning: 'v. 声称，主张', source: '2026年6月四级第1套' }
     ],
@@ -2772,7 +2774,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:collect': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'In 2013, researchers analysed the health data of 100,000 people collected between 1986 and 2009 and found that fruit juice consumption was linked with increased risk of type 2 diabetes.', translation: '研究人员分析了1986至2009年间收集的10万人健康数据。', meaning: 'v. 收集，采集', source: '2025年6月四级第2套' }
     ],
@@ -3082,7 +3084,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:concern': {
-    examCount: 46,
+    examCount: 48,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3116,7 +3118,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:condition': {
-    examCount: 38,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3182,7 +3184,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:confusion': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3254,7 +3256,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:consider': {
-    examCount: 63,
+    examCount: 67,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3392,7 +3394,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:continual': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3407,7 +3409,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:continuous': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3431,7 +3433,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:contribute': {
-    examCount: 38,
+    examCount: 39,
     examExamples: [
       { sentence: 'E) Aside from the link to type 2 diabetes, many studies agree that fruit juice is harmful if it contributes to an excess in calories.', translation: '许多研究一致认为，如果果汁导致卡路里过量，它是有害的。', meaning: '促成', source: '2025年6月四级第2套' }
     ],
@@ -3628,7 +3630,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:couple': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3638,7 +3640,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:course': {
-    examCount: 61,
+    examCount: 66,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3678,7 +3680,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:create': {
-    examCount: 82,
+    examCount: 84,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -3724,7 +3726,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:criminal': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'He had a gift for creating stories that consisted of deceit, robbery, murder, corruption, and other criminal offences with incredible plot twists in the storyline.', translation: '他有创作故事天赋，故事由欺骗、抢劫、谋杀和其他刑事犯罪组成。', meaning: 'adj. 犯罪的，刑事的', source: '2025年6月四级第2套' }
     ],
@@ -3888,7 +3890,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:customer': {
-    examCount: 28,
+    examCount: 29,
     examExamples: [
       { sentence: 'The majority of her customers drive, with many coming from nearby towns.', translation: '她的大多数顾客开车来，许多来自附近城镇。', meaning: 'n. 顾客', source: '2025年12月四级第1套' }
     ],
@@ -3944,7 +3946,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:data': {
-    examCount: 51,
+    examCount: 52,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -4047,12 +4049,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:decide': {
-    examCount: 36,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:decision': {
-    examCount: 59,
+    examCount: 60,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -4114,7 +4116,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:define': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'In an effort to solve this controversy, historians have attempted to define exactly what "standard of living" means.', translation: '为了解决这一争议，历史学家试图准确定义"生活水平"的含义。', meaning: 'v. 定义，界定', source: '2026年6月四级第1套' }
     ],
@@ -4150,7 +4152,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:delay': {
-    examCount: 15,
+    examCount: 16,
     examExamples: [
       { sentence: 'In addition to people being healthier and living much longer, economists say that a combination of financial considerations such as years of slow rise in real wages and a shift away from traditional pensions in the private sector are some of the reasons people delay retirement.', translation: '实际工资增长和养老金转变等因素是人们推迟退休的原因。', meaning: 'v./n. 延迟，推迟', source: '2025年12月四级第1套' }
     ],
@@ -4179,7 +4181,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:deliver': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [
       { sentence: 'However, there are people who are permanently plagued by a massive amount of self-doubt despite delivering a good performance.', translation: '有些人尽管表现出色，却长期被大量自我怀疑困扰。', meaning: 'v. 递送，交付', source: '2026年6月四级第2套' }
     ],
@@ -4330,7 +4332,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:desire': {
-    examCount: 30,
+    examCount: 31,
     examExamples: [
       { sentence: 'He credits his success to his family, his strong desire to run his own business- and \'a damn good company in Iceland that made a damn good game\'.', translation: '他把成功归功于经营自己企业的强烈愿望。', meaning: 'n./v. 渴望，欲望', source: '2025年12月四级第2套' }
     ],
@@ -4371,7 +4373,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:detail': {
-    examCount: 24,
+    examCount: 25,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -4408,7 +4410,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:determine': {
-    examCount: 27,
+    examCount: 29,
     examExamples: [
       { sentence: 'More research is needed to determine the best times to administer treatments for different diseases.', translation: '需要更多研究确定治疗不同疾病的最佳时间。', meaning: 'v. 决定，确定', source: '2025年12月四级第1套' }
     ],
@@ -4422,7 +4424,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:develop': {
-    examCount: 87,
+    examCount: 88,
     examExamples: [
       { sentence: 'Designed by a group of six Year 9 and Year 10 boys from Finchley Catholic High School, the toy was the winning entry in the museum\'s 2015 Design Ventura competition, which brings the business of design to life for students aged 13 to 16 by challenging them to develop a new creative, sustainable and commercially feasible product for the Design Museum shop and attracts hundreds of entries nationwide.', translation: '设计文图拉大赛挑战学生开发有创意、可持续且商业可行的产品。', meaning: 'v. 发展，开发', source: '2025年6月四级第1套' }
     ],
@@ -4506,7 +4508,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:difference': {
-    examCount: 46,
+    examCount: 51,
     examExamples: [
       { sentence: 'From a nutrition point of view, there is no difference between organic and traditionally grown products.', translation: '从营养角度来看，有机产品和传统种植产品没有区别。', meaning: 'n. 差别，差异', source: '2026年6月四级第1套' }
     ],
@@ -4574,7 +4576,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:direct': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'Therefore, patients are directed to take most drugs during the morning or evening primarily to ensure compliance.', translation: '患者被要求主要在早晨或晚上服药，以确保依从性。', meaning: 'v. 指导，指挥', source: '2025年12月四级第1套' }
     ],
@@ -4633,7 +4635,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:disaster': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -4665,7 +4667,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:discover': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'It was first discovered by East Polynesians about 700 years ago and the Maori name for the island is Aotea.', translation: '它大约在700年前被东波利尼西亚人首次发现，该岛的毛利名字是Aotea。', meaning: 'v. 发现', source: '2026年6月四级第1套' }
     ],
@@ -4777,7 +4779,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:distract': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: '"In face-to-face interviews, they\'re not as noticeable, because there are other things like your hair, suit, or body language to distract people." But in a phone interview, the only thing you have to go on is what you say and how you say it.', translation: '电话面试中，唯一能依靠的是你说什么和怎么说。', meaning: 'v. 分散注意力', source: '2026年6月四级第3套' }
     ],
@@ -4936,7 +4938,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:dozen': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -4963,7 +4965,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:dream': {
-    examCount: 32,
+    examCount: 34,
     examExamples: [
       { sentence: 'In a way, Duckworth is giving new hope to people who have shut the doors on their dreams.', translation: 'Duckworth给对梦想关闭大门的人带来新希望。', meaning: 'n./v. 梦，梦想', source: '2025年6月四级第1套' }
     ],
@@ -4975,7 +4977,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:driver': {
-    examCount: 20,
+    examCount: 29,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -5425,7 +5427,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:energy': {
-    examCount: 35,
+    examCount: 37,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -5470,7 +5472,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:ensure': {
-    examCount: 25,
+    examCount: 27,
     examExamples: [
       { sentence: 'Therefore, patients are directed to take most drugs during the morning or evening primarily to ensure compliance.', translation: '患者被要求主要在早晨或晚上服药，以确保依从性。', meaning: 'v. 确保，保证', source: '2025年12月四级第1套' }
     ],
@@ -5623,7 +5625,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:error': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -5698,7 +5700,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:even': {
-    examCount: 216,
+    examCount: 222,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -5727,7 +5729,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:everyone': {
-    examCount: 26,
+    examCount: 27,
     examExamples: [
       { sentence: 'And it\'s easy to forget that employers, like everyone else, are under time pressure and are just trying to solve problems.', translation: '人们很容易忘记雇主和其他人一样面临时间压力。', meaning: 'pron. 每个人', source: '2025年12月四级第3套' }
     ],
@@ -5744,7 +5746,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:evidence': {
-    examCount: 26,
+    examCount: 28,
     examExamples: [
       { sentence: 'Some evidence points to humans being born cooperative.', translation: '一些证据表明人类天生具有合作性。', meaning: 'n. 证据，证明', source: '2026年6月四级第1套' }
     ],
@@ -5807,7 +5809,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:example': {
-    examCount: 81,
+    examCount: 83,
     examExamples: [
       { sentence: 'In these twin studies, identical and non-identical twins are asked, for example, to split a sum of money with a peer.', translation: '在这些双胞胎研究中，同卵和异卵双胞胎被要求，例如，与同伴分一笔钱。', meaning: 'n. 例子，实例', source: '2026年6月四级第1套' }
     ],
@@ -5896,7 +5898,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:executive': {
-    examCount: 18,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6020,7 +6022,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:explain': {
-    examCount: 38,
+    examCount: 39,
     examExamples: [
       { sentence: '"It\'s odd but when the light readings were done," said Hilde, explaining how the island was awarded its special status, "they found there was more light pollution on the northern side coming from Fiji, which is about 3,000 km away, than Auckland to the south.', translation: 'Hilde解释说该岛是如何获得特殊地位的，他们发现北侧来自斐济的光污染比南侧来自奥克兰的还要多。', meaning: 'v. 解释，说明', source: '2026年6月四级第1套' }
     ],
@@ -6069,7 +6071,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:express': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6096,7 +6098,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:extent': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6132,7 +6134,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:extremely': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6157,12 +6159,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:fact': {
-    examCount: 43,
+    examCount: 44,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:factor': {
-    examCount: 46,
+    examCount: 47,
     examExamples: [
       { sentence: 'The use of animal waste in organic agriculture can also be a factor in the spread of bacteria like E.', translation: '在有机农业中使用动物粪便也可能是大肠杆菌等细菌传播的一个因素。', meaning: 'n. 因素，要素', source: '2026年6月四级第1套' }
     ],
@@ -6196,7 +6198,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:failure': {
-    examCount: 23,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6311,7 +6313,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:fatigue': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6467,7 +6469,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:figure': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6535,7 +6537,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:fit': {
-    examCount: 30,
+    examCount: 31,
     examExamples: [
       { sentence: 'Hiring managers admit they are reluctant to hire those over 40 or 45, arguing they probably won\'t be a good "fit," their experience won\'t be relevant to the workplace, and they\'ll be unable or unwilling to learn new skills.', translation: '招聘经理不愿聘用40岁以上者，认为他们可能不太"合适"。', meaning: 'adj. 健康的 v. 适合', source: '2025年12月四级第3套' }
     ],
@@ -6601,7 +6603,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:flexible': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6658,7 +6660,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:focus': {
-    examCount: 64,
+    examCount: 67,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6717,7 +6719,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:foreign': {
-    examCount: 3,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6754,7 +6756,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:form': {
-    examCount: 51,
+    examCount: 54,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -6791,7 +6793,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:forward': {
-    examCount: 6,
+    examCount: 9,
     examExamples: [
       { sentence: 'Workers in more physical jobs, meanwhile, may be more likely to look forward to retiring, Baily says, suggesting those who stay on are more likely doing so for financial reasons.', translation: '从事体力工作者可能更期待退休。', meaning: 'adv. 向前', source: '2025年12月四级第1套' }
     ],
@@ -6995,7 +6997,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:further': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7005,12 +7007,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:future': {
-    examCount: 93,
+    examCount: 95,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:gain': {
-    examCount: 41,
+    examCount: 43,
     examExamples: [
       { sentence: 'Another possibility is that humans cooperate to gain some advantage, such as boosting reputation.', translation: '另一种可能性是人类合作是为了获得某种优势，比如提升声誉。', meaning: 'v. 获得，得到', source: '2026年6月四级第1套' }
     ],
@@ -7034,12 +7036,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:gang': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:gap': {
-    examCount: 18,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7207,7 +7209,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:goal': {
-    examCount: 60,
+    examCount: 69,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7340,7 +7342,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:great': {
-    examCount: 121,
+    examCount: 122,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7481,7 +7483,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:habit': {
-    examCount: 37,
+    examCount: 40,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7679,7 +7681,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:healthy': {
-    examCount: 69,
+    examCount: 70,
     examExamples: [
       { sentence: 'Fruit juice also has been linked to claims that it can help you both lose weight and stay healthy.', translation: '果汁与帮助减肥和保持健康的说法有关。', meaning: 'adj. 健康的', source: '2025年6月四级第2套' }
     ],
@@ -7755,7 +7757,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:hide': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7857,7 +7859,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:hope': {
-    examCount: 23,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7911,7 +7913,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:however': {
-    examCount: 82,
+    examCount: 83,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7921,7 +7923,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:human': {
-    examCount: 108,
+    examCount: 112,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -7956,7 +7958,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:ideal': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [
       { sentence: 'The ideal level of perfectly livable habitat was found to be only 80% of an area, with the remainder either too harsh or too affected by human activity.', translation: '完全宜居栖息地理想水平仅80%。', meaning: 'adj. 理想的，完美的', source: '2025年6月四级第1套' }
     ],
@@ -7970,7 +7972,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:identify': {
-    examCount: 132,
+    examCount: 133,
     examExamples: [
       { sentence: 'My colleagues and I recently identified a gene linked to altruistic behavior and found that a particular variant of it was associated with more selfish behavior in preschoolers.', translation: '我和同事最近发现了一个与利他行为相关的基因。', meaning: 'v. 识别，确认', source: '2026年6月四级第1套' }
     ],
@@ -7982,7 +7984,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:ignore': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8029,7 +8031,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:imitate': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8063,7 +8065,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:implication': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8083,7 +8085,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:important': {
-    examCount: 94,
+    examCount: 98,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8093,7 +8095,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:impossible': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8155,7 +8157,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:include': {
-    examCount: 47,
+    examCount: 48,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8333,12 +8335,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:inform': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:information': {
-    examCount: 166,
+    examCount: 170,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8429,7 +8431,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:insight': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8504,7 +8506,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:instruction': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8589,7 +8591,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:intention': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8606,7 +8608,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:interaction': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'The genetics behind personality and talents involve thousands of genes and complex environmental interactions, making any predictions essentially meaningless with current technology.', translation: '性格涉及数千基因和复杂环境互动，预测无意义。', meaning: 'n. 相互作用，互动', source: '2025年12月四级第3套' }
     ],
@@ -8618,7 +8620,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:interest': {
-    examCount: 59,
+    examCount: 61,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8664,7 +8666,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:international': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8754,7 +8756,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:investigation': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8781,7 +8783,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:involve': {
-    examCount: 38,
+    examCount: 40,
     examExamples: [
       { sentence: 'The genetics behind personality and talents involve thousands of genes and complex environmental interactions, making any predictions essentially meaningless with current technology.', translation: '性格涉及数千基因和复杂环境互动。', meaning: 'v. 涉及，包含', source: '2025年12月四级第3套' }
     ],
@@ -8822,7 +8824,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:issue': {
-    examCount: 49,
+    examCount: 51,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8832,7 +8834,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:itself': {
-    examCount: 30,
+    examCount: 32,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -8857,7 +8859,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:jet': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9010,12 +9012,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:knowledge': {
-    examCount: 33,
+    examCount: 43,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:lab': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9040,7 +9042,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:lack': {
-    examCount: 54,
+    examCount: 55,
     examExamples: [
       { sentence: 'It\'s not just the lack of light but the lack of noise that\'s so delightful on this unique and gorgeous scene.', translation: '在这独特而壮丽的景色中，令人愉悦的不仅是没有光，还有没有噪音。', meaning: 'n. 缺乏，没有', source: '2026年6月四级第1套' }
     ],
@@ -9062,7 +9064,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:land': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9084,7 +9086,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:language': {
-    examCount: 40,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9104,7 +9106,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:last': {
-    examCount: 88,
+    examCount: 90,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9124,7 +9126,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:launch': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9163,7 +9165,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:lead': {
-    examCount: 76,
+    examCount: 77,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9205,7 +9207,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:learning': {
-    examCount: 85,
+    examCount: 107,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9220,7 +9222,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:legal': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9300,12 +9302,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:license': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:life': {
-    examCount: 246,
+    examCount: 251,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9315,7 +9317,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:lift': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9325,7 +9327,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:likely': {
-    examCount: 144,
+    examCount: 146,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9337,7 +9339,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:limitation': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9458,7 +9460,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:logical': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9568,7 +9570,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:main': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9670,7 +9672,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:manufacturer': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9730,7 +9732,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:mask': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9776,7 +9778,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:material': {
-    examCount: 31,
+    examCount: 32,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9825,7 +9827,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:mean': {
-    examCount: 43,
+    examCount: 44,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9840,7 +9842,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:meanwhile': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9930,7 +9932,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:mention': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'H) Though the study mentioned above was fairly small (only 191 women took the initial fitness test, which means it\'s hard to maintain statistical significance while breaking the group down into sub-categories of more or less fit), it does give us hope that dementia can be prevented or delayed through exercise in one\'s middle age.', translation: '尽管研究规模小，但给我们痴呆可预防的希望。', meaning: 'v./n. 提及，说起', source: '2026年6月四级第2套' }
     ],
@@ -9954,7 +9956,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:merely': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -9969,7 +9971,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:message': {
-    examCount: 26,
+    examCount: 28,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10001,7 +10003,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:method': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10058,12 +10060,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:million': {
-    examCount: 62,
+    examCount: 63,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:mind': {
-    examCount: 33,
+    examCount: 34,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10088,12 +10090,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:minimum': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:minister': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10155,7 +10157,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:mistake': {
-    examCount: 26,
+    examCount: 28,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10180,7 +10182,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:mode': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10224,7 +10226,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:money': {
-    examCount: 81,
+    examCount: 82,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10270,7 +10272,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:motion': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'Symphonic orchestra compositions have also been created solely for the purpose of being included in major motion pictures.', translation: '交响乐团作品专门用于主要电影。', meaning: 'n. 运动，动作', source: '2025年6月四级第2套' }
     ],
@@ -10413,7 +10415,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:nation': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10435,7 +10437,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:natural': {
-    examCount: 36,
+    examCount: 37,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10445,7 +10447,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:nature': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10465,7 +10467,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:necessarily': {
-    examCount: 15,
+    examCount: 16,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10635,7 +10637,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:nor': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10823,7 +10825,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:obtain': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10870,7 +10872,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:occur': {
-    examCount: 17,
+    examCount: 19,
     examExamples: [
       { sentence: 'They do not agree, however, on when this improvement occurred.', translation: '然而，他们对这种改善何时发生意见不一。', meaning: 'v. 发生，出现', source: '2026年6月四级第1套' }
     ],
@@ -10897,7 +10899,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:off': {
-    examCount: 67,
+    examCount: 68,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10941,7 +10943,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:once': {
-    examCount: 43,
+    examCount: 44,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -10968,7 +10970,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:operate': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11119,7 +11121,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:outcome': {
-    examCount: 12,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11171,7 +11173,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:outside': {
-    examCount: 26,
+    examCount: 27,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11353,7 +11355,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:pair': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11407,7 +11409,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:parent': {
-    examCount: 114,
+    examCount: 115,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11427,7 +11429,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:participant': {
-    examCount: 56,
+    examCount: 60,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11491,7 +11493,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:passive': {
-    examCount: 2,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11506,7 +11508,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:path': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11613,7 +11615,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:percent': {
-    examCount: 59,
+    examCount: 61,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11789,7 +11791,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:photograph': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -11893,7 +11895,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:pitch': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12012,7 +12014,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:point': {
-    examCount: 61,
+    examCount: 65,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12032,7 +12034,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:police': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12174,7 +12176,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:pound': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12199,7 +12201,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:practice': {
-    examCount: 35,
+    examCount: 56,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12265,7 +12267,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:prepare': {
-    examCount: 28,
+    examCount: 30,
     examExamples: [
       { sentence: 'Raising awareness that people may experience irritability or headaches when cutting down on junk food can help individuals prepare coping strategies in advance, Schulte noted.', translation: '提高认识帮助个人提前准备应对策略。', meaning: 'v. 准备，预备', source: '2026年6月四级第3套' }
     ],
@@ -12468,7 +12470,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:process': {
-    examCount: 78,
+    examCount: 82,
     examExamples: [
       { sentence: 'Finally, evolutionary processes take place at the group level.', translation: '最后，进化过程发生在群体层面。', meaning: 'n. 过程，进程', source: '2026年6月四级第1套' }
     ],
@@ -12482,7 +12484,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:product': {
-    examCount: 59,
+    examCount: 61,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12545,7 +12547,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:progress': {
-    examCount: 16,
+    examCount: 21,
     examExamples: [
       { sentence: 'Genetic studies have made some progress toward identifying their biological roots.', translation: '基因研究在识别其生物学根源方面取得了一些进展。', meaning: 'n. 进步，进展', source: '2026年6月四级第1套' }
     ],
@@ -12599,7 +12601,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:proof': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12657,7 +12659,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:protect': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'My colleagues and I wondered whether midazolam, the most common sedative used in surgical procedures worldwide, might interfere with the internal clock that protects the heart at night.', translation: '咪达唑仑是否干扰夜间保护心脏的时钟。', meaning: 'v. 保护，防护', source: '2025年12月四级第1套' }
     ],
@@ -12693,7 +12695,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:provide': {
-    examCount: 57,
+    examCount: 58,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12768,7 +12770,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:purchase': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12834,7 +12836,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:question': {
-    examCount: 78,
+    examCount: 79,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12859,7 +12861,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:race': {
-    examCount: 33,
+    examCount: 36,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12954,7 +12956,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:rate': {
-    examCount: 48,
+    examCount: 49,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -12981,7 +12983,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:reach': {
-    examCount: 45,
+    examCount: 46,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13003,12 +13005,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:reading': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:realistic': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13020,7 +13022,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:realize': {
-    examCount: 20,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13035,7 +13037,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:reason': {
-    examCount: 77,
+    examCount: 78,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13059,12 +13061,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:receive': {
-    examCount: 50,
+    examCount: 51,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:recent': {
-    examCount: 75,
+    examCount: 79,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13369,7 +13371,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:rely': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13485,7 +13487,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:represent': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13502,12 +13504,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:request': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:require': {
-    examCount: 48,
+    examCount: 51,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13517,7 +13519,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:research': {
-    examCount: 217,
+    examCount: 220,
     examExamples: [
       { sentence: 'On the other hand, advocates of organic farming argue yields and efficiency could be significantly improved if the food industry devoted as much research and money to organic farming as it does conventional agriculture.', translation: '如果食品工业像对传统农业那样投入同样多的研究和资金，产量和效率可以显著提高。', meaning: 'n. 研究，调查', source: '2026年6月四级第1套' }
     ],
@@ -13597,7 +13599,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:response': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13641,7 +13643,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:result': {
-    examCount: 85,
+    examCount: 93,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13680,7 +13682,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:reveal': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13695,7 +13697,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:review': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13749,7 +13751,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:risk': {
-    examCount: 69,
+    examCount: 70,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -13872,7 +13874,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:sake': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14055,7 +14057,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:selection': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14238,7 +14240,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:sign': {
-    examCount: 31,
+    examCount: 32,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14280,7 +14282,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:similar': {
-    examCount: 44,
+    examCount: 46,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14295,7 +14297,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:simply': {
-    examCount: 59,
+    examCount: 60,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14322,7 +14324,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:situation': {
-    examCount: 38,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14366,7 +14368,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:smooth': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14410,7 +14412,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:solution': {
-    examCount: 25,
+    examCount: 26,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14494,7 +14496,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:specific': {
-    examCount: 29,
+    examCount: 30,
     examExamples: [
       { sentence: 'Other work highlights specific genes as key players.', translation: '其他研究强调特定基因是关键因素。', meaning: 'adj. 特定的，具体的', source: '2026年6月四级第1套' }
     ],
@@ -14511,7 +14513,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:spin': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14607,7 +14609,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:state': {
-    examCount: 96,
+    examCount: 97,
     examExamples: [
       { sentence: 'The research was conducted by scientists from Michigan State University.', translation: '研究由密歇根州立大学科学家进行。', meaning: 'n. 状态，国家', source: '2025年6月四级第1套' }
     ],
@@ -14722,7 +14724,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:strategy': {
-    examCount: 25,
+    examCount: 26,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14732,7 +14734,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:strength': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'That means candidates are expected to go into them prepared with as much information as possible about the company, position, and their own skills and strengths.', translation: '候选人准备好技能和优势信息。', meaning: 'n. 力量，实力', source: '2026年6月四级第3套' }
     ],
@@ -14803,7 +14805,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:struggle': {
-    examCount: 30,
+    examCount: 31,
     examExamples: [
       { sentence: 'It\'s important for us to further consider where in this process children succeed in controlling their reputation and where they struggle.', translation: '儿童在何处成功控制声誉，何处挣扎。', meaning: 'v./n. 斗争，挣扎', source: '2025年6月四级第1套' }
     ],
@@ -14905,7 +14907,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:suggest': {
-    examCount: 72,
+    examCount: 73,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -14947,7 +14949,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:support': {
-    examCount: 66,
+    examCount: 67,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15128,7 +15130,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:system': {
-    examCount: 89,
+    examCount: 95,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15143,7 +15145,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:tackle': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15202,7 +15204,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:technique': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15263,7 +15265,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:term': {
-    examCount: 46,
+    examCount: 48,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15273,7 +15275,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:terrible': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15601,7 +15603,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:trial': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15646,7 +15648,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:trust': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15738,7 +15740,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:underestimate': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -15856,12 +15858,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:unless': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet4:unlike': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'Unlike whole fruit, fruit juice has most of the fibre removed.', translation: '与全水果不同，果汁去掉纤维。', meaning: 'prep. 不像，与…不同', source: '2025年6月四级第2套' }
     ],
@@ -16010,14 +16012,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:valuable': {
-    examCount: 11,
+    examCount: 14,
     examExamples: [
       { sentence: 'While we know that adults use a large variety of attributes to manage and create impressions, we don\'t yet know whether children understand and use the fact that different attributes are valuable at different times to different audiences.', translation: '不同属性有价值。', meaning: 'adj. 有价值的，宝贵的', source: '2025年6月四级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet4:value': {
-    examCount: 57,
+    examCount: 58,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16087,7 +16089,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:vehicle': {
-    examCount: 21,
+    examCount: 26,
     examExamples: [
       { sentence: 'He restructured Zentch, once a taxation vehicle for his father\'s business, and it is now in its fourth year helping international brands enter the Canadian market.', translation: 'Zentch曾是避税工具。', meaning: 'n. 车辆，交通工具', source: '2025年12月四级第2套' }
     ],
@@ -16183,7 +16185,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:vision': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16306,7 +16308,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet4:wheel': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16555,7 +16557,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:academic': {
-    examCount: 9,
+    examCount: 13,
     examExamples: [
       { sentence: 'L) And although anxious parents may not welcome the notion, educators could turn adolescent recklessness to academic ends.', translation: '尽管焦虑的父母可能不欢迎这个想法，但教育工作者可以将青少年的鲁莽转化为学术目的。', meaning: 'adj. 学术的', source: '2018年6月六级第1套' }
     ],
@@ -16581,12 +16583,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:access': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:accessible': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'I) But advances in technology might make Antarctica a lot more accessible three decades from now.', translation: '但技术的进步可能会使南极洲在三十年后变得更加容易到达。', meaning: 'adj. 可到达的', source: '2016年12月六级第2套' }
     ],
@@ -16685,14 +16687,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:activity': {
-    examCount: 19,
+    examCount: 24,
     examExamples: [
       { sentence: 'Laura Hamilton, the author of a study on parents who pay for college, will argue in a forthcoming book that college administrations are overly concerned with the social and athletic activities of their students.', translation: '劳拉·汉密尔顿是一项关于为大学付费的父母的研究的作者，她将在一本即将出版的书中主张，大学管理部门过度关注学生的社交和体育活动。', meaning: 'n. 活动', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:actual': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [
       { sentence: 'New research says that those who can\'t seem to keep their inner monologues in are actually more likely to stay on task, remain focused better and show improved perception capabilities.', translation: '新研究表明，那些似乎无法抑制内心独白的人实际上更有可能坚持任务，保持更好的专注力，并表现出更好的感知能力。', meaning: 'adj. 实际的（actually）', source: '2017年6月六级第2套' }
     ],
@@ -16716,7 +16718,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:address': {
-    examCount: 13,
+    examCount: 15,
     examExamples: [
       { sentence: 'The trouble is, for many of the researchers who\'d like to design systems to address these challenges, massive datasets for experimentation just don\'t exist.', translation: '问题是，对于许多想要设计系统来应对这些挑战的研究人员来说，用于实验的大规模数据集根本不存在。', meaning: 'v. 应对，处理', source: '2018年6月六级第2套' }
     ],
@@ -16769,14 +16771,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:adult': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [
       { sentence: 'It\'s no surprise, then, that more than half of American adults don\'t get the 7 to 9 hours of shut-eye every night as recommended by sleep experts.', translation: '因此，超过一半的美国成年人没有像睡眠专家建议的那样每晚睡7到9小时，这并不奇怪。', meaning: 'n. 成年人', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:advantage': {
-    examCount: 7,
+    examCount: 10,
     examExamples: [
       { sentence: 'Although calls to share data often concentrate on the moral advantages of sharing, the practice is not purely altruistic.', translation: '尽管分享数据的呼吁通常集中在分享的道德优势上，但这种做法并非纯粹利他。', meaning: 'n. 优势', source: '2017年6月六级第1套' }
     ],
@@ -16826,7 +16828,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:affect': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16850,7 +16852,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:afford': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Ironically, the new tax on endowments drains financial aid funds from the very schools most able to offer opportunity to those who have earned a spot but cannot otherwise afford this education.', translation: '具有讽刺意味的是，对捐赠基金的新税收从最有能力为那些获得录取但无法负担这种教育的人提供机会的学校抽走了财政援助资金。', meaning: 'v. 负担得起', source: '2022年6月六级第1套' }
     ],
@@ -16864,7 +16866,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:agency': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16912,7 +16914,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:aid': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -16934,7 +16936,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:alarm': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17071,7 +17073,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:analogy': {
-    examCount: 1,
+    examCount: 3,
     examExamples: [
       { sentence: 'A scientist should take communication courses that can teach a person how to identify and eliminate jargon and how to develop effective analogies to explain complex concepts.', translation: '科学家应该参加沟通课程，这些课程可以教一个人如何识别和消除行话，以及如何发展有效的类比来解释复杂的概念。', meaning: 'n. 类比（analogies）', source: '2022年6月六级第2套' }
     ],
@@ -17083,7 +17085,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:ancestor': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17093,7 +17095,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:ancient': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17120,7 +17122,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:anonymous': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17173,7 +17175,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:appeal': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'Transforming downtown areas so that they incorporate modern housing and improved walkability to local restaurants, retail, and entertainment makes them appeal to a more affluent demographic.', translation: '改造市中心区域使其融入现代住房和改善的步行可达性，使它们吸引更富裕的人群。', meaning: 'v. 吸引（appeal to）', source: '2017年12月六级第1套' }
     ],
@@ -17224,7 +17226,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:apt': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17266,7 +17268,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:argue': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17298,7 +17300,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:article': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17327,7 +17329,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:aspect': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'O) Practically, to say that AI and Machine Learning can be developed to solve all problems related to our physical environment is to basically say that we have a complete understanding of all aspects of the interaction of physical or material activity on the planet.', translation: '实际上，说人工智能和机器学习可以被开发来解决与我们物理环境相关的所有问题，基本上就是说我们对地球上物理或物质活动相互作用的所有方面都有完整的理解。', meaning: 'n. 方面（aspects）', source: '2020年12月六级第1套' }
     ],
@@ -17377,7 +17379,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:assistance': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17506,7 +17508,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:audience': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17578,14 +17580,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:available': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'As careers and vocations become less available during times of recession, adolescents may be especially hard hit.', translation: '随着在经济衰退时期职业和工作变得越来越少，青少年可能受到特别严重的打击。', meaning: 'adj. 可获得的', source: '2016年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:average': {
-    examCount: 17,
+    examCount: 20,
     examExamples: [
       { sentence: 'K) Other studies show that simply providing the facility for people to compare their energy use with the local average is enough to cause them to modify their behaviour.', translation: '其他研究表明，仅仅提供让人们将自己的能源使用与当地平均水平比较的设施，就足以使他们改变行为。', meaning: 'n. 平均水平', source: '2015年12月六级第1套' }
     ],
@@ -17616,7 +17618,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:awareness': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17690,7 +17692,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:basic': {
-    examCount: 5,
+    examCount: 8,
     examExamples: [
       { sentence: 'K) Understanding the basic science first is key.', translation: '首先理解基础科学是关键。', meaning: 'adj. 基础的', source: '2018年6月六级第2套' }
     ],
@@ -17719,7 +17721,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:behavior': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [
       { sentence: 'G) The results: Teens who played the Iowa Gambling Task under the eyes of fellow adolescents engaged in more exploratory behavior.', translation: '结果：在同伴注视下玩爱荷华赌博任务的青少年表现出更多的探索行为。', meaning: 'n. 行为', source: '2018年6月六级第1套' }
     ],
@@ -17733,7 +17735,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:behaviour': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17743,7 +17745,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:belief': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [
       { sentence: 'Further, the more their computer gave them problems, the more likely the respondents were to report that it had its own "beliefs and desires".', translation: '此外，他们的电脑给他们的问题越多，受访者就越有可能报告说它有自己的信念和欲望。', meaning: 'n. 信念', source: '2019年12月六级第2套' }
     ],
@@ -17755,7 +17757,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:benefit': {
-    examCount: 30,
+    examCount: 38,
     examExamples: [
       { sentence: 'The two professors hope to refute that idea, claiming that just as when kids walk themselves through a process, adults can benefit from using language not just to communicate, but also to help "augment thinking".', translation: '两位教授希望反驳这个观点，声称成年人可以从使用语言中受益，不仅是为了交流，也是为了帮助增强思维。', meaning: 'v. 受益', source: '2017年6月六级第2套' }
     ],
@@ -17767,7 +17769,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:beyond': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [
       { sentence: 'J) These norms can take us beyond good intentions.', translation: '这些规范可以让我们超越良好的意图。', meaning: 'prep. 超越', source: '2015年12月六级第1套' }
     ],
@@ -17786,7 +17788,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:billion': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'All researches agree that close to 25 billion devices, things and sensors will be connected by 2020.', translation: '所有研究都一致认为，到2020年将有近250亿台设备、物品和传感器连接起来。', meaning: 'num. 十亿', source: '2017年12月六级第2套' }
     ],
@@ -17810,7 +17812,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:biological': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17911,7 +17913,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:bond': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17950,7 +17952,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:bound': {
-    examCount: 1,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -17962,7 +17964,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:brain': {
-    examCount: 23,
+    examCount: 52,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'n. 大脑', source: '2015年12月六级第2套' }
     ],
@@ -18308,7 +18310,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:cause': {
-    examCount: 27,
+    examCount: 31,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'v. 造成，引起', source: '2015年12月六级第2套' }
     ],
@@ -18334,7 +18336,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:cell': {
-    examCount: 1,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -18344,19 +18346,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:central': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'Frederick\'s central idea inspired the first fully fitted kitchen, designed in the 1920s by Margarete Schutter-Lihotsky.', translation: '弗雷德里克的核心理念启发了第一个全配套厨房，由玛格丽特·舒特-利霍茨基于20世纪20年代设计。', meaning: 'adj. 核心的，中心的', source: '2016年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:century': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:certain': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'adj. 某些，一定的', source: '2015年12月六级第2套' }
     ],
@@ -18368,7 +18370,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:challenge': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -18402,7 +18404,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:charity': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [
       { sentence: 'But that isn\'t why the government—under pressure from cancer charities, health workers and the Labour party—has agreed to legislate for standardised packaging.', translation: '但这并不是政府在癌症慈善机构、卫生工作者和工党的压力下同意立法实施标准化包装的原因。', meaning: 'n. 慈善机构', source: '2016年12月六级第2套' }
     ],
@@ -18465,7 +18467,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:choice': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'But the best available science also has a lot to say about what those food choices do to the environment, and some researchers are annoyed that new dietary recommendations of the USDA released yesterday seem to utterly ignore that fact.', translation: '但现有的最佳科学也对这些食物选择对环境的影响有很多话要说，一些研究人员对美国农业部昨天发布的新饮食建议似乎完全忽视这一事实感到恼火。', meaning: 'n. 选择（food choices）', source: '2020年12月六级第1套' }
     ],
@@ -18500,7 +18502,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:circumstance': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'But even without gadgets that understand our spoken commands, research suggests that, as bizarre as it sounds, under certain circumstances, people regularly ascribe human traits to everyday objects.', translation: '但即使没有理解口头命令的小工具，研究表明尽管听起来奇怪，在某些情况下人们经常将人类特征归因于日常物品。', meaning: 'n. 情况（circumstances）', source: '2019年12月六级第2套' }
     ],
@@ -18521,14 +18523,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:city': {
-    examCount: 36,
+    examCount: 43,
     examExamples: [
       { sentence: 'The report focused on poor urban areas, where farms in or near cities supply relatively inexpensive food.', translation: '该报告聚焦于贫困城市地区，那里城市内或附近的农场供应相对便宜的食物。', meaning: 'n. 城市', source: '2016年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:civil': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'When shrinking municipal budgets combine with the nonstop technological revolution, public library services that focus on building communities face-to-face, inspiring and educating patrons about art, literature, and music, and helping patrons engage in civil discourse can seem old-fashioned.', translation: '当不断缩减的市政预算与不间断的技术革命相结合时，专注于面对面建设社区、激励和教育顾客关于艺术文学和音乐、以及帮助顾客参与公民话语的公共图书馆服务可能显得过时。', meaning: 'adj. 公民的（civil discourse）', source: '2025年6月六级第1套' }
     ],
@@ -18547,7 +18549,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:claim': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'So what you need to know is that there\'s no evidence whatsoever to back these claims.', translation: '所以你需要知道的是，没有任何证据支持这些说法。', meaning: 'n. 说法，声称', source: '2016年6月六级第1套' }
     ],
@@ -18564,7 +18566,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:clear': {
-    examCount: 24,
+    examCount: 26,
     examExamples: [
       { sentence: 'M) Clearly, richer societies are able to provide environmental improvements which lie well beyond the reach of poorer communities.', translation: '显然，较富裕的社会能够提供环境改善，这远远超出了较贫穷社区的能力范围。', meaning: 'adj. 清楚的（Clearly）', source: '2016年6月六级第1套' }
     ],
@@ -18595,7 +18597,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:close': {
-    examCount: 14,
+    examCount: 16,
     examExamples: [
       { sentence: 'Plus, we live in a culture that caters to the late-nighter, from 24-hour grocery stores to online shopping sites that never close.', translation: '此外我们生活在一种迎合夜猫子的文化中，从24小时杂货店到从不关闭的在线购物网站。', meaning: 'v. 关闭', source: '2015年12月六级第1套' }
     ],
@@ -18644,12 +18646,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:cognition': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:cognitive': {
-    examCount: 14,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -18678,7 +18680,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:colleague': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'P) In the end, sharing data, software and materials with colleagues can help an early-career researcher to gain recognition.', translation: '最终，与同事分享数据、软件和材料可以帮助早期职业研究者获得认可。', meaning: 'n. 同事', source: '2017年12月六级第2套' }
     ],
@@ -18778,12 +18780,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:committee': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:common': {
-    examCount: 19,
+    examCount: 22,
     examExamples: [
       { sentence: 'In other experiments, Lupyan and Swignley found that uttering the name of a common product when on the hunt for it helped quicken someone\'s pace.', translation: '在其他实验中，研究人员发现在寻找普通产品时说出它的名字有助于加快某人的步伐。', meaning: 'adj. 普通的，常见的', source: '2017年6月六级第2套' }
     ],
@@ -18795,21 +18797,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:communicate': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [
       { sentence: 'The two professors hope to refute that idea, claiming that just as when kids walk themselves through a process, adults can benefit from using language not just to communicate, but also to help "augment thinking".', translation: '两位教授希望反驳这个观点，声称成年人可以从使用语言中受益，不仅是为了交流，也是为了帮助增强思维。', meaning: 'v. 交流', source: '2017年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:community': {
-    examCount: 40,
+    examCount: 50,
     examExamples: [
       { sentence: 'For this reason, community interventions and government job programs that offer summer and vacation work are not only economically beneficial but also help to stimulate the adolescent\'s sense of worth.', translation: '提供暑期和假期工作的社区干预和政府就业项目不仅在经济上有益，而且有助于激发青少年的价值感。', meaning: 'n. 社区', source: '2016年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:compare': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [
       { sentence: 'K) Other studies show that simply providing the facility for people to compare their energy use with the local average is enough to cause them to modify their behaviour.', translation: '其他研究表明，仅仅提供让人们将自己的能源使用与当地平均水平比较的设施，就足以使他们改变行为。', meaning: 'v. 比较', source: '2015年12月六级第1套' }
     ],
@@ -18888,7 +18890,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:complex': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'As robots take on ever more complex roles, the question naturally arises: Who will be responsible when they do something wrong?', translation: '随着机器人承担越来越复杂的角色，问题自然出现：当它们做错事时谁来负责？', meaning: 'adj. 复杂的', source: '2016年6月六级第2套' }
     ],
@@ -18964,7 +18966,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:concern': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [
       { sentence: 'Laura Hamilton, the author of a study on parents who pay for college, will argue in a forthcoming book that college administrations are overly concerned with the social and athletic activities of their students.', translation: '劳拉·汉密尔顿是一项关于为大学付费的父母的研究的作者，她将在一本即将出版的书中主张，大学管理部门过度关注学生的社交和体育活动。', meaning: 'v. 关注，关心（be concerned with）', source: '2015年12月六级第2套' }
     ],
@@ -18985,14 +18987,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:conduct': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'H) In fact, along with her colleague Connie Bales, Starr recently conducted a small study that found that adding extra protein foods to the diet of obese older individuals who were trying to lose weight strengthened their muscles.', translation: '斯塔尔最近和同事进行了一项小型研究，发现在试图减肥的肥胖老年人饮食中添加额外蛋白质食物可以增强肌肉。', meaning: 'v. 进行（conducted）', source: '2019年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:conference': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19009,7 +19011,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:confine': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19079,12 +19081,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:conscious': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:consciousness': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19189,14 +19191,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:consume': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'In India, however, there is a vast difference between what people would wish to consume and what they have to consume because of innumerable barriers around class, religion, culture, cost, geography, etc.', translation: '然而在印度，人们希望消费的和他们因为阶级、宗教、文化、成本、地理等无数障碍而不得不消费的之间存在巨大差异。', meaning: 'v. 消费', source: '2020年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:consumer': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19239,7 +19241,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:content': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'I) The study also found that when subjects thought about and later recalled descriptions in terms of their informational content, regions associated with factual memory became active.', translation: '研究还发现，当受试者思考并后来回忆描述的信息内容时，与事实记忆相关的区域变得活跃。', meaning: 'n. 内容（informational content）', source: '2018年6月六级第1套' }
     ],
@@ -19282,28 +19284,28 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:contrast': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'By contrast, Telefonica, a Spanish telecommunications company that is now the world\'s fifth largest telecom by revenues, first developed its special advantage abroad.', translation: '相比之下，西班牙电信公司Telefonica现在按收入计算是世界第五大电信公司，首先在国外发展了其特殊优势。', meaning: 'n. 对比（By contrast）', source: '2022年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:contribute': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: '18-hour cities combine the best of 24-hour and 9-5 cities, which contributes to downtown revitalization.', translation: '18小时城市结合了24小时城市和朝九晚五城市的优点，这有助于市中心复兴。', meaning: 'v. 有助于（contribute to）', source: '2017年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:control': {
-    examCount: 22,
+    examCount: 24,
     examExamples: [
       { sentence: 'Online security cameras, intelligent lighting and a wealth of sensors that control both temperature and air quality are offering an unprecedented level of control.', translation: '在线安全摄像头、智能照明和大量控制温度和空气质量的传感器正在提供前所未有的控制水平。', meaning: 'v. 控制', source: '2017年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:controversial': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19399,7 +19401,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:correlation': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19409,7 +19411,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:cost': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19448,7 +19450,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:country': {
-    examCount: 43,
+    examCount: 46,
     examExamples: [
       { sentence: 'L) As some countries expand operations in Antarctica, the United States maintains three year-round stations on the continent.', translation: '随着一些国家扩大在南极洲的行动，美国在该大陆维持着三个全年站。', meaning: 'n. 国家', source: '2016年12月六级第2套' }
     ],
@@ -19462,7 +19464,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:course': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [
       { sentence: 'O) Wealth is not, of course, the only factor involved.', translation: '当然，财富并不是唯一的因素。', meaning: 'n. 课程（of course）', source: '2016年6月六级第1套' }
     ],
@@ -19514,19 +19516,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:create': {
-    examCount: 34,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:creative': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [
       { sentence: 'The biggest and most exciting challenge of this technology is how to creatively leverage this ever-growing amount of data.', translation: '这项技术最大和最令人兴奋的挑战是如何创造性地利用这一不断增长的数据量。', meaning: 'adj. 创造性的（creatively）', source: '2017年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:creativity': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'G) One key benefit of solitude is improved creativity.', translation: '独处的一个关键好处是提高创造力。', meaning: 'n. 创造力', source: '2025年6月六级第2套' }
     ],
@@ -19602,7 +19604,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:crucial': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'M) Tapping into how we already see ourselves is crucial.', translation: '利用我们已经如何看待自己这一点至关重要。', meaning: 'adj. 至关重要的', source: '2015年12月六级第1套' }
     ],
@@ -19643,7 +19645,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:culture': {
-    examCount: 25,
+    examCount: 26,
     examExamples: [
       { sentence: 'Plus, we live in a culture that caters to the late-nighter, from 24-hour grocery stores to online shopping sites that never close.', translation: '此外我们生活在一种迎合夜猫子的文化中，从24小时杂货店到从不关闭的在线购物网站。', meaning: 'n. 文化', source: '2015年12月六级第1套' }
     ],
@@ -19748,7 +19750,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:day': {
-    examCount: 34,
+    examCount: 37,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19777,7 +19779,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:debate': {
-    examCount: 6,
+    examCount: 8,
     examExamples: [
       { sentence: 'The actual question we debate is who should pay for people to go to college.', translation: '我们争论的实际问题是谁应该为人们上大学买单。', meaning: 'v. 争论，辩论', source: '2018年6月六级第2套' }
     ],
@@ -19921,7 +19923,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:delay': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -19988,7 +19990,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:dense': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Attracted by the improved economics of urban areas, country dwellers across the world are moving out, contributing to the excessive crowdedness of densely populated cities, and leaving the countryside in desolation.', translation: '被城市地区改善的经济所吸引，世界各地的农村居民正在迁出，导致人口稠密城市过度拥挤，并使农村陷入荒凉。', meaning: 'adj. 稠密的（densely populated）', source: '2024年12月六级第2套' }
     ],
@@ -20000,7 +20002,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:deny': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'I) In a statement, Burberry denied that switching to "see now, buy now" has had an impact on waste.', translation: '在一份声明中，巴宝莉否认转向即看即买对浪费产生了影响。', meaning: 'v. 否认（denied）', source: '2021年12月六级第2套' }
     ],
@@ -20014,7 +20016,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:dependent': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20066,7 +20068,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:describe': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'Psychotherapist Lori Gottlieb describes this as "over validation".', translation: '心理治疗师洛里·戈特利布将此描述为过度认可。', meaning: 'v. 描述', source: '2020年12月六级第2套' }
     ],
@@ -20090,7 +20092,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:design': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20121,7 +20123,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:despite': {
-    examCount: 20,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20131,7 +20133,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:destiny': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'The fixation on genes as destiny is surely false too.', translation: '将基因视为命运的执着肯定也是错误的。', meaning: 'n. 命运', source: '2021年6月六级第1套' }
     ],
@@ -20164,7 +20166,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:determine': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'How Virgin Galactic, regulators and the public respond to this most recent tragedy will determine whether and how soon private space travel can transcend that playground.', translation: '维珍银河、监管机构和公众如何回应这一最近的悲剧，将决定私人太空旅行能否以及多快能超越那个游乐场。', meaning: 'v. 决定，确定', source: '2015年12月六级第1套' }
     ],
@@ -20185,14 +20187,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:develop': {
-    examCount: 28,
+    examCount: 31,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'v. 发育，发展（developing）', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:device': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'F) And there is more to the story, because not only are the devices that house incandescent bulbs shaped to their underlying characteristics, but rooms and entire buildings have been designed in accordance with how incandescent lighting reflects off walls and windows.', translation: '故事还不止于此，因为不仅容纳白炽灯泡的设备是根据其基本特性设计的，而且房间和整栋建筑都是根据白炽灯如何在墙壁和窗户上反射来设计的。', meaning: 'n. 设备，装置', source: '2015年12月六级第2套' }
     ],
@@ -20242,7 +20244,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:difference': {
-    examCount: 20,
+    examCount: 28,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20254,7 +20256,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:difficulty': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20394,7 +20396,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:discrepancy': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Some of this discrepancy could be because the observers used only audio clips, and thus could not read cues like body language, but there are probably other explanations, as people should be able to hear when a participant is being kind versus being rude.', translation: '这种差异的部分原因可能是观察者只使用了音频片段，因此无法读取肢体语言等线索，但可能还有其他解释，因为人们应该能够听出参与者是友善还是粗鲁。', meaning: 'n. 差异，不一致', source: '2023年6月六级第2套' }
     ],
@@ -20408,7 +20410,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:disease': {
-    examCount: 9,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20470,7 +20472,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:disrupt': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Civilian aviation is being disrupted, not by the age-old desires for speed, romanticism and glamour, but by the pressing need to respond to a changing climate.', translation: '民用航空正在被打乱，不是因为对速度、浪漫主义和魅力的古老渴望，而是因为应对气候变化的迫切需要。', meaning: 'v. 打乱，扰乱（disrupted）', source: '2019年6月六级第2套' }
     ],
@@ -20520,7 +20522,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:distribute': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Rather than having a chef shouting out diners\' orders, the QSR system automatically distributes those orders across screens.', translation: 'QSR系统不是让厨师大声喊出食客的订单，而是自动将这些订单分配到各个屏幕上。', meaning: 'v. 分配，分发', source: '2025年12月六级第1套' }
     ],
@@ -20551,7 +20553,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:divide': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'The UK\'s digital divide has worsened over the past two years, leaving poorer families without broadband connections in their homes.', translation: '英国的数字鸿沟在过去两年中恶化，使较贫困的家庭家中没有宽带连接。', meaning: 'n. 鸿沟（digital divide）', source: '2023年12月六级第2套' }
     ],
@@ -20570,7 +20572,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:division': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [
       { sentence: 'Industrialisation brought an increase in divisions of labour, changing social links between rural people.', translation: '工业化带来了劳动分工的增加，改变了农村人之间的社会联系。', meaning: 'n. 分工（divisions of labour）', source: '2024年12月六级第2套' }
     ],
@@ -20594,7 +20596,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:domestic': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20667,7 +20669,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:draw': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20728,7 +20730,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:due': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'Farmers are reporting steep losses and a new $20 million tomato-paste factory has halted production due to the shortages.', translation: '农民报告了巨大的损失，一家新的2000万美元番茄酱工厂因短缺而停产。', meaning: 'adj. 由于（due to）', source: '2017年12月六级第1套' }
     ],
@@ -20791,7 +20793,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:economic': {
-    examCount: 23,
+    examCount: 28,
     examExamples: [
       { sentence: 'J) By far the biggest type of momentum that comes into play when it comes to changing our energy systems is economic momentum.', translation: '到目前为止，在改变我们的能源系统时发挥作用的最大动量类型是经济动量。', meaning: 'adj. 经济的', source: '2015年12月六级第2套' }
     ],
@@ -20810,7 +20812,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:economy': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -20858,7 +20860,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:effect': {
-    examCount: 22,
+    examCount: 24,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'n. 影响，效果', source: '2015年12月六级第2套' }
     ],
@@ -20877,7 +20879,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:efficient': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'M) Setting the right carbon price will therefore efficiently align the costs paid by carbon users with the true social opportunity cost of using carbon.', translation: '因此，设定正确的碳价将有效地使碳用户支付的成本与使用碳的真实社会机会成本相一致。', meaning: 'adj. 高效的（efficiently）', source: '2017年6月六级第1套' }
     ],
@@ -21074,14 +21076,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:encourage': {
-    examCount: 13,
+    examCount: 18,
     examExamples: [
       { sentence: 'These adjustments encourage employers in the knowledge and talent industries to keep their offices downtown.', translation: '这些调整鼓励知识和人才行业的雇主将办公室保留在市中心。', meaning: 'v. 鼓励', source: '2017年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:end': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [
       { sentence: 'P) In the end, sharing data, software and materials with colleagues can help an early-career researcher to gain recognition.', translation: '最终，与同事分享数据、软件和材料可以帮助早期职业研究者获得认可。', meaning: 'n. 结束（In the end）', source: '2017年12月六级第2套' }
     ],
@@ -21117,14 +21119,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:engage': {
-    examCount: 14,
+    examCount: 16,
     examExamples: [
       { sentence: 'In theory, interactive advertising can engage viewers in a way that 30-second spots do not.', translation: '理论上，互动广告可以以30秒广告做不到的方式吸引观众。', meaning: 'v. 吸引，参与', source: '2016年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:engagement': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21143,24 +21145,24 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:enhance': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:enjoy': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:enormous': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: '"Apart from the AI creativity gap, great cooking involves a subtle understanding of ingredients and delicate cooking that would be enormously challenging for robots.', translation: '除了AI创造力差距外，出色的烹饪涉及对食材的微妙理解和精致的烹饪，这对机器人来说将是极其具有挑战性的。', meaning: 'adj. 巨大的（enormously）', source: '2025年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:enough': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [
       { sentence: 'K) Other studies show that simply providing the facility for people to compare their energy use with the local average is enough to cause them to modify their behaviour.', translation: '其他研究表明，仅仅提供让人们将自己的能源使用与当地平均水平比较的设施，就足以使他们改变行为。', meaning: 'adj. 足够的', source: '2015年12月六级第1套' }
     ],
@@ -21172,7 +21174,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:ensure': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'That includes tagging the foxes and monitoring their numbers to ensure nothing goes wrong.', translation: '这包括给狐狸做标记并监测它们的数量，以确保不出问题。', meaning: 'v. 确保', source: '2018年12月六级第1套' }
     ],
@@ -21208,7 +21210,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:entire': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [
       { sentence: 'F) And there is more to the story, because not only are the devices that house incandescent bulbs shaped to their underlying characteristics, but rooms and entire buildings have been designed in accordance with how incandescent lighting reflects off walls and windows.', translation: '故事还不止于此，因为不仅容纳白炽灯泡的设备是根据其基本特性设计的，而且房间和整栋建筑都是根据白炽灯如何在墙壁和窗户上反射来设计的。', meaning: 'adj. 整个的，全部的', source: '2015年12月六级第2套' }
     ],
@@ -21232,7 +21234,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:environment': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'We can expect that the ever-growing list of devices, systems and environments remain connected, always online and talking to each other.', translation: '我们可以预期，不断增长的设备、系统和环境列表将保持连接，始终在线并相互通信。', meaning: 'n. 环境', source: '2017年12月六级第2套' }
     ],
@@ -21291,7 +21293,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:equity': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21344,7 +21346,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:establish': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21390,7 +21392,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:even': {
-    examCount: 70,
+    examCount: 77,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21407,17 +21409,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:ever': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:every': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:evidence': {
-    examCount: 17,
+    examCount: 19,
     examExamples: [
       { sentence: 'The latest evidence suggests that while it isn\'t ideal, it might help.', translation: '最新证据表明，虽然不理想，但可能有帮助。', meaning: 'n. 证据', source: '2015年12月六级第1套' }
     ],
@@ -21448,7 +21450,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:exact': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'The pyramid\'s exact size has puzzled experts for centuries, as the "more than 21 acres of hard, white casing stones" that originally covered it were removed long ago.', translation: '金字塔的确切尺寸几个世纪以来一直困扰着专家，因为最初覆盖它的超过21英亩的坚硬白色外壳石很久以前就被移走了。', meaning: 'adj. 确切的', source: '2018年6月六级第1套' }
     ],
@@ -21474,7 +21476,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:example': {
-    examCount: 33,
+    examCount: 35,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'n. 例子（for example 例如）', source: '2015年12月六级第2套' }
     ],
@@ -21486,7 +21488,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:exception': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'There are exceptions for buildings less than 10 years old, public housing, improvements beyond maintenance, and a hardship exemption.', translation: '对于不到10年的建筑、公共住房、超出维护范围的改善以及困难豁免，有例外情况。', meaning: 'n. 例外', source: '2026年6月六级第1套' }
     ],
@@ -21500,7 +21502,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:exchange': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'K) The bills in both chambers would create health insurance exchanges.', translation: '两院的法案都将创建医疗保险交易所。', meaning: 'n. 交易所，交换', source: '2016年6月六级第2套' }
     ],
@@ -21548,7 +21550,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:exercise': {
-    examCount: 15,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21567,7 +21569,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:exist': {
-    examCount: 13,
+    examCount: 16,
     examExamples: [
       { sentence: 'F) If such an indicator exists, it is well hidden.', translation: '如果这样的指标存在，它被隐藏得很好。', meaning: 'v. 存在', source: '2016年6月六级第1套' }
     ],
@@ -21588,7 +21590,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:expand': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'J) Testing innovations do no good unless the good experiments are identified and expanded.', translation: '测试创新没有用，除非好的实验被识别和推广。', meaning: 'v. 扩展，推广', source: '2016年6月六级第2套' }
     ],
@@ -21600,7 +21602,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:expect': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21622,14 +21624,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:expensive': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'But all these concepts are massively expensive, require safety certification standards for road and air, need dual controls, involve complex folding wings and propellers, and have to be flown from air-strips.', translation: '但所有这些概念都非常昂贵，需要道路和空中的安全认证标准，需要双重控制，涉及复杂的折叠机翼和螺旋桨。', meaning: 'adj. 昂贵的', source: '2019年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:experience': {
-    examCount: 39,
+    examCount: 41,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21666,14 +21668,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:explain': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'E) First, they explain that if a given variable is playing a role in affecting wellbeing, then we should expect any change in that variable to correlate with the observed changes in wellbeing.', translation: '首先，他们解释说，如果一个给定的变量在影响幸福感方面发挥作用，那么我们应该预期该变量的任何变化都与观察到的幸福感变化相关。', meaning: 'v. 解释，说明', source: '2019年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:explanation': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Some of this discrepancy could be because the observers used only audio clips, and thus could not read cues like body language, but there are probably other explanations, as people should be able to hear when a participant is being kind versus being rude.', translation: '这种差异的部分原因可能是观察者只使用了音频片段，因此无法读取肢体语言等线索，但可能还有其他解释，因为人们应该能够听出参与者是友善还是粗鲁。', meaning: 'n. 解释（explanations）', source: '2023年6月六级第2套' }
     ],
@@ -21699,7 +21701,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:explore': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -21711,7 +21713,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:expose': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Why do these humans voluntarily expose themselves to what appears to be a deeply unpleasant experience?', translation: '为什么这些人自愿将自己暴露在看起来非常不愉快的经历中？', meaning: 'v. 暴露（expose oneself to）', source: '2024年12月六级第1套' }
     ],
@@ -21798,7 +21800,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:face': {
-    examCount: 22,
+    examCount: 27,
     examExamples: [
       { sentence: 'Some have vanished from the face of the earth, others are dying slowly, but all have undergone changes as they have come into contact with an expanding machine civilization.', translation: '有些已经从地球表面消失，有些正在慢慢消亡，但所有都在与不断扩张的机器文明接触中经历了变化。', meaning: 'n. 表面（face of the earth）', source: '2016年12月六级第2套' }
     ],
@@ -21827,21 +21829,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:facility': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'n. 设施，设备', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:fact': {
-    examCount: 29,
+    examCount: 34,
     examExamples: [
       { sentence: 'A century\'s worth of calculated name changes point to the fact that naming any group is a politically freighted exercise.', translation: '一个世纪以来精心策划的名称变更表明，为任何群体命名都是一项带有政治色彩的行为。', meaning: 'n. 事实', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:factor': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [
       { sentence: 'O) Wealth is not, of course, the only factor involved.', translation: '当然，财富并不是唯一的因素。', meaning: 'n. 因素', source: '2016年6月六级第1套' }
     ],
@@ -21910,21 +21912,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:false': {
-    examCount: 6,
+    examCount: 9,
     examExamples: [
       { sentence: 'The fixation on genes as destiny is surely false too.', translation: '将基因视为命运的执着肯定也是错误的。', meaning: 'adj. 错误的', source: '2021年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:familiar': {
-    examCount: 2,
+    examCount: 4,
     examExamples: [
       { sentence: 'Exclusivity, more familiar in the world of high fashion, has reached the kitchen.', translation: '在高级时尚界更为人熟知的排他性，已经进入了厨房。', meaning: 'adj. 熟悉的', source: '2016年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:family': {
-    examCount: 26,
+    examCount: 28,
     examExamples: [
       { sentence: 'Although the Amish have lived with industrialized America for over two and a half centuries, they have moderated its influence on their personal lives, their families communities, and their values.', translation: '尽管阿米什人与工业化的美国共同生活了两个半世纪，他们已经缓和了其对个人生活、家庭和价值观的影响。', meaning: 'n. 家庭', source: '2016年12月六级第2套' }
     ],
@@ -21948,14 +21950,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:far': {
-    examCount: 19,
+    examCount: 21,
     examExamples: [
       { sentence: 'J) By far the biggest type of momentum that comes into play when it comes to changing our energy systems is economic momentum.', translation: '到目前为止，在改变我们的能源系统时发挥作用的最大动量类型是经济动量。', meaning: 'adv. 远（by far）', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:farm': {
-    examCount: 18,
+    examCount: 19,
     examExamples: [
       { sentence: 'The report focused on poor urban areas, where farms in or near cities supply relatively inexpensive food.', translation: '该报告聚焦于贫困城市地区，那里城市内或附近的农场供应相对便宜的食物。', meaning: 'n. 农场', source: '2016年6月六级第2套' }
     ],
@@ -21969,7 +21971,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:fascinate': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'The question that most fascinates him, however, isn\'t how the Egyptians who designed and built the pyramid got it wrong 4,500 years ago, but how they got it so close to perfect.', translation: '最让他着迷的问题不是设计和建造金字塔的埃及人在4500年前是如何弄错的，而是他们如何做到如此接近完美。', meaning: 'v. 使着迷', source: '2018年6月六级第1套' }
     ],
@@ -22083,7 +22085,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:fee': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22095,7 +22097,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:feel': {
-    examCount: 36,
+    examCount: 42,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22107,7 +22109,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:fellow': {
-    examCount: 6,
+    examCount: 9,
     examExamples: [
       { sentence: 'G) The results: Teens who played the Iowa Gambling Task under the eyes of fellow adolescents engaged in more exploratory behavior.', translation: '结果：在同伴注视下玩爱荷华赌博任务的青少年表现出更多的探索行为。', meaning: 'adj. 同伴的（fellow adolescents）', source: '2018年6月六级第1套' }
     ],
@@ -22140,12 +22142,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:few': {
-    examCount: 27,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:fiction': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22209,7 +22211,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:find': {
-    examCount: 37,
+    examCount: 40,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22241,7 +22243,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:first': {
-    examCount: 38,
+    examCount: 43,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22253,7 +22255,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:fit': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [
       { sentence: 'Frederick\'s central idea inspired the first fully fitted kitchen, designed in the 1920s by Margarete Schutter-Lihotsky.', translation: '弗雷德里克的核心理念启发了第一个全配套厨房，由玛格丽特·舒特-利霍茨基于20世纪20年代设计。', meaning: 'v. 安装，配套（fitted）', source: '2016年6月六级第2套' }
     ],
@@ -22372,7 +22374,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:follow': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22401,7 +22403,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:force': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'But now, as then, powerful forces are ideologically opposed to the whole idea of government action.', translation: '但现在和当时一样，强大的力量在意识形态上反对政府行动的整个想法。', meaning: 'n. 力量', source: '2016年6月六级第1套' }
     ],
@@ -22433,7 +22435,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:forget': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22445,7 +22447,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:form': {
-    examCount: 13,
+    examCount: 19,
     examExamples: [
       { sentence: 'G) Any doctor who has wrestled with multiple forms from different insurers knows that simplification ought to save money.', translation: '任何与不同保险公司的多种表格搏斗过的医生都知道，简化应该能省钱。', meaning: 'n. 表格', source: '2016年6月六级第2套' }
     ],
@@ -22516,7 +22518,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:foster': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Having more women in Congress also fosters a greater sense of connection between female voters and government.', translation: '国会中有更多女性也促进了女性选民与政府之间更强的联系感。', meaning: 'v. 促进（fosters）', source: '2025年6月六级第2套' }
     ],
@@ -22563,7 +22565,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:free': {
-    examCount: 13,
+    examCount: 23,
     examExamples: [
       { sentence: 'G) Working-class parents, meanwhile, believe their children will naturally thrive, and give them far greater independence and time for free play.', translation: '工人阶级父母相信他们的孩子会自然茁壮成长，并给予他们更大的独立性和自由玩耍的时间。', meaning: 'adj. 自由的（free play）', source: '2017年6月六级第2套' }
     ],
@@ -22603,7 +22605,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:friend': {
-    examCount: 17,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22613,7 +22615,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:from': {
-    examCount: 174,
+    examCount: 183,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22646,14 +22648,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:full': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'The tiny island nation has set aside 500,000 square kilometres—80 percent—of its maritime territory, for full protection.', translation: '这个小岛国已经划出50万平方公里——其80%的海洋领土——进行全面保护。', meaning: 'adj. 完全的（full protection）', source: '2017年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:function': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'Robots capable of social engagement help with loneliness as well as cognitive functioning, but the robot itself doesn\'t have to engage directly—it can serve as an intermediary for human communication.', translation: '能够社交参与的机器人有助于缓解孤独感和认知功能，但机器人本身不必直接参与，它可以作为人类交流的中介。', meaning: 'n. 功能（functioning）', source: '2018年12月六级第2套' }
     ],
@@ -22667,7 +22669,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:fund': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'But the barriers are disappearing, in part because journals and funding agencies worldwide are encouraging scientists to make their data public.', translation: '但障碍正在消失，部分原因是世界各地的期刊和资助机构正在鼓励科学家公开他们的数据。', meaning: 'v. 资助（funding agencies）', source: '2017年6月六级第1套' }
     ],
@@ -22703,7 +22705,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:future': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [
       { sentence: 'O) Nick Perks, project director for Climate Solidarity, believes this sort of activity is where the future of environmental action lies.', translation: '气候团结组织的项目主管尼克·珀克斯认为，这类活动是环保行动的未来所在。', meaning: 'n. 未来', source: '2015年12月六级第1套' }
     ],
@@ -22801,7 +22803,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:gender': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22813,7 +22815,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:general': {
-    examCount: 13,
+    examCount: 16,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22825,7 +22827,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:generate': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'G) While companies like Facebook harvest attention to generate revenue from advertisers, other technologies have no such agenda.', translation: '虽然像Facebook这样的公司获取注意力以从广告商那里产生收入，但其他技术没有这样的议程。', meaning: 'v. 产生', source: '2017年12月六级第1套' }
     ],
@@ -22890,7 +22892,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:get': {
-    examCount: 55,
+    examCount: 58,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22914,7 +22916,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:give': {
-    examCount: 40,
+    examCount: 49,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22943,17 +22945,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:global': {
-    examCount: 44,
+    examCount: 46,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:globe': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:go': {
-    examCount: 37,
+    examCount: 41,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -22977,12 +22979,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:good': {
-    examCount: 85,
+    examCount: 94,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:government': {
-    examCount: 39,
+    examCount: 40,
     examExamples: [
       { sentence: 'N) Direct subsidies to research and development have been adopted by some governments but are a poor substitute for a carbon price.', translation: '一些政府已经采用了对研发的直接补贴，但这是碳价的糟糕替代品。', meaning: 'n. 政府', source: '2017年6月六级第1套' }
     ],
@@ -23011,7 +23013,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:grain': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'In most cases, the human waste is used on grain crops, which are eventually cooked, minimizing the risk of transmitting water-borne diseases.', translation: '在大多数情况下，人类排泄物用于粮食作物，这些作物最终会被煮熟，从而将水传播疾病的风险降到最低。', meaning: 'n. 谷物，粮食', source: '2016年6月六级第2套' }
     ],
@@ -23058,7 +23060,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:gratitude': {
-    examCount: 12,
+    examCount: 16,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23075,7 +23077,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:great': {
-    examCount: 43,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23127,7 +23129,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:group': {
-    examCount: 26,
+    examCount: 29,
     examExamples: [
       { sentence: 'A century\'s worth of calculated name changes point to the fact that naming any group is a politically freighted exercise.', translation: '一个世纪以来精心策划的名称变更表明，为任何群体命名都是一项带有政治色彩的行为。', meaning: 'n. 群体，团体', source: '2015年12月六级第2套' }
     ],
@@ -23191,7 +23193,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:half': {
-    examCount: 16,
+    examCount: 20,
     examExamples: [
       { sentence: 'It\'s no surprise, then, that more than half of American adults don\'t get the 7 to 9 hours of shut-eye every night as recommended by sleep experts.', translation: '因此，超过一半的美国成年人没有像睡眠专家建议的那样每晚睡7到9小时，这并不奇怪。', meaning: 'n. 一半', source: '2015年12月六级第1套' }
     ],
@@ -23217,7 +23219,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:hand': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'No decentralizing technology so far—not telephones, not television, and not the internet—has dented that human desire to shake hands, despite technologists\' predictions to the contrary.', translation: '到目前为止没有任何去中心化技术——电话、电视、互联网——削弱了人类握手的欲望，尽管技术专家的预测相反。', meaning: 'n. 手（shake hands）', source: '2020年12月六级第2套' }
     ],
@@ -23294,7 +23296,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:have': {
-    examCount: 395,
+    examCount: 440,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23306,7 +23308,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:he': {
-    examCount: 49,
+    examCount: 61,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23321,19 +23323,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:health': {
-    examCount: 39,
+    examCount: 41,
     examExamples: [
       { sentence: 'Health and environmental advocates have long urged U.S.', translation: '健康和环保倡导者长期以来一直敦促美国政府机构。', meaning: 'n. 健康', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:healthy': {
-    examCount: 6,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:hear': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23352,7 +23354,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:heavy': {
-    examCount: 1,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23386,7 +23388,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:help': {
-    examCount: 56,
+    examCount: 60,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23432,7 +23434,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:high': {
-    examCount: 38,
+    examCount: 41,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23444,7 +23446,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:highly': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23456,17 +23458,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:him': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:himself': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:hinder': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23483,7 +23485,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:his': {
-    examCount: 44,
+    examCount: 48,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23500,7 +23502,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:history': {
-    examCount: 15,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23512,7 +23514,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:hold': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23524,7 +23526,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:home': {
-    examCount: 17,
+    examCount: 21,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'n. 家，家庭', source: '2015年12月六级第2套' }
     ],
@@ -23563,7 +23565,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:hope': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'The two professors hope to refute that idea, claiming that just as when kids walk themselves through a process, adults can benefit from using language not just to communicate, but also to help "augment thinking".', translation: '两位教授希望反驳这个观点，声称成年人可以从使用语言中受益，不仅是为了交流，也是为了帮助增强思维。', meaning: 'v. 希望', source: '2017年6月六级第2套' }
     ],
@@ -23599,7 +23601,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:host': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23632,7 +23634,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:household': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Federal Reserve data reveals that the highest-income 40 percent of households owe approximately 60 percent of outstanding student debt, while the lowest 40 percent owe just under 20 percent.', translation: '美联储数据显示，收入最高的40%家庭欠约60%的未偿学生债务，而收入最低的40%家庭欠不到20%。', meaning: 'n. 家庭（households）', source: '2022年12月六级第2套' }
     ],
@@ -23644,12 +23646,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:how': {
-    examCount: 86,
+    examCount: 95,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:however': {
-    examCount: 38,
+    examCount: 45,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23661,7 +23663,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:human': {
-    examCount: 57,
+    examCount: 63,
     examExamples: [
       { sentence: 'P) The House bill would authorize the secretary of health and human services to negotiate drug prices.', translation: '众议院法案将授权卫生与公众服务部部长谈判药品价格。', meaning: 'adj. 人类的（health and human services）', source: '2016年6月六级第2套' }
     ],
@@ -23752,7 +23754,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:idea': {
-    examCount: 36,
+    examCount: 43,
     examExamples: [
       { sentence: 'N) Critics have charged that this sensible idea would lead to rationing of care.', translation: '批评者指控说，这个明智的想法会导致护理配给。', meaning: 'n. 想法，主意', source: '2016年6月六级第2套' }
     ],
@@ -23797,7 +23799,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:if': {
-    examCount: 100,
+    examCount: 110,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23831,12 +23833,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:illusion': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:imagine': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'I) Now imagine the same dinner, but instead of checking their phone, the person belches loudly.', translation: '现在想象同样的晚餐，但这个人不是看手机，而是大声打嗝。', meaning: 'v. 想象', source: '2017年12月六级第1套' }
     ],
@@ -23869,7 +23871,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:imperative': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'It is equally imperative to emphasize that being an expert on a topic does not automatically make a scholar qualified to communicate it to a nonscientific audience.', translation: '同样必须强调的是，成为某个主题的专家并不会自动使学者有资格向非科学受众传播它。', meaning: 'adj. 必要的', source: '2022年6月六级第2套' }
     ],
@@ -23904,19 +23906,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:importance': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'The experiment highlights the importance of morality: without it, how can a robot decide whom to save or what\'s best for humanity.', translation: '这个实验突出了道德的重要性：没有道德，机器人如何决定救谁或什么对人类最好。', meaning: 'n. 重要性', source: '2017年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:important': {
-    examCount: 26,
+    examCount: 32,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:impose': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'F) The Senate Finance bill would impose an excise tax on health insurance plans.', translation: '参议院财政法案将对医疗保险计划征收消费税。', meaning: 'v. 征收，强加', source: '2016年6月六级第2套' }
     ],
@@ -23937,19 +23939,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:improve': {
-    examCount: 20,
+    examCount: 25,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:improvement': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'When Liu, the UCLA sleep researcher and professor of medicine, brought 40 chronically sleep-restricted people into the lab for a weekend of sleep during which they logged about 10 hours per night, they showed improvements in the ability of insulin to process blood sugar.', translation: '当UCLA睡眠研究员、医学教授刘将40名长期睡眠不足的人带入实验室周末睡眠时，他们的胰岛素处理血糖的能力有所改善。', meaning: 'n. 改善，提高', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:in': {
-    examCount: 809,
+    examCount: 882,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -23983,7 +23985,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:incidence': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24000,7 +24002,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:include': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24034,7 +24036,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:increase': {
-    examCount: 39,
+    examCount: 40,
     examExamples: [
       { sentence: 'The Bureau of Labor Statistics projects that while the number of nurses will increase by 19 percent by 2022, demand will grow faster than supply.', translation: '劳工统计局预测，虽然到2022年护士数量将增加19%，但需求增长将快于供给。', meaning: 'v. 增加', source: '2018年12月六级第2套' }
     ],
@@ -24063,7 +24065,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:independent': {
-    examCount: 8,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24092,7 +24094,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:individual': {
-    examCount: 27,
+    examCount: 32,
     examExamples: [
       { sentence: 'I) The passive attitude we have to climate change as individuals can be altered by counting us in—and measuring us against—our peer group.', translation: '我们作为个人对气候变化的消极态度可以通过将我们纳入同伴群体并与同伴比较来改变。', meaning: 'n. 个人，个体', source: '2015年12月六级第1套' }
     ],
@@ -24148,7 +24150,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:inevitable': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'California has spent years preparing for "The Big One"—the inevitable earthquake that will undoubtedly unleash all kinds of havoc along the famous San Andreas fault.', translation: '加利福尼亚花了多年时间为大地震做准备，这场不可避免的地震无疑将沿着著名的圣安德烈亚斯断层释放各种破坏。', meaning: 'adj. 不可避免的', source: '2019年12月六级第1套' }
     ],
@@ -24165,7 +24167,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:infant': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'For infants and toddlers, ages 15 months to 2 years old, there\'s limited evidence from a couple of very small studies that they can learn new words from educational media, if and only if parents are watching alongside them.', translation: '对于15个月到2岁的婴幼儿，只有几项非常小的研究提供了有限的证据，表明当且仅当父母在旁边观看时，他们才能从教育媒体中学到新单词。', meaning: 'n. 婴儿（infants）', source: '2022年12月六级第2套' }
     ],
@@ -24211,7 +24213,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:influence': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'Although the Amish have lived with industrialized America for over two and a half centuries, they have moderated its influence on their personal lives, their families communities, and their values.', translation: '尽管阿米什人与工业化的美国共同生活了两个半世纪，他们已经缓和了其对个人生活、家庭和价值观的影响。', meaning: 'n. 影响', source: '2016年12月六级第2套' }
     ],
@@ -24274,7 +24276,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:injustice': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24289,7 +24291,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:innovation': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'J) Testing innovations do no good unless the good experiments are identified and expanded.', translation: '测试创新没有用，除非好的实验被识别和推广。', meaning: 'n. 创新', source: '2016年6月六级第2套' }
     ],
@@ -24393,7 +24395,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:institution': {
-    examCount: 8,
+    examCount: 11,
     examExamples: [
       { sentence: 'Museums and other institutions of informal learning may be better suited to teach this skill than elementary and secondary schools.', translation: '博物馆和其他非正式学习机构可能比小学和中学更适合教授这种技能。', meaning: 'n. 机构', source: '2015年12月六级第1套' }
     ],
@@ -24414,7 +24416,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:instruction': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [
       { sentence: 'For the study, five groups of participants were presented with a different set of audio instructions, some of which encouraged the participants to think amiably about themselves and others which persuaded them to think in a self-critical manner.', translation: '在这项研究中，五组参与者被呈现了不同的音频指令，其中一些鼓励参与者友善地思考自己，另一些则说服他们以自我批评的方式思考。', meaning: 'n. 指令（instructions）', source: '2022年6月六级第2套' }
     ],
@@ -24501,7 +24503,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:intelligent': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Online security cameras, intelligent lighting and a wealth of sensors that control both temperature and air quality are offering an unprecedented level of control.', translation: '在线安全摄像头、智能照明和大量控制温度和空气质量的传感器正在提供前所未有的控制水平。', meaning: 'adj. 智能的', source: '2017年12月六级第2套' }
     ],
@@ -24520,14 +24522,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:interact': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'A robot\'s appearance affects its ability to successfully interact with humans.', translation: '机器人的外观影响其成功与人类互动的能力。', meaning: 'v. 互动，相互作用', source: '2018年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:interaction': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24544,7 +24546,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:interest': {
-    examCount: 16,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24674,7 +24676,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:invent': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'The good news is that most of this technology is already invented.', translation: '好消息是，这项技术的大部分已经被发明了。', meaning: 'v. 发明', source: '2017年12月六级第2套' }
     ],
@@ -24686,7 +24688,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:invest': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24703,7 +24705,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:involve': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'J) Being stationed in Antarctica involves adapting to life on the planet\'s driest, windiest and coldest continent.', translation: '驻扎在南极洲需要适应这个星球上最干燥、风最大和最寒冷的大陆上的生活。', meaning: 'v. 涉及，需要', source: '2016年12月六级第2套' }
     ],
@@ -24764,7 +24766,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:its': {
-    examCount: 75,
+    examCount: 79,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24815,21 +24817,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:join': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'He will line up Monday in Antarctica for the first leg of the World Marathon Challenge—joining 32 other adventure seekers on an unusual journey where participants travel through different time zones and climates to run seven marathons on seven continents in seven days.', translation: '他将于周一在南极洲排队参加世界马拉松挑战赛的第一站，与其他32名冒险寻求者一起踏上一段不寻常的旅程，参与者穿越不同的时区和气候，在七天内跑完七大洲的七场马拉松。', meaning: 'v. 加入（joining）', source: '2022年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:journal': {
-    examCount: 13,
+    examCount: 18,
     examExamples: [
       { sentence: 'But the barriers are disappearing, in part because journals and funding agencies worldwide are encouraging scientists to make their data public.', translation: '但障碍正在消失，部分原因是世界各地的期刊和资助机构正在鼓励科学家公开他们的数据。', meaning: 'n. 期刊', source: '2017年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:journey': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24878,7 +24880,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:just': {
-    examCount: 51,
+    examCount: 55,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24951,7 +24953,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:kind': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -24982,7 +24984,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:know': {
-    examCount: 26,
+    examCount: 31,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25006,7 +25008,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:labor': {
-    examCount: 5,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25021,7 +25023,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:lack': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'In 2011 they released a landmark study titled "Academically Adrift," which documented the lack of intellectual growth experienced by many people enrolled in college.', translation: '2011年他们发布了一项具有里程碑意义的研究《学术漂泊》，记录了许多上大学的人所经历的智力成长缺失。', meaning: 'n. 缺乏，不足', source: '2015年12月六级第2套' }
     ],
@@ -25047,7 +25049,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:land': {
-    examCount: 32,
+    examCount: 33,
     examExamples: [
       { sentence: 'The battle is currently being waged on land, in greenhouses at the University of Barcelona.', translation: '这场战斗目前正在陆地上进行，在巴塞罗那大学的温室里。', meaning: 'n. 陆地', source: '2018年6月六级第1套' }
     ],
@@ -25066,14 +25068,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:lane': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'The New York transit strike of 1980 is credited with prompting several long-term changes in the city, including bus and bike lanes, and women wearing sports shoes to work.', translation: '1980年纽约公交罢工被认为促使了该市的几项长期变化，包括公交和自行车道，以及女性穿运动鞋上班。', meaning: 'n. 车道（bike lanes）', source: '2020年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:language': {
-    examCount: 6,
+    examCount: 25,
     examExamples: [
       { sentence: 'The two professors hope to refute that idea, claiming that just as when kids walk themselves through a process, adults can benefit from using language not just to communicate, but also to help "augment thinking".', translation: '两位教授希望反驳这个观点，声称成年人可以从使用语言中受益，不仅是为了交流，也是为了帮助增强思维。', meaning: 'n. 语言', source: '2017年6月六级第2套' }
     ],
@@ -25085,7 +25087,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:large': {
-    examCount: 11,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25095,7 +25097,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:last': {
-    examCount: 17,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25174,7 +25176,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:lead': {
-    examCount: 29,
+    examCount: 32,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25207,7 +25209,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:learn': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25224,7 +25226,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:leave': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25281,7 +25283,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:lend': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Though a layman of economics, at least I know that investing with borrowed money will turn the borrower into the predator rather than the decent and kind lender.', translation: '虽然我是经济学的门外汉，但至少我知道用借来的钱投资会把借款人变成捕食者，而不是体面善良的贷款人。', meaning: 'v. 借出（lender）', source: '2024年12月六级第1套' }
     ],
@@ -25307,7 +25309,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:let': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25319,7 +25321,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:level': {
-    examCount: 33,
+    examCount: 36,
     examExamples: [
       { sentence: 'N) Open science also offers junior researchers the chance to level the playing field by gaining better access to crucial data.', translation: '开放科学还为初级研究者提供了通过获得更好的关键数据访问权来公平竞争的机会。', meaning: 'v. 使平等（level the playing field）', source: '2017年12月六级第2套' }
     ],
@@ -25338,7 +25340,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:liberal': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'It is often said that elite colleges and universities do not train students, particularly those who study the liberal arts, for the workforce.', translation: '人们常说，精英学院和大学没有为职场培训学生，特别是那些学习文科的学生。', meaning: 'adj. 文科的（liberal arts）', source: '2022年6月六级第1套' }
     ],
@@ -25362,21 +25364,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:life': {
-    examCount: 63,
+    examCount: 68,
     examExamples: [
       { sentence: 'On top of the tragic loss of life, the accident in California will cast a long shadow over the future of space tourism, even before it has properly begun.', translation: '除了悲惨的生命损失，加州的事故还将给太空旅游的未来投下长长的阴影，甚至在它真正开始之前。', meaning: 'n. 生命', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:lifestyle': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'I) For other companies interested in reducing waste, helping the environment, and providing the sustainable lifestyles that consumers seek, here are some first steps for building a relationship with customers that focuses on recycling and restoring value to products.', translation: '对于其他有兴趣减少浪费、帮助环境并提供消费者所寻求的可持续生活方式的公司，这里有一些与客户建立关系的第一步。', meaning: 'n. 生活方式（lifestyles）', source: '2019年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:lifetime': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'G) In his lifetime, Marconi foresaw the development of television and the fax machine, GPS, radar, and the portable hand-held telephone.', translation: '在他的一生中，马可尼预见到了电视、传真机、GPS、雷达和便携式手持电话的发展。', meaning: 'n. 一生，终生', source: '2021年6月六级第1套' }
     ],
@@ -25397,7 +25399,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:like': {
-    examCount: 72,
+    examCount: 77,
     examExamples: [
       { sentence: 'New research says that those who can\'t seem to keep their inner monologues in are actually more likely to stay on task, remain focused better and show improved perception capabilities.', translation: '新研究表明，那些似乎无法抑制内心独白的人实际上更有可能坚持任务，保持更好的专注力，并表现出更好的感知能力。', meaning: 'v. 似乎（can\'t seem to）', source: '2017年6月六级第2套' }
     ],
@@ -25411,12 +25413,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:likely': {
-    examCount: 25,
+    examCount: 26,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:limit': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'The remaining 20 percent of the Palau seas will be reserved for local fishing by individuals and small-scale commercial fishing businesses with limited exports.', translation: '帕劳剩余20%的海域将保留给个人和出口有限的小型商业捕鱼企业进行当地捕鱼。', meaning: 'v. 限制（limited）', source: '2017年12月六级第2套' }
     ],
@@ -25450,7 +25452,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:listen': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'I was reminded of this again recently listening to an interview with Nicole Haddow, the author of Smashed Avocado, explaining how she cracked the property market at 31.', translation: '最近我在听碎牛油果作者妮可哈多的采访时再次想起了这一点，她解释了她如何在31岁时打入房地产市场。', meaning: 'v. 听（listening to）', source: '2021年6月六级第2套' }
     ],
@@ -25476,19 +25478,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:little': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'No wonder it has become fashionable to denounce many universities as little more than elaborate con-tricks.', translation: '难怪谴责许多大学只不过是精心设计的骗局已经成为时尚。', meaning: 'adj. 少的（little more than）', source: '2016年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:live': {
-    examCount: 19,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:livelihood': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'K) The unscrupulous commodification of food and the destruction of foodstuffs will continue to devastate soils, livelihoods and ecologies.', translation: '肆无忌惮的食品商品化和食品破坏将继续摧毁土壤、生计和生态。', meaning: 'n. 生计', source: '2020年12月六级第2套' }
     ],
@@ -25514,14 +25516,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:local': {
-    examCount: 22,
+    examCount: 24,
     examExamples: [
       { sentence: 'K) Other studies show that simply providing the facility for people to compare their energy use with the local average is enough to cause them to modify their behaviour.', translation: '其他研究表明，仅仅提供让人们将自己的能源使用与当地平均水平比较的设施，就足以使他们改变行为。', meaning: 'adj. 当地的', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:location': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'The retailer also announced the locations of 36 stores it will close in early 2016.', translation: '该零售商还宣布了将于2016年初关闭的36家门店的位置。', meaning: 'n. 位置', source: '2017年6月六级第1套' }
     ],
@@ -25557,7 +25559,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:logic': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'The same logic still holds: Consumption drives the American economy, and workers who are paid more can spend more.', translation: '同样的逻辑仍然成立：消费驱动美国经济，工资更高的工人可以花更多。', meaning: 'n. 逻辑', source: '2023年12月六级第1套' }
     ],
@@ -25569,19 +25571,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:long': {
-    examCount: 33,
+    examCount: 38,
     examExamples: [
       { sentence: 'Health and environmental advocates have long urged U.S.', translation: '健康和环保倡导者长期以来一直敦促美国政府机构。', meaning: 'adv. 长期地（have long urged）', source: '2015年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:longevity': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:look': {
-    examCount: 30,
+    examCount: 33,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25593,12 +25595,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:lose': {
-    examCount: 33,
+    examCount: 35,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:loss': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'On top of the tragic loss of life, the accident in California will cast a long shadow over the future of space tourism, even before it has properly begun.', translation: '除了悲惨的生命损失，加州的事故还将给太空旅游的未来投下长长的阴影，甚至在它真正开始之前。', meaning: 'n. 损失', source: '2015年12月六级第1套' }
     ],
@@ -25624,7 +25626,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:low': {
-    examCount: 22,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25655,12 +25657,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:luxury': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:machine': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [
       { sentence: 'Juries sympathetic to the victims of machines will punish entrepreneurs with company-crushing penalties and damages.', translation: '同情机器受害者的陪审团将用压垮公司的罚款和损害赔偿来惩罚企业家。', meaning: 'n. 机器', source: '2016年6月六级第2套' }
     ],
@@ -25674,7 +25676,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:magical': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25732,7 +25734,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:make': {
-    examCount: 115,
+    examCount: 130,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25744,7 +25746,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:mall': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Like a major department store in a mall, libraries attract large numbers of people, creating economic opportunities for numerous businesses and organizations in the surrounding area.', translation: '就像购物中心里的大型百货公司一样，图书馆吸引了大量人群，为周边地区的众多企业和组织创造了经济机会。', meaning: 'n. 购物中心', source: '2025年6月六级第1套' }
     ],
@@ -25793,7 +25795,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:manufacture': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'The do-it-yourself furniture and houseware company first developed a compelling set of capabilities to design, manufacture and ship furniture at low cost and sell it in a novel way in Sweden.', translation: '这家自己动手做家具和家居用品的公司首先发展了一套令人信服的能力，以低成本设计、制造和运输家具，并在瑞典以新颖的方式销售。', meaning: 'v. 制造', source: '2022年12月六级第2套' }
     ],
@@ -25805,7 +25807,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:many': {
-    examCount: 74,
+    examCount: 81,
     examExamples: [
       { sentence: 'In 2011 they released a landmark study titled "Academically Adrift," which documented the lack of intellectual growth experienced by many people enrolled in college.', translation: '2011年他们发布了一项具有里程碑意义的研究《学术漂泊》，记录了许多上大学的人所经历的智力成长缺失。', meaning: 'adj. 许多的', source: '2015年12月六级第2套' }
     ],
@@ -25841,7 +25843,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:market': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'Retail prices for a handful of tomatoes at local markets have risen from $0.50 to $2.50.', translation: '当地市场上一把番茄的零售价格从0.5美元涨到了2.5美元。', meaning: 'n. 市场', source: '2017年12月六级第1套' }
     ],
@@ -25874,7 +25876,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:material': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'P) In the end, sharing data, software and materials with colleagues can help an early-career researcher to gain recognition.', translation: '最终，与同事分享数据、软件和材料可以帮助早期职业研究者获得认可。', meaning: 'n. 材料', source: '2017年12月六级第2套' }
     ],
@@ -25910,7 +25912,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:may': {
-    examCount: 49,
+    examCount: 54,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -25927,7 +25929,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:mean': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [
       { sentence: 'Workers\' advocates have criticized Haslam\'s plan, saying it would mean some campus workers would lose their jobs or benefits.', translation: '工人倡导者批评了哈斯拉姆的计划，称这意味着一些校园工人将失去工作或福利。', meaning: 'v. 意味着', source: '2017年6月六级第2套' }
     ],
@@ -25979,7 +25981,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:media': {
-    examCount: 31,
+    examCount: 33,
     examExamples: [
       { sentence: 'F) Although the American Academy of Pediatrics offers guidelines recommending that parents model appropriate social media use for their children, it does not explicitly discuss oversharing by parents.', translation: '尽管美国儿科学会提供了指导方针建议父母为孩子树立适当使用社交媒体的榜样，但它没有明确讨论父母过度分享的问题。', meaning: 'n. 媒体（social media）', source: '2018年12月六级第1套' }
     ],
@@ -25991,7 +25993,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:medical': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26022,7 +26024,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:meet': {
-    examCount: 10,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26046,7 +26048,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:memory': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [
       { sentence: 'I) The study also found that when subjects thought about and later recalled descriptions in terms of their informational content, regions associated with factual memory became active.', translation: '研究还发现，当受试者思考并后来回忆描述的信息内容时，与事实记忆相关的区域变得活跃。', meaning: 'n. 记忆', source: '2018年6月六级第1套' }
     ],
@@ -26074,7 +26076,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:merely': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26091,7 +26093,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:method': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'These included measures to reduce air pollution, to control the damage to marine eco-systems, and to curb the degradation of land where modern agricultural methods were pursued without regard to the longer-term consequences.', translation: '这些包括减少空气污染、控制对海洋生态系统的损害，以及遏制土地退化的措施，在这些地方现代农业方法被追求而不顾长期后果。', meaning: 'n. 方法（methods）', source: '2022年12月六级第1套' }
     ],
@@ -26108,7 +26110,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:might': {
-    examCount: 27,
+    examCount: 34,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26168,7 +26170,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:million': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [
       { sentence: 'The notion of space tourism took hold in 2001 with a $20 million flight aboard a Russian spacecraft by Dennis Tito, a millionaire engineer with an adventurous streak.', translation: '太空旅游的概念在2001年流行起来，当时有冒险精神的百万富翁工程师丹尼斯·蒂托花2000万美元乘坐俄罗斯航天器飞行。', meaning: 'num. 百万', source: '2015年12月六级第1套' }
     ],
@@ -26235,7 +26237,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:miracle': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Regardless, the "miracle" created something of a boom in tourism for Bath and once Queen Anne had paid a visit in 1702, sealing it as the place to be, the whole nation flocked to the city.', translation: '无论如何，这个奇迹为巴斯创造了某种旅游繁荣，一旦安妮女王在1702年访问将其封为必去之地，整个国家都涌向这座城市。', meaning: 'n. 奇迹', source: '2022年6月六级第1套' }
     ],
@@ -26292,7 +26294,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:mobile': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'F) Marconi invented the idea of global communication-or, more straightforwardly, globally networked, mobile, wireless communication.', translation: '马可尼发明了全球通信的概念，或者更直接地说，全球网络化、移动、无线通信。', meaning: 'adj. 移动的', source: '2021年6月六级第1套' }
     ],
@@ -26316,7 +26318,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:modern': {
-    examCount: 12,
+    examCount: 18,
     examExamples: [
       { sentence: 'The elevation of the room that once belonged only to the servants to that of a design showcase for the modern family tells the story of a century of social change.', translation: '这个曾经只属于仆人的房间被提升为现代家庭的设计展示间，讲述了一个世纪社会变革的故事。', meaning: 'adj. 现代的', source: '2016年6月六级第2套' }
     ],
@@ -26352,7 +26354,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:money': {
-    examCount: 18,
+    examCount: 23,
     examExamples: [
       { sentence: 'G) Any doctor who has wrestled with multiple forms from different insurers knows that simplification ought to save money.', translation: '任何与不同保险公司的多种表格搏斗过的医生都知道，简化应该能省钱。', meaning: 'n. 钱', source: '2016年6月六级第2套' }
     ],
@@ -26405,7 +26407,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:moral': {
-    examCount: 2,
+    examCount: 4,
     examExamples: [
       { sentence: 'Although calls to share data often concentrate on the moral advantages of sharing, the practice is not purely altruistic.', translation: '尽管分享数据的呼吁通常集中在分享的道德优势上，但这种做法并非纯粹利他。', meaning: 'adj. 道德的', source: '2017年6月六级第1套' }
     ],
@@ -26496,7 +26498,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:much': {
-    examCount: 41,
+    examCount: 42,
     examExamples: [
       { sentence: 'Big, complicated systems on which much public safety depends should be built, programmed and sold by manufacturers who take responsibility.', translation: '公共安全高度依赖的大型复杂系统应该由承担责任的制造商来建造、编程和销售。', meaning: 'adv. 很，非常', source: '2016年6月六级第2套' }
     ],
@@ -26531,7 +26533,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:muscle': {
-    examCount: 7,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26557,7 +26559,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:must': {
-    examCount: 14,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26579,7 +26581,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:name': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26596,14 +26598,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:nation': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'N) A case can be made that rich nations export environmental problems, the most graphic example being climate change.', translation: '可以提出这样的论点：富裕国家输出环境问题，最生动的例子是气候变化。', meaning: 'n. 国家', source: '2016年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:national': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'Senator Hokkons Baules, lead sponsor of the Palau National Marine Sanctuary Act, said the sanctuary will "help build a secure future for the Palauan people".', translation: '帕劳国家海洋保护区法案的主要提案人参议员霍肯斯·鲍尔斯说，该保护区将帮助为帕劳人民建设一个安全的未来。', meaning: 'adj. 国家的', source: '2017年12月六级第2套' }
     ],
@@ -26617,7 +26619,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:native': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'O) Merian also made note of the help she received from the natives of Suriname, as well as slaves or servants that assisted her.', translation: '梅里安还记录了她从苏里南当地人以及帮助她的奴隶或仆人那里得到的帮助。', meaning: 'n. 当地人', source: '2018年12月六级第2套' }
     ],
@@ -26631,7 +26633,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:nature': {
-    examCount: 18,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26660,7 +26662,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:need': {
-    examCount: 67,
+    examCount: 72,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26686,7 +26688,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:neighbor': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'The neighbor who puts pesticides on his lawn rather than deal with annoying bees.', translation: '在草坪上喷洒杀虫剂而不是对付烦人的蜜蜂的邻居。', meaning: 'n. 邻居', source: '2022年12月六级第2套' }
     ],
@@ -26724,12 +26726,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:never': {
-    examCount: 7,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:new': {
-    examCount: 75,
+    examCount: 80,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26778,7 +26780,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:no': {
-    examCount: 50,
+    examCount: 54,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26821,7 +26823,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:normal': {
-    examCount: 1,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26836,7 +26838,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:not': {
-    examCount: 184,
+    examCount: 209,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26848,7 +26850,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:note': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'O) Merian also made note of the help she received from the natives of Suriname, as well as slaves or servants that assisted her.', translation: '梅里安还记录了她从苏里南当地人以及帮助她的奴隶或仆人那里得到的帮助。', meaning: 'n. 记录（made note of）', source: '2018年12月六级第2套' }
     ],
@@ -26860,7 +26862,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:nothing': {
-    examCount: 9,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26896,7 +26898,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:now': {
-    examCount: 32,
+    examCount: 35,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -26908,7 +26910,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:number': {
-    examCount: 15,
+    examCount: 16,
     examExamples: [
       { sentence: '"While these numbers are still being validated by the state, we feel any adjustments they might suggest will be immaterial," Morgan wrote.', translation: '虽然这些数字仍在由州验证，但我们认为它们可能建议的任何调整都将是无关紧要的。', meaning: 'n. 数字', source: '2017年6月六级第2套' }
     ],
@@ -26987,14 +26989,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:observation': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'H) The results of her decades\' worth of careful observations were detailed paintings and descriptions of European insects.', translation: '她数十年仔细观察的成果是欧洲昆虫的详细绘画和描述。', meaning: 'n. 观察', source: '2018年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:observe': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Despite the fact that workers are encouraged to intervene when they observe unsafe operations, this happens less than half of the time.', translation: '尽管鼓励工人在观察到不安全操作时进行干预，但这种情况发生的时间不到一半。', meaning: 'v. 观察', source: '2024年6月六级第1套' }
     ],
@@ -27039,7 +27041,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:occur': {
-    examCount: 15,
+    examCount: 18,
     examExamples: [
       { sentence: 'In West Africa, people have long chewed kola nuts as stimulants, because they contain caffeine that also occurs naturally in tea, coffee, and chocolate.', translation: '在西非，人们长期以来咀嚼可乐果作为兴奋剂，因为它们含有天然存在于茶、咖啡和巧克力中的咖啡因。', meaning: 'v. 存在，发生（occurs naturally）', source: '2017年12月六级第1套' }
     ],
@@ -27065,12 +27067,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:of': {
-    examCount: 1242,
+    examCount: 1381,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:off': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27080,7 +27082,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:offer': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27092,12 +27094,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:officer': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:official': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'Martin said officials were still working to analyze the data.', translation: '马丁说官员们仍在努力分析数据。', meaning: 'n. 官员', source: '2017年6月六级第2套' }
     ],
@@ -27114,7 +27116,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:often': {
-    examCount: 47,
+    examCount: 51,
     examExamples: [
       { sentence: 'The Amish are often perceived by other Americans to be relics of the past who live a simple, inflexible life dedicated to inconvenient out-dated customs.', translation: '阿米什人经常被其他美国人视为过去的遗迹，过着简单不灵活的生活，致力于不方便的过时习俗。', meaning: 'adv. 经常', source: '2016年12月六级第2套' }
     ],
@@ -27128,7 +27130,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:old': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27145,24 +27147,24 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:once': {
-    examCount: 16,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:one': {
-    examCount: 113,
+    examCount: 133,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:online': {
-    examCount: 20,
+    examCount: 22,
     examExamples: [
       { sentence: 'Plus, we live in a culture that caters to the late-nighter, from 24-hour grocery stores to online shopping sites that never close.', translation: '此外我们生活在一种迎合夜猫子的文化中，从24小时杂货店到从不关闭的在线购物网站。', meaning: 'adj. 在线的', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:only': {
-    examCount: 52,
+    examCount: 59,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27179,7 +27181,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:open': {
-    examCount: 13,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27191,7 +27193,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:operate': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'Commercial growing fields are astronomically huge and take thousands of man-hours to operate.', translation: '商业种植场大得惊人，需要数千个工时来运营。', meaning: 'v. 运营，操作', source: '2018年12月六级第1套' }
     ],
@@ -27217,14 +27219,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:opportunity': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'O) However, Brazil\'s stretch of misfortune has created opportunities for China.', translation: '然而，巴西的一连串不幸为中国创造了机会。', meaning: 'n. 机会', source: '2016年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:oppose': {
-    examCount: 7,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27255,7 +27257,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:or': {
-    examCount: 163,
+    examCount: 192,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27267,7 +27269,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:order': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27293,7 +27295,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:organization': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'Most organizations aspire to deploy significant change programs, only to find them nearly impossible to implement.', translation: '大多数组织渴望部署重大变革计划，却发现它们几乎不可能实施。', meaning: 'n. 组织（organizations）', source: '2025年6月六级第2套' }
     ],
@@ -27324,12 +27326,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:other': {
-    examCount: 95,
+    examCount: 121,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:otherwise': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27341,17 +27343,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:our': {
-    examCount: 115,
+    examCount: 133,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:ourselves': {
-    examCount: 6,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:out': {
-    examCount: 56,
+    examCount: 62,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27390,7 +27392,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:outlet': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Like many, Charlene experiences climate anxiety — a chronic fear of a climate catastrophe—and was, at the time, looking for an outlet.', translation: '像许多人一样，夏琳经历着气候焦虑，一种对气候灾难的长期恐惧，当时正在寻找一个发泄出口。', meaning: 'n. 发泄途径', source: '2025年6月六级第1套' }
     ],
@@ -27426,7 +27428,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:outside': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27436,7 +27438,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:over': {
-    examCount: 43,
+    examCount: 49,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27526,7 +27528,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:own': {
-    examCount: 35,
+    examCount: 40,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27576,7 +27578,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:paint': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'n. 油漆，涂料', source: '2015年12月六级第2套' }
     ],
@@ -27602,7 +27604,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:paper': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27614,7 +27616,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:paradox': {
-    examCount: 1,
+    examCount: 5,
     examExamples: [
       { sentence: 'I am fascinated with the paradox of horror—the strange fact that many people seek out scary entertainment.', translation: '我对恐怖的悖论着迷，许多人寻求可怕娱乐的奇怪事实。', meaning: 'n. 悖论，矛盾', source: '2024年12月六级第1套' }
     ],
@@ -27642,14 +27644,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:park': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'For all the fuss made about top speeds, cornering ability and acceleration, the most useful gadgets on a modern car are those which work when you\'re going very slowly: parking sensors, sound systems, and navigation apps which will show a way around upcoming traffic jams.', translation: '尽管对最高速度、转弯能力和加速度大惊小怪，现代汽车上最有用的小工具是停车传感器、音响系统和能显示绕过交通堵塞路线的导航应用。', meaning: 'v. 停车（parking sensors）', source: '2021年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:part': {
-    examCount: 35,
+    examCount: 43,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27661,7 +27663,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:participant': {
-    examCount: 22,
+    examCount: 23,
     examExamples: [
       { sentence: 'In one experiment, nearly 200 participants boarded a double-decker bus for a tour of Philadelphia.', translation: '在一个实验中，近200名参与者登上了一辆双层巴士进行费城之旅。', meaning: 'n. 参与者', source: '2018年6月六级第1套' }
     ],
@@ -27694,7 +27696,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:pass': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27735,7 +27737,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:past': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'The Amish are often perceived by other Americans to be relics of the past who live a simple, inflexible life dedicated to inconvenient out-dated customs.', translation: '阿米什人经常被其他美国人视为过去的遗迹，过着简单不灵活的生活，致力于不方便的过时习俗。', meaning: 'n. 过去', source: '2016年12月六级第2套' }
     ],
@@ -27766,7 +27768,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:patient': {
-    examCount: 5,
+    examCount: 8,
     examExamples: [
       { sentence: 'On the less cute and more scary side there is Actroid F, which is so human-like that some patients may not know the difference.', translation: '在不那么可爱、更可怕的一面是Actroid F，它如此像人，以至于一些病人可能不知道区别。', meaning: 'n. 病人', source: '2018年12月六级第2套' }
     ],
@@ -27792,7 +27794,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:pay': {
-    examCount: 23,
+    examCount: 26,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27835,7 +27837,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:people': {
-    examCount: 137,
+    examCount: 167,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27845,14 +27847,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:per': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'When Liu, the UCLA sleep researcher and professor of medicine, brought 40 chronically sleep-restricted people into the lab for a weekend of sleep during which they logged about 10 hours per night, they showed improvements in the ability of insulin to process blood sugar.', translation: '当UCLA睡眠研究员、医学教授刘将40名长期睡眠不足的人带入实验室周末睡眠时，他们的胰岛素处理血糖的能力有所改善。', meaning: 'prep. 每（per night）', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:perceive': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'There\'s also evidence that drawing talent is based on how accurately someone perceives the world.', translation: '也有证据表明，绘画天赋基于一个人如何准确地感知世界。', meaning: 'v. 感知，理解', source: '2021年6月六级第2套' }
     ],
@@ -27871,7 +27873,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:perfect': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'A sleeping pill will target one area of the brain, but there\'s never going to be a perfect sleeping pill.', translation: '安眠药会针对大脑的一个区域，但永远不会有完美的安眠药。', meaning: 'adj. 完美的', source: '2015年12月六级第1套' }
     ],
@@ -27883,7 +27885,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:perform': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Instead, they perform routine and laborious tasks, freeing nurses up to attend to patients with immediate needs.', translation: '相反，它们执行常规和费力的任务，解放护士去照顾有即时需求的病人。', meaning: 'v. 执行，履行', source: '2018年12月六级第2套' }
     ],
@@ -27902,7 +27904,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:period': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Part of the answer is that this is what always happens during periods of high unemployment.', translation: '部分答案是，这就是在高失业时期总是发生的事情。', meaning: 'n. 时期', source: '2016年6月六级第1套' }
     ],
@@ -27964,14 +27966,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:person': {
-    examCount: 17,
+    examCount: 21,
     examExamples: [
       { sentence: 'I) Now imagine the same dinner, but instead of checking their phone, the person belches loudly.', translation: '现在想象同样的晚餐，但这个人不是看手机，而是大声打嗝。', meaning: 'n. 人', source: '2017年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:personal': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -27981,7 +27983,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:personality': {
-    examCount: 7,
+    examCount: 10,
     examExamples: [
       { sentence: 'The results, published in the Journal of Personality and Social Psychology, surprised them.', translation: '发表在《人格与社会心理学杂志》上的结果让他们感到惊讶。', meaning: 'n. 人格，个性', source: '2018年6月六级第1套' }
     ],
@@ -28088,7 +28090,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:physical': {
-    examCount: 12,
+    examCount: 15,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28110,7 +28112,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:picture': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'According to a series of experiments published in the Quarterly Journal of Experimental Psychology, the act of using verbal clues to trigger mental pictures helps people function quicker.', translation: '根据发表在《实验心理学季刊》上的一系列实验，使用语言线索触发心理图像的行为帮助人们更快地运作。', meaning: 'n. 图像，画面', source: '2017年6月六级第2套' }
     ],
@@ -28164,7 +28166,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:place': {
-    examCount: 35,
+    examCount: 42,
     examExamples: [
       { sentence: 'The essential place to visit, however, was Italy.', translation: '然而，必去的地方是意大利。', meaning: 'n. 地方', source: '2017年6月六级第2套' }
     ],
@@ -28178,7 +28180,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:plan': {
-    examCount: 26,
+    examCount: 27,
     examExamples: [
       { sentence: 'I) Another type of momentum we have to think about when planning for changes in our energy systems is labor-pool momentum.', translation: '在规划能源系统变革时，我们需要考虑的另一种动量是劳动力池动量。', meaning: 'v. 计划，规划', source: '2015年12月六级第2套' }
     ],
@@ -28258,7 +28260,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:plenty': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28282,7 +28284,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:plus': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28294,7 +28296,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:point': {
-    examCount: 20,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28321,14 +28323,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:policy': {
-    examCount: 23,
+    examCount: 27,
     examExamples: [
       { sentence: 'The government has moved reluctantly into a sensible public health policy.', translation: '政府不情愿地采取了一项明智的公共卫生政策。', meaning: 'n. 政策', source: '2016年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:political': {
-    examCount: 14,
+    examCount: 16,
     examExamples: [
       { sentence: 'A century\'s worth of calculated name changes point to the fact that naming any group is a politically freighted exercise.', translation: '一个世纪以来精心策划的名称变更表明，为任何群体命名都是一项带有政治色彩的行为。', meaning: 'adj. 政治的', source: '2015年12月六级第2套' }
     ],
@@ -28355,21 +28357,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:poor': {
-    examCount: 18,
+    examCount: 21,
     examExamples: [
       { sentence: 'The report focused on poor urban areas, where farms in or near cities supply relatively inexpensive food.', translation: '该报告聚焦于贫困城市地区，那里城市内或附近的农场供应相对便宜的食物。', meaning: 'adj. 贫困的', source: '2016年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:popular': {
-    examCount: 4,
+    examCount: 7,
     examExamples: [
       { sentence: 'Even people whose data are less popular can benefit.', translation: '即使数据不太受欢迎的人也能受益。', meaning: 'adj. 受欢迎的', source: '2017年6月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:population': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'Populations and economic activity grew slowly for much of human history.', translation: '在人类历史的大部分时间里，人口和经济活动增长缓慢。', meaning: 'n. 人口', source: '2020年12月六级第2套' }
     ],
@@ -28402,14 +28404,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:positive': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'I) We need an acknowledgement of our present ecological plight but also a language of positive change, visions of a better future.', translation: '我们需要承认我们当前的生态困境，但也需要一种积极变化的语言，对更美好未来的愿景。', meaning: 'adj. 积极的', source: '2020年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:possibility': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28426,12 +28428,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:potential': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:poverty': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28441,7 +28443,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:power': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'K) Today\'s saving powers will not come from a deus ex machina.', translation: '今天的拯救力量不会来自解围之神。', meaning: 'n. 力量（saving powers）', source: '2022年6月六级第2套' }
     ],
@@ -28460,7 +28462,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:practice': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [
       { sentence: 'While the practice carries serious health risks for many, those dangers are outweighed by the social and economic gains.', translation: '虽然这种做法对许多人带来严重的健康风险，但这些危险被社会和经济收益所抵消。', meaning: 'n. 做法，实践', source: '2016年6月六级第2套' }
     ],
@@ -28586,7 +28588,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:present': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'adj. 存在的，出现的', source: '2015年12月六级第2套' }
     ],
@@ -28620,7 +28622,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:pressure': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'But that isn\'t why the government—under pressure from cancer charities, health workers and the Labour party—has agreed to legislate for standardised packaging.', translation: '但这并不是政府在癌症慈善机构、卫生工作者和工党的压力下同意立法实施标准化包装的原因。', meaning: 'n. 压力', source: '2016年12月六级第2套' }
     ],
@@ -28632,7 +28634,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:presume': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28658,7 +28660,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:prevent': {
-    examCount: 4,
+    examCount: 10,
     examExamples: [
       { sentence: 'Ogbeh says experts are investigating how to control the pest\'s damage and prevent its spread, which has gone largely unchecked until now.', translation: '专家正在研究如何控制害虫的损害并防止其传播。', meaning: 'v. 防止，阻止', source: '2017年12月六级第1套' }
     ],
@@ -28675,7 +28677,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:price': {
-    examCount: 23,
+    examCount: 25,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28692,7 +28694,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:primitive': {
-    examCount: 1,
+    examCount: 6,
     examExamples: [
       { sentence: 'In 1937, the world-renowned anthropologist Margaret Mead published Cooperation and Competition among Primitive Peoples, based on her studies of several societies that did not prize competition.', translation: '1937年，世界著名的人类学家玛格丽特米德出版了原始民族的合作与竞争，基于她对几个不重视竞争的社会的研究。', meaning: 'adj. 原始的（Primitive Peoples）', source: '2023年12月六级第2套' }
     ],
@@ -28735,7 +28737,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:private': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'How Virgin Galactic, regulators and the public respond to this most recent tragedy will determine whether and how soon private space travel can transcend that playground.', translation: '维珍银河、监管机构和公众如何回应这一最近的悲剧，将决定私人太空旅行能否以及多快能超越那个游乐场。', meaning: 'adj. 私人的', source: '2015年12月六级第1套' }
     ],
@@ -28766,7 +28768,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:problem': {
-    examCount: 36,
+    examCount: 41,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28785,7 +28787,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:process': {
-    examCount: 24,
+    examCount: 27,
     examExamples: [
       { sentence: 'When Liu, the UCLA sleep researcher and professor of medicine, brought 40 chronically sleep-restricted people into the lab for a weekend of sleep during which they logged about 10 hours per night, they showed improvements in the ability of insulin to process blood sugar.', translation: '当UCLA睡眠研究员、医学教授刘将40名长期睡眠不足的人带入实验室周末睡眠时，他们的胰岛素处理血糖的能力有所改善。', meaning: 'v. 处理，加工', source: '2015年12月六级第1套' }
     ],
@@ -28804,7 +28806,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:product': {
-    examCount: 28,
+    examCount: 29,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'n. 产品', source: '2015年12月六级第2套' }
     ],
@@ -28838,7 +28840,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:professional': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'The study\'s most striking findings shed light on the racial biases permeating the professional world.', translation: '该研究最惊人的发现揭示了渗透在职业世界中的种族偏见。', meaning: 'adj. 职业的，专业的', source: '2015年12月六级第2套' }
     ],
@@ -28918,19 +28920,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:prominent': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'American families and prominent business leaders are aware that there\'s a big problem with automation.', translation: '美国家庭和杰出的商界领袖都意识到自动化存在一个大问题。', meaning: 'adj. 杰出的', source: '2021年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:promise': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:promote': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -28992,7 +28994,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:proposal': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29019,7 +29021,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:protect': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'M) Many advocates think that transparent data procedures with a date and time stamp will protect scientists from being scooped.', translation: '许多倡导者认为，带有日期和时间戳的透明数据程序将保护科学家不被抢先发表。', meaning: 'v. 保护', source: '2017年12月六级第2套' }
     ],
@@ -29050,7 +29052,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:provide': {
-    examCount: 21,
+    examCount: 25,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29074,7 +29076,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:psychologist': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29086,21 +29088,21 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:public': {
-    examCount: 31,
+    examCount: 44,
     examExamples: [
       { sentence: 'How Virgin Galactic, regulators and the public respond to this most recent tragedy will determine whether and how soon private space travel can transcend that playground.', translation: '维珍银河、监管机构和公众如何回应这一最近的悲剧，将决定私人太空旅行能否以及多快能超越那个游乐场。', meaning: 'n. 公众', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:publication': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Women receive lower salaries and face greater childcare demands, for instance, which can result in fewer publications and grants.', translation: '例如，女性获得的薪水较低，面临更大的育儿需求，这可能导致更少的出版物和资助。', meaning: 'n. 出版物（publications）', source: '2023年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:publish': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'According to a series of experiments published in the Quarterly Journal of Experimental Psychology, the act of using verbal clues to trigger mental pictures helps people function quicker.', translation: '根据发表在《实验心理学季刊》上的一系列实验，使用语言线索触发心理图像的行为帮助人们更快地运作。', meaning: 'v. 发表，出版', source: '2017年6月六级第2套' }
     ],
@@ -29147,7 +29149,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:purpose': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Because it is one of the most difficult fields to contain for the purpose of statistical quantification.', translation: '因为它是为了统计量化目的而最难控制的领域之一。', meaning: 'n. 目的（for the purpose of）', source: '2020年12月六级第1套' }
     ],
@@ -29173,7 +29175,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:put': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29195,7 +29197,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:quality': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'Online security cameras, intelligent lighting and a wealth of sensors that control both temperature and air quality are offering an unprecedented level of control.', translation: '在线安全摄像头、智能照明和大量控制温度和空气质量的传感器正在提供前所未有的控制水平。', meaning: 'n. 质量（air quality）', source: '2017年12月六级第2套' }
     ],
@@ -29249,7 +29251,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:question': {
-    examCount: 14,
+    examCount: 15,
     examExamples: [
       { sentence: 'N) Bottom Line: if you think you need more protein in your diet, consider these questions.', translation: '底线：如果你认为你的饮食中需要更多蛋白质，考虑这些问题。', meaning: 'n. 问题', source: '2019年12月六级第2套' }
     ],
@@ -29287,7 +29289,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:race': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29320,7 +29322,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:raise': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29361,19 +29363,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:rare': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:rate': {
-    examCount: 21,
+    examCount: 22,
     examExamples: [
       { sentence: 'E) Both bills would reduce the rate of growth in annual Medicare payments to hospitals.', translation: '两个法案都将降低每年向医院支付的医疗保险费用的增长率。', meaning: 'n. 比率，速度', source: '2016年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:rather': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29428,12 +29430,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:read': {
-    examCount: 2,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:reader': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'Less than half of all American adults were proficient readers in 2017.', translation: '2017年，不到一半的美国成年人是熟练的阅读者。', meaning: 'n. 阅读者（readers）', source: '2023年6月六级第1套' }
     ],
@@ -29452,12 +29454,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:real': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:reality': {
-    examCount: 19,
+    examCount: 23,
     examExamples: [
       { sentence: 'The existence of such ideals, without the tempering of the reality of a job or profession, rapidly leads adolescents to become intolerant of the non-idealistic world.', translation: '这种理想的存在，没有工作或职业现实的调和，迅速导致青少年变得对非理想主义世界不宽容。', meaning: 'n. 现实', source: '2016年6月六级第1套' }
     ],
@@ -29469,7 +29471,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:really': {
-    examCount: 15,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29481,7 +29483,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:reason': {
-    examCount: 28,
+    examCount: 31,
     examExamples: [
       { sentence: 'I) Virtually all experts agree that the fee-for-service system is a primary reason that the cost of care is so high.', translation: '几乎所有专家都同意，按服务收费制度是护理成本如此之高的主要原因。', meaning: 'n. 原因', source: '2016年6月六级第2套' }
     ],
@@ -29502,14 +29504,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:receive': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'But SAG-AFTRA says voice actors don\'t receive residuals for their gaming work.', translation: '但SAG-AFTRA表示，配音演员不会因为他们的游戏工作获得追加酬金。', meaning: 'v. 收到，获得', source: '2019年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:recent': {
-    examCount: 36,
+    examCount: 37,
     examExamples: [
       { sentence: 'But recently, companies have begun to plan more affordable "suborbital" flights—briefer ventures just to the edge of space\'s vast darkness.', translation: '但最近公司开始计划更实惠的亚轨道飞行——更短暂的冒险，只到太空广阔黑暗的边缘。', meaning: 'adj. 最近的（recently）', source: '2015年12月六级第1套' }
     ],
@@ -29547,7 +29549,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:recognise': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29629,7 +29631,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:refer': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'The "coca" in the name referred to the extracts of coca leaf that the drink\'s originator, chemist John Pemberton, mixed with his sugary syrup.', translation: '名称中的coca指的是古柯叶提取物，该饮料的发明者将其与含糖糖浆混合。', meaning: 'v. 指的是（refer to）', source: '2017年12月六级第1套' }
     ],
@@ -29660,7 +29662,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:regard': {
-    examCount: 7,
+    examCount: 9,
     examExamples: [
       { sentence: 'The issue of climate change also illustrates how the public acceptance and understanding of science can influence governmental decision-making with regard to regulation, science policy and research funding.', translation: '气候变化问题也说明了公众对科学的接受和理解如何影响政府在监管、科学政策和研究资助方面的决策。', meaning: 'n. 方面（with regard to）', source: '2018年12月六级第1套' }
     ],
@@ -29731,7 +29733,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:relationship': {
-    examCount: 17,
+    examCount: 20,
     examExamples: [
       { sentence: 'Hacker\'s argument has met with opposition from other math educators who say what\'s needed is to help students develop a better relationship with math earlier.', translation: '哈克的论点遭到了其他数学教育工作者的反对，他们说需要的是帮助学生更早地与数学建立更好的关系。', meaning: 'n. 关系', source: '2018年12月六级第2套' }
     ],
@@ -29745,7 +29747,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:relatively': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29827,7 +29829,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:remember': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29912,7 +29914,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:report': {
-    examCount: 28,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29956,7 +29958,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:require': {
-    examCount: 20,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -29968,14 +29970,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:research': {
-    examCount: 56,
+    examCount: 67,
     examExamples: [
       { sentence: 'When Liu, the UCLA sleep researcher and professor of medicine, brought 40 chronically sleep-restricted people into the lab for a weekend of sleep during which they logged about 10 hours per night, they showed improvements in the ability of insulin to process blood sugar.', translation: '当UCLA睡眠研究员、医学教授刘将40名长期睡眠不足的人带入实验室周末睡眠时，他们的胰岛素处理血糖的能力有所改善。', meaning: 'n. 研究（researcher）', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:researcher': {
-    examCount: 42,
+    examCount: 57,
     examExamples: [
       { sentence: 'But if it was known that "Black" people were viewed differently from "African Americans," researchers, until now, hadn\'t identified what that gap in perception was derived from.', translation: '但如果已知黑人被看待的方式与非裔美国人不同，那么研究人员直到现在还没有确定这种认知差距源于何处。', meaning: 'n. 研究人员', source: '2015年12月六级第2套' }
     ],
@@ -30018,7 +30020,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:respond': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'How Virgin Galactic, regulators and the public respond to this most recent tragedy will determine whether and how soon private space travel can transcend that playground.', translation: '维珍银河、监管机构和公众如何回应这一最近的悲剧，将决定私人太空旅行能否以及多快能超越那个游乐场。', meaning: 'v. 回应，反应', source: '2015年12月六级第1套' }
     ],
@@ -30047,7 +30049,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:rest': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'However, if a 1916 piece by her great-niece is to be trusted, Hale claimed for the rest of her life that "Some other people pretended that someone else wrote the poem".', translation: '如果她的侄孙女1916年的一篇文章可信的话，黑尔在余生中声称其他一些人假装是别人写了这首诗。', meaning: 'n. 剩余（the rest of）', source: '2018年6月六级第2套' }
     ],
@@ -30073,12 +30075,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:restricted': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:result': {
-    examCount: 27,
+    examCount: 36,
     examExamples: [
       { sentence: 'The results of a recent experiment showed that professors can use standardized metrics to measure how well students do in three key areas: critical thinking, written communication, and quantitative literacy.', translation: '最近一项实验的结果表明，教授可以使用标准化指标来衡量学生在三个关键领域的表现：批判性思维、书面沟通和定量素养。', meaning: 'n. 结果', source: '2017年6月六级第1套' }
     ],
@@ -30123,7 +30125,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:retrieve': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Toyohashi University of Technology has developed Terapio, a robotic medical cart that can make hospital rounds, deliver medications and other items, and retrieve records.', translation: '丰桥技术科学大学开发了Terapio，一种机器人医疗车，可以查房、送药和其他物品，并检索记录。', meaning: 'v. 检索，取回', source: '2018年12月六级第2套' }
     ],
@@ -30135,7 +30137,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:reveal': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [
       { sentence: 'E) In her work, she revealed a side of nature so exotic, dramatic and valuable to Europeans of the time that she received much acclaim.', translation: '在她的作品中，她揭示了大自然的一面，如此异国情调、戏剧性且对当时的欧洲人有价值，以至于她获得了很多赞誉。', meaning: 'v. 揭示，展现', source: '2018年12月六级第2套' }
     ],
@@ -30190,7 +30192,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:rich': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [
       { sentence: 'L) This view assumes that rich societies will invest in environmental care.', translation: '这种观点假设富裕社会将投资于环境保护。', meaning: 'adj. 富裕的', source: '2016年6月六级第1套' }
     ],
@@ -30212,7 +30214,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:right': {
-    examCount: 21,
+    examCount: 30,
     examExamples: [
       { sentence: 'N) Erica is proof that a great-grandmother can help to lead the revolution if you get the psychology right.', translation: '埃丽卡证明了，如果你掌握了心理学，一位曾祖母也能帮助领导这场革命。', meaning: 'adj. 正确的', source: '2015年12月六级第1套' }
     ],
@@ -30314,7 +30316,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:root': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Peter Wohlleben\'s book The Hidden Life of Trees (2015), an international bestseller, suggests that trees can warn each other of danger through a "wood wide web" of roots and fungi.', translation: '彼得沃莱本的书树的隐秘生活是一本国际畅销书，它表明树木可以通过由根和真菌组成的木维网互相警告危险。', meaning: 'n. 根（roots）', source: '2022年6月六级第2套' }
     ],
@@ -30378,7 +30380,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:run': {
-    examCount: 14,
+    examCount: 16,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30402,7 +30404,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:safe': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'During the trials, the robot algorithms and mechanics will be fine-tuned to make it better suited to ailing livestock and ensure it safely navigates around potential hazards including trees, mud, swamps, and hills.', translation: '在试验期间，机器人算法和机械装置将被微调，使其更适合生病的牲畜，并确保它安全地绕过潜在危险包括树木、泥浆、沼泽和山丘。', meaning: 'adj. 安全的（safely）', source: '2018年12月六级第1套' }
     ],
@@ -30428,7 +30430,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sake': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30438,26 +30440,26 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:salary': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Average starting salaries give a clear indication of what type of training society needs its new workers to have.', translation: '平均起薪清楚地表明了社会需要新工人接受什么样的培训。', meaning: 'n. 薪水（salaries）', source: '2018年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:sale': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'At the time, coca leaf extract mixed with wine was a common tonic, and Pemberton\'s sweet brew was a way to get around local laws prohibiting the sale of alcohol.', translation: '当时古柯叶提取物与酒混合是一种常见滋补品，彭伯顿的甜酿是一种规避当地禁止销售酒精法律的方法。', meaning: 'n. 销售', source: '2017年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:same': {
-    examCount: 34,
+    examCount: 35,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:sample': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Those who have made their fortunes in the city often buy second homes in the countryside, visiting intermittently for a sample of a supposedly simple life.', translation: '那些在城市发财的人经常在农村购买第二套住房，间歇性地访问以体验一种据称简单的生活。', meaning: 'n. 体验（a sample of）', source: '2024年12月六级第2套' }
     ],
@@ -30498,7 +30500,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:say': {
-    examCount: 81,
+    examCount: 84,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'v. 说，称', source: '2015年12月六级第2套' }
     ],
@@ -30567,26 +30569,26 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:school': {
-    examCount: 30,
+    examCount: 32,
     examExamples: [
       { sentence: 'Museums and other institutions of informal learning may be better suited to teach this skill than elementary and secondary schools.', translation: '博物馆和其他非正式学习机构可能比小学和中学更适合教授这种技能。', meaning: 'n. 学校', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:science': {
-    examCount: 28,
+    examCount: 30,
     examExamples: [
       { sentence: 'L) Social science can also teach politicians how to avoid our collective capacity for self-destructive behaviour.', translation: '社会科学也可以教政治家如何避免我们集体自我毁灭行为的能力。', meaning: 'n. 科学', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:scientist': {
-    examCount: 21,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:score': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'Researchers used ACT scores as a measure of intellectual aptitude.', translation: '研究人员使用ACT分数作为智力能力的衡量标准。', meaning: 'n. 分数', source: '2018年12月六级第2套' }
     ],
@@ -30652,14 +30654,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:seat': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Their heart rate is elevated, they occasionally glance around nervously, and they sometimes jump collectively in their seats, and emit high-pitched warning calls.', translation: '他们的心率升高，偶尔紧张地环顾四周，有时在座位上集体跳起来，并发出尖锐的警告叫声。', meaning: 'n. 座位（seats）', source: '2024年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:second': {
-    examCount: 7,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30706,7 +30708,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:see': {
-    examCount: 62,
+    examCount: 65,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30725,7 +30727,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:seem': {
-    examCount: 28,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30752,7 +30754,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:self': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30779,7 +30781,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sense': {
-    examCount: 28,
+    examCount: 32,
     examExamples: [
       { sentence: 'For this reason, community interventions and government job programs that offer summer and vacation work are not only economically beneficial but also help to stimulate the adolescent\'s sense of worth.', translation: '提供暑期和假期工作的社区干预和政府就业项目不仅在经济上有益，而且有助于激发青少年的价值感。', meaning: 'n. 感觉（sense of worth）', source: '2016年6月六级第1套' }
     ],
@@ -30810,7 +30812,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:separate': {
-    examCount: 2,
+    examCount: 4,
     examExamples: [
       { sentence: 'Thus, it is more important than ever to separate the factual from the possible or merely speculative in how we communicate.', translation: '因此，在我们的交流中，将事实与可能的或仅仅是推测的区分开来比以往任何时候都更加重要。', meaning: 'v. 分离，区分', source: '2023年12月六级第2套' }
     ],
@@ -30829,7 +30831,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:serious': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30841,12 +30843,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:serve': {
-    examCount: 10,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:service': {
-    examCount: 16,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30858,7 +30860,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:set': {
-    examCount: 23,
+    examCount: 25,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30875,7 +30877,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:several': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'H) And the World Resource Institute in its World Resource 2005 report produced several such examples from Africa and Asia.', translation: '世界资源研究所在其《2005年世界资源》报告中提供了几个来自非洲和亚洲的此类例子。', meaning: 'adj. 几个', source: '2016年6月六级第1套' }
     ],
@@ -30894,7 +30896,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:shadow': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'On top of the tragic loss of life, the accident in California will cast a long shadow over the future of space tourism, even before it has properly begun.', translation: '除了悲惨的生命损失，加州的事故还将给太空旅游的未来投下长长的阴影，甚至在它真正开始之前。', meaning: 'n. 阴影（cast a shadow）', source: '2015年12月六级第1套' }
     ],
@@ -30930,7 +30932,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:share': {
-    examCount: 24,
+    examCount: 31,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -30969,7 +30971,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:ship': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'Europeans did not know of them until the 1500s when Portuguese ships arrived on the coast of what is now Sierra Leone.', translation: '欧洲人直到16世纪才知道它们，当时葡萄牙船只抵达了现在的塞拉利昂海岸。', meaning: 'n. 船', source: '2017年12月六级第1套' }
     ],
@@ -31024,7 +31026,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:should': {
-    examCount: 33,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31036,7 +31038,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:show': {
-    examCount: 48,
+    examCount: 54,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31075,7 +31077,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:side': {
-    examCount: 16,
+    examCount: 20,
     examExamples: [
       { sentence: 'They found the east side of the pyramid to be a maximum of 5.5 inches shorter than the west side.', translation: '他们发现金字塔的东侧最多比西侧短5.5英寸。', meaning: 'n. 边，侧', source: '2018年6月六级第1套' }
     ],
@@ -31089,14 +31091,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sign': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'Common research has long held that talking themselves through a task helps children learn, although doing so when you\'ve apparently matured is not a great sign of brilliance.', translation: '长期以来普通研究认为自言自语完成任务有助于孩子学习，尽管当你显然已经成熟时这样做并不是聪明的好迹象。', meaning: 'n. 迹象，标志', source: '2017年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:signal': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31106,7 +31108,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:significant': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'Two years before, a nationwide study of college graduates had shown that more than a third had made no significant gains in such mental abilities during their school years.', translation: '两年前，一项针对大学毕业生的全国性研究表明，超过三分之一的人在学年期间在心智能力方面没有取得显著进步。', meaning: 'adj. 显著的', source: '2017年6月六级第1套' }
     ],
@@ -31146,7 +31148,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:similar': {
-    examCount: 19,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31182,7 +31184,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:single': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'In an ever-more complex and synthetic world, our saving powers won\'t come from a single source.', translation: '在一个日益复杂和合成的世界里，我们的拯救力量不会来自单一来源。', meaning: 'adj. 单一的（single source）', source: '2022年6月六级第2套' }
     ],
@@ -31240,7 +31242,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:skill': {
-    examCount: 13,
+    examCount: 16,
     examExamples: [
       { sentence: 'These students need to build skills and knowledge during college if they are to use their degrees as a stepping-stone to middle-class mobility.', translation: '这些学生需要在大学期间培养技能和知识，如果他们要将学位作为迈向中产阶级流动的垫脚石的话。', meaning: 'n. 技能', source: '2015年12月六级第2套' }
     ],
@@ -31287,7 +31289,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sleep': {
-    examCount: 16,
+    examCount: 17,
     examExamples: [
       { sentence: 'It\'s no surprise, then, that more than half of American adults don\'t get the 7 to 9 hours of shut-eye every night as recommended by sleep experts.', translation: '因此，超过一半的美国成年人没有像睡眠专家建议的那样每晚睡7到9小时，这并不奇怪。', meaning: 'n. 睡眠', source: '2015年12月六级第1套' }
     ],
@@ -31313,7 +31315,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:small': {
-    examCount: 31,
+    examCount: 32,
     examExamples: [
       { sentence: 'The amount spent on interactive advertising on television is still small.', translation: '花在电视互动广告上的金额仍然很小。', meaning: 'adj. 小的', source: '2016年6月六级第1套' }
     ],
@@ -31377,7 +31379,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:so': {
-    examCount: 74,
+    examCount: 85,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31392,7 +31394,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:social': {
-    examCount: 70,
+    examCount: 74,
     examExamples: [
       { sentence: 'Laura Hamilton, the author of a study on parents who pay for college, will argue in a forthcoming book that college administrations are overly concerned with the social and athletic activities of their students.', translation: '劳拉·汉密尔顿是一项关于为大学付费的父母的研究的作者，她将在一本即将出版的书中主张，大学管理部门过度关注学生的社交和体育活动。', meaning: 'adj. 社交的，社会的', source: '2015年12月六级第2套' }
     ],
@@ -31404,7 +31406,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:society': {
-    examCount: 26,
+    examCount: 31,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31435,7 +31437,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:solidarity': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [
       { sentence: 'O) Nick Perks, project director for Climate Solidarity, believes this sort of activity is where the future of environmental action lies.', translation: '气候团结组织的项目主管尼克·珀克斯认为，这类活动是环保行动的未来所在。', meaning: 'n. 团结', source: '2015年12月六级第1套' }
     ],
@@ -31468,29 +31470,29 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:solve': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'G) Hypothetically, it is possible for machines to learn to solve any problem on earth relating to the physical interaction of all things within a defined or contained environment by using artificial intelligence and machine learning.', translation: '假设地说，机器有可能通过使用人工智能和机器学习，学会解决地球上与定义或包含环境中所有事物物理相互作用相关的任何问题。', meaning: 'v. 解决，解答', source: '2020年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:some': {
-    examCount: 86,
+    examCount: 97,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:someone': {
-    examCount: 12,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:something': {
-    examCount: 26,
+    examCount: 29,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:sometimes': {
-    examCount: 14,
+    examCount: 16,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31527,14 +31529,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sort': {
-    examCount: 3,
+    examCount: 5,
     examExamples: [
       { sentence: 'O) Nick Perks, project director for Climate Solidarity, believes this sort of activity is where the future of environmental action lies.', translation: '气候团结组织的项目主管尼克·珀克斯认为，这类活动是环保行动的未来所在。', meaning: 'n. 种类（this sort of）', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:sound': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [
       { sentence: 'But even without gadgets that understand our spoken commands, research suggests that, as bizarre as it sounds, under certain circumstances, people regularly ascribe human traits to everyday objects.', translation: '但即使没有理解口头命令的小工具，研究表明尽管听起来奇怪，在某些情况下人们经常将人类特征归因于日常物品。', meaning: 'v. 听起来', source: '2019年12月六级第2套' }
     ],
@@ -31563,7 +31565,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:space': {
-    examCount: 19,
+    examCount: 22,
     examExamples: [
       { sentence: 'On top of the tragic loss of life, the accident in California will cast a long shadow over the future of space tourism, even before it has properly begun.', translation: '除了悲惨的生命损失，加州的事故还将给太空旅游的未来投下长长的阴影，甚至在它真正开始之前。', meaning: 'n. 太空', source: '2015年12月六级第1套' }
     ],
@@ -31589,7 +31591,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:speak': {
-    examCount: 5,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31714,7 +31716,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:spread': {
-    examCount: 9,
+    examCount: 11,
     examExamples: [
       { sentence: 'It is believed to have originated in South America in the early 1900s, and later spread to Europe before crossing over to sub-Saharan Africa.', translation: '据信它起源于20世纪初的南美洲，后来传播到欧洲，然后穿越到撒哈拉以南非洲。', meaning: 'v. 传播，扩散', source: '2017年12月六级第1套' }
     ],
@@ -31766,7 +31768,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:stakeholder': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31785,12 +31787,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:stand': {
-    examCount: 6,
+    examCount: 7,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:standard': {
-    examCount: 5,
+    examCount: 7,
     examExamples: [
       { sentence: 'Arum and Roksa placed the blame for students\' lack of learning on a watered-down college curriculum and lowered undergraduate work standards.', translation: '阿鲁姆和罗克萨将学生学习不足归咎于淡化的大学课程和降低的本科生作业标准。', meaning: 'n. 标准', source: '2015年12月六级第2套' }
     ],
@@ -31869,7 +31871,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:stay': {
-    examCount: 17,
+    examCount: 18,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31886,7 +31888,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:step': {
-    examCount: 9,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31901,7 +31903,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:still': {
-    examCount: 32,
+    examCount: 38,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -31949,7 +31951,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:story': {
-    examCount: 20,
+    examCount: 21,
     examExamples: [
       { sentence: 'F) And there is more to the story, because not only are the devices that house incandescent bulbs shaped to their underlying characteristics, but rooms and entire buildings have been designed in accordance with how incandescent lighting reflects off walls and windows.', translation: '故事还不止于此，因为不仅容纳白炽灯泡的设备是根据其基本特性设计的，而且房间和整栋建筑都是根据白炽灯如何在墙壁和窗户上反射来设计的。', meaning: 'n. 故事，情况', source: '2015年12月六级第2套' }
     ],
@@ -31982,7 +31984,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:strange': {
-    examCount: 2,
+    examCount: 5,
     examExamples: [
       { sentence: 'But the other half of the name represents another ingredient, less infamous, perhaps, but also strangely potent: the kola nut.', translation: '但名称的另一半代表另一种成分，也许不那么臭名昭著，但也奇怪地有效：可乐果。', meaning: 'adj. 奇怪的（strangely）', source: '2017年12月六级第1套' }
     ],
@@ -32001,7 +32003,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:strategy': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'The most promising strategy has become to harness one foe against the other.', translation: '最有希望的策略已经变成利用一个敌人来对付另一个敌人。', meaning: 'n. 策略', source: '2018年6月六级第1套' }
     ],
@@ -32015,7 +32017,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:street': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: '"A car that takes off from some London street and lands in another random street is unlikely to happen," says Prof.', translation: '一辆从伦敦某条街道起飞并降落在另一条随机街道的汽车不太可能发生，教授说。', meaning: 'n. 街道', source: '2019年6月六级第2套' }
     ],
@@ -32041,7 +32043,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:strike': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'The strike comes in light of an unsuccessful 19 months of negotiations after the existing labor contract known as the Interactive Media Agreement expired in late 2014.', translation: '这次罢工是在现有的互动媒体协议劳动合同于2014年底到期后，经过19个月不成功的谈判之后发生的。', meaning: 'n. 罢工', source: '2019年6月六级第2套' }
     ],
@@ -32055,7 +32057,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:struggle': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [
       { sentence: 'Until students are able to resist the pull of social networking, texting, and endlessly surfing the web, they may continue to struggle in their classes.', translation: '在学生能够抵制社交网络、发短信和无休止上网的吸引力之前，他们可能会继续在课堂上挣扎。', meaning: 'v. 挣扎，努力', source: '2018年12月六级第2套' }
     ],
@@ -32072,7 +32074,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:study': {
-    examCount: 80,
+    examCount: 89,
     examExamples: [
       { sentence: 'Even the Harvard study did not prove a direct correlation but noted strong associations between exposure and risk of behavioral issues.', translation: '即使是哈佛的研究也没有证明直接的因果关系，但指出了接触与行为问题风险之间的强烈关联。', meaning: 'n. 研究', source: '2015年12月六级第2套' }
     ],
@@ -32134,7 +32136,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:substantial': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32146,7 +32148,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:subtle': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'Ditching the web at large, however, is a far more subtle and complicated prospect.', translation: '然而，整体上放弃网络是一个更加微妙和复杂的前景。', meaning: 'adj. 微妙的', source: '2023年12月六级第2套' }
     ],
@@ -32174,19 +32176,19 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:successful': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [
       { sentence: 'They have resisted the homogenization process more successfully than others.', translation: '他们比其他人更成功地抵制了同质化过程。', meaning: 'adj. 成功的（successfully）', source: '2016年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:such': {
-    examCount: 67,
+    examCount: 73,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:suffer': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32198,12 +32200,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:suggest': {
-    examCount: 24,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:suggestion': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32249,7 +32251,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:superiority': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'This can give white middle-class children a sense of superiority or privilege," Dr.', translation: '这可能会给白人中产阶级孩子一种优越感或特权感，博士说。', meaning: 'n. 优越，优越感', source: '2021年6月六级第1套' }
     ],
@@ -32263,14 +32265,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:supply': {
-    examCount: 7,
+    examCount: 11,
     examExamples: [
       { sentence: 'These labels are known as "absence claims" labels, and they represent an emerging labeling trend that is detrimental both to the consumers who purchase the products and the industry that supplies them.', translation: '这些标签被称为无添加声明标签，它们代表了一种新兴的标签趋势，这对购买产品的消费者和供应产品的行业都是有害的。', meaning: 'v. 供应（supplies）', source: '2021年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:support': {
-    examCount: 9,
+    examCount: 13,
     examExamples: [
       { sentence: 'F) Recent scientific studies support these ancient teachings.', translation: '最近的科学研究支持这些古老的教义。', meaning: 'v. 支持，支撑', source: '2023年6月六级第1套' }
     ],
@@ -32282,7 +32284,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:sure': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32397,7 +32399,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:switch': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'I) Once Farrant and her colleagues feel they have a better sense of which switches to throw, they will have to find the best way to do so in useful crops.', translation: '一旦法兰特和她的同事觉得他们对应该拨动哪些开关有了更好的理解，他们将不得不在有用的作物中找到这样做的最佳方法。', meaning: 'n. 开关', source: '2018年6月六级第2套' }
     ],
@@ -32411,7 +32413,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:symmetry': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'In addition, effective dialogue generally has another important characteristic: symmetry.', translation: '此外，有效的对话通常还有另一个重要特征：对称性。', meaning: 'n. 对称，对称性', source: '2024年12月六级第2套' }
     ],
@@ -32425,7 +32427,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:symptom': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32442,12 +32444,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:system': {
-    examCount: 32,
+    examCount: 33,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:systematic': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'One way we can check our internal biases and inconsistencies is through the social verification of knowledge, in which we test our ideas in a rigorous and systematic way to see if they make sense not just to us, but to other people.', translation: '我们检查内部偏差和不一致的一种方法是通过知识的社会验证，在这种验证中我们以严谨和系统的方式测试我们的想法。', meaning: 'adj. 系统的（systematic way）', source: '2022年6月六级第1套' }
     ],
@@ -32478,12 +32480,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:take': {
-    examCount: 60,
+    examCount: 70,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:tale': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Rather, the slow progress of women in politics is a tale of two political parties.', translation: '相反，女性在政治上的缓慢进步是两个政党的故事。', meaning: 'n. 故事，传说', source: '2025年6月六级第2套' }
     ],
@@ -32497,7 +32499,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:talk': {
-    examCount: 15,
+    examCount: 16,
     examExamples: [
       { sentence: 'Common research has long held that talking themselves through a task helps children learn, although doing so when you\'ve apparently matured is not a great sign of brilliance.', translation: '长期以来普通研究认为自言自语完成任务有助于孩子学习，尽管当你显然已经成熟时这样做并不是聪明的好迹象。', meaning: 'v. 说话（talking through）', source: '2017年6月六级第2套' }
     ],
@@ -32523,7 +32525,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:tap': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'M) Tapping into how we already see ourselves is crucial.', translation: '利用我们已经如何看待自己这一点至关重要。', meaning: 'v. 利用，开发（tap into）', source: '2015年12月六级第1套' }
     ],
@@ -32537,7 +32539,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:task': {
-    examCount: 13,
+    examCount: 17,
     examExamples: [
       { sentence: 'New research says that those who can\'t seem to keep their inner monologues in are actually more likely to stay on task, remain focused better and show improved perception capabilities.', translation: '新研究表明，那些似乎无法抑制内心独白的人实际上更有可能坚持任务，保持更好的专注力，并表现出更好的感知能力。', meaning: 'n. 任务', source: '2017年6月六级第2套' }
     ],
@@ -32584,7 +32586,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:technical': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'It is designed for domestic use, but a commercial version is planned that opens up the possibility of restaurant kitchens automating even highly technically challenging tasks.', translation: '它是为家庭使用设计的，但计划推出商业版本，这为餐厅厨房自动化甚至高度技术挑战性的任务开辟了可能性。', meaning: 'adj. 技术的（technically）', source: '2025年12月六级第1套' }
     ],
@@ -32634,7 +32636,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:tell': {
-    examCount: 13,
+    examCount: 14,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32678,7 +32680,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:tend': {
-    examCount: 17,
+    examCount: 22,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32695,7 +32697,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:term': {
-    examCount: 11,
+    examCount: 12,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32736,12 +32738,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:than': {
-    examCount: 110,
+    examCount: 123,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:thank': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'One recent study asked participants to write a note of thanks to someone and then estimate how surprised and happy the recipient would feel—an impact that they consistently underestimated.', translation: '最近的一项研究要求参与者给某人写一封感谢信，然后估计收件人会感到多么惊讶和高兴，他们一直低估了这种影响。', meaning: 'v. 感谢（a note of thanks）', source: '2023年6月六级第1套' }
     ],
@@ -32753,12 +32755,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:that': {
-    examCount: 643,
+    examCount: 713,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:the': {
-    examCount: 2040,
+    examCount: 2231,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32768,17 +32770,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:their': {
-    examCount: 223,
+    examCount: 250,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:them': {
-    examCount: 89,
+    examCount: 100,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:then': {
-    examCount: 18,
+    examCount: 19,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32802,12 +32804,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:there': {
-    examCount: 80,
+    examCount: 95,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:therefore': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'M) Setting the right carbon price will therefore efficiently align the costs paid by carbon users with the true social opportunity cost of using carbon.', translation: '因此，设定正确的碳价将有效地使碳用户支付的成本与使用碳的真实社会机会成本相一致。', meaning: 'adv. 因此', source: '2017年6月六级第1套' }
     ],
@@ -32819,12 +32821,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:these': {
-    examCount: 85,
+    examCount: 94,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:they': {
-    examCount: 178,
+    examCount: 189,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32836,12 +32838,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:thing': {
-    examCount: 42,
+    examCount: 44,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:think': {
-    examCount: 34,
+    examCount: 37,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32856,7 +32858,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:this': {
-    examCount: 191,
+    examCount: 218,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32868,12 +32870,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:those': {
-    examCount: 50,
+    examCount: 56,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:though': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'Even though I study habit-forming technology for a living, disconnecting is not easy for me.', translation: '尽管我以研究习惯形成技术为生，但断开连接对我来说并不容易。', meaning: 'conj. 尽管（even though）', source: '2017年12月六级第1套' }
     ],
@@ -32918,12 +32920,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:through': {
-    examCount: 40,
+    examCount: 42,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:throughout': {
-    examCount: 5,
+    examCount: 9,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -32978,7 +32980,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:time': {
-    examCount: 95,
+    examCount: 101,
     examExamples: [
       { sentence: 'By the time we wake up to the threat posed by climate change, it could well be too late.', translation: '当我们意识到气候变化带来的威胁时，很可能已经太晚了。', meaning: 'n. 时间（by the time）', source: '2015年12月六级第1套' }
     ],
@@ -33016,7 +33018,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:to': {
-    examCount: 1277,
+    examCount: 1402,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33033,7 +33035,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:together': {
-    examCount: 9,
+    examCount: 11,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33084,7 +33086,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:topic': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'Whether or not we can catch up on sleep—on the weekend, say—is a hotly debated topic among sleep researchers.', translation: '我们是否能在周末补觉是睡眠研究人员中热烈争论的话题。', meaning: 'n. 话题', source: '2015年12月六级第1套' }
     ],
@@ -33124,7 +33126,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:toward': {
-    examCount: 13,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33141,7 +33143,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:toxic': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'The developing brain, the report says, is particularly vulnerable to the toxic effects of certain chemicals these products may contain, and the damage they cause can be permanent.', translation: '报告称，发育中的大脑特别容易受到这些产品可能含有的某些化学物质的毒性影响，而且它们造成的损害可能是永久性的。', meaning: 'adj. 有毒的', source: '2015年12月六级第2套' }
     ],
@@ -33155,7 +33157,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:track': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [
       { sentence: 'Space Policy Directive-3 lays out general guidelines for the United States to mitigate the effects of space debris and track and manage traffic in space.', translation: '太空政策指令3为美国制定了总体指导方针，以减轻太空碎片的影响，并跟踪和管理太空交通。', meaning: 'v. 跟踪', source: '2019年6月六级第2套' }
     ],
@@ -33169,7 +33171,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:trade': {
-    examCount: 3,
+    examCount: 17,
     examExamples: [
       { sentence: 'Parliament has in fact already authorised the government to tame the tobacco trade.', translation: '事实上，议会已经授权政府驯服烟草贸易。', meaning: 'n. 贸易，行业', source: '2016年12月六级第2套' }
     ],
@@ -33188,7 +33190,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:traffic': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Space Policy Directive-3 lays out general guidelines for the United States to mitigate the effects of space debris and track and manage traffic in space.', translation: '太空政策指令3为美国制定了总体指导方针，以减轻太空碎片的影响，并跟踪和管理太空交通。', meaning: 'n. 交通（traffic in space）', source: '2019年6月六级第2套' }
     ],
@@ -33209,7 +33211,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:train': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [
       { sentence: 'Average starting salaries give a clear indication of what type of training society needs its new workers to have.', translation: '平均起薪清楚地表明了社会需要新工人接受什么样的培训。', meaning: 'v. 培训（training）', source: '2018年6月六级第2套' }
     ],
@@ -33235,12 +33237,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:transaction': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:transcend': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [
       { sentence: 'How Virgin Galactic, regulators and the public respond to this most recent tragedy will determine whether and how soon private space travel can transcend that playground.', translation: '维珍银河、监管机构和公众如何回应这一最近的悲剧，将决定私人太空旅行能否以及多快能超越那个游乐场。', meaning: 'v. 超越，超出', source: '2015年12月六级第1套' }
     ],
@@ -33268,7 +33270,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:translate': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33380,7 +33382,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:trouble': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'However, it\'s clear that Macy\'s believes its troubles run deeper than a temporary aberration off the thermometer.', translation: '然而，很明显，梅西百货认为它的麻烦比温度计上的暂时异常更深层。', meaning: 'n. 麻烦', source: '2017年6月六级第1套' }
     ],
@@ -33454,12 +33456,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:two': {
-    examCount: 31,
+    examCount: 40,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:type': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'In 2001, for example, the Environmental Protection Agency restricted the type and amount of lead that could be present in paint and soil in homes and child-care facilities.', translation: '例如，2001年，环境保护署限制了家庭和儿童看护设施中油漆和土壤中可能含有的铅的种类和数量。', meaning: 'n. 类型，种类', source: '2015年12月六级第2套' }
     ],
@@ -33515,7 +33517,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:understand': {
-    examCount: 35,
+    examCount: 37,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33537,12 +33539,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:unemployment': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:unfold': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'First, they need to be able to see a risky situation beginning to unfold.', translation: '首先，他们需要能够看到危险情况开始显现。', meaning: 'v. 显现（beginning to unfold）', source: '2024年6月六级第1套' }
     ],
@@ -33583,7 +33585,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:universal': {
-    examCount: 7,
+    examCount: 8,
     examExamples: [
       { sentence: 'The achievability of universal 100% renewability is similarly contentious.', translation: '普遍100%可再生能源的可实现性同样存在争议。', meaning: 'adj. 普遍的', source: '2024年6月六级第1套' }
     ],
@@ -33639,12 +33641,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:up': {
-    examCount: 64,
+    examCount: 67,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:upon': {
-    examCount: 1,
+    examCount: 3,
     examExamples: [
       { sentence: 'There are three hot springs in Bath; one is the King\'s Spring, upon which the Roman Baths and a temple were constructed.', translation: '巴斯有三个温泉，一个是国王泉，罗马浴场和一座神庙就建在其上。', meaning: 'prep. 在…之上（upon which）', source: '2022年6月六级第1套' }
     ],
@@ -33656,7 +33658,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:urban': {
-    examCount: 3,
+    examCount: 7,
     examExamples: [
       { sentence: 'The report focused on poor urban areas, where farms in or near cities supply relatively inexpensive food.', translation: '该报告聚焦于贫困城市地区，那里城市内或附近的农场供应相对便宜的食物。', meaning: 'adj. 城市的', source: '2016年6月六级第2套' }
     ],
@@ -33668,12 +33670,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:us': {
-    examCount: 71,
+    examCount: 84,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:use': {
-    examCount: 42,
+    examCount: 43,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33690,7 +33692,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:usually': {
-    examCount: 8,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33741,7 +33743,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:value': {
-    examCount: 23,
+    examCount: 24,
     examExamples: [
       { sentence: 'Although the Amish have lived with industrialized America for over two and a half centuries, they have moderated its influence on their personal lives, their families communities, and their values.', translation: '尽管阿米什人与工业化的美国共同生活了两个半世纪，他们已经缓和了其对个人生活、家庭和价值观的影响。', meaning: 'n. 价值观', source: '2016年12月六级第2套' }
     ],
@@ -33762,7 +33764,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:variety': {
-    examCount: 11,
+    examCount: 13,
     examExamples: [
       { sentence: 'To begin to figure out how computers are struggling, researchers at the University of Washington created a massive database of faces—they call it MegaFace—and tested a variety of facial-recognition algorithms as they scaled up in complexity.', translation: '为了弄清楚计算机是如何挣扎的，华盛顿大学的研究人员创建了一个庞大的人脸数据库，并测试了各种人脸识别算法随着复杂性增加的表现。', meaning: 'n. 各种各样（a variety of）', source: '2018年6月六级第2套' }
     ],
@@ -33813,7 +33815,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:very': {
-    examCount: 15,
+    examCount: 20,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33846,7 +33848,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:vicinity': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'The study by Greenpeace analysed the movements of krill fishing vessels in the region and found they were increasingly operating "in the immediate vicinity of penguin colonies and whale-feeding grounds".', translation: '绿色和平组织的研究分析了该地区磷虾捕捞船的活动，发现它们越来越多地在企鹅群落和鲸鱼觅食地的紧邻区域作业。', meaning: 'n. 邻近（in the vicinity of）', source: '2019年12月六级第2套' }
     ],
@@ -33929,7 +33931,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:visible': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -33953,7 +33955,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:vocabulary': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'K) Another example is reading aloud, which studies have shown gives children bigger vocabularies and better reading comprehension in school.', translation: '另一个例子是大声朗读，研究表明这给孩子们更大的词汇量和更好的在校阅读理解能力。', meaning: 'n. 词汇量', source: '2017年6月六级第2套' }
     ],
@@ -34048,7 +34050,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:walk': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34072,12 +34074,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:want': {
-    examCount: 23,
+    examCount: 24,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:war': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'So the Nature Conservancy launched a fierce war against the pigs, complete with helicopters and sharp shooters.', translation: '因此，大自然保护协会对猪发起了一场激烈的战争，配备了直升机和神枪手。', meaning: 'n. 战争', source: '2018年12月六级第1套' }
     ],
@@ -34134,7 +34136,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:watch': {
-    examCount: 9,
+    examCount: 10,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34156,12 +34158,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:way': {
-    examCount: 63,
+    examCount: 72,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:we': {
-    examCount: 172,
+    examCount: 200,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34173,14 +34175,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:wealth': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'G) Few political libraries are without a copy of Nudge: Improving Decisions About Health, Wealth and Happiness, by Richard Thaler and Cass Sunstein.', translation: '很少有政治图书馆没有理查德·塞勒和卡斯·桑斯坦的《助推：改善关于健康、财富和幸福的决策》一书。', meaning: 'n. 财富', source: '2015年12月六级第1套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:wealthy': {
-    examCount: 4,
+    examCount: 6,
     examExamples: [
       { sentence: 'This attempts to address the fact that Congress\' previously mentioned student loan forgiveness plan largely helps out the wealthy, but is an adverse incentive for universities to keep raising tuition and for students to choose to major in low-earning degree programs.', translation: '这试图解决这样一个事实，即国会之前提到的学生贷款免除计划在很大程度上帮助了富人，但对大学继续提高学费是一种不利激励。', meaning: 'adj. 富有的（the wealthy）', source: '2022年12月六级第2套' }
     ],
@@ -34224,7 +34226,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:weekend': {
-    examCount: 4,
+    examCount: 5,
     examExamples: [
       { sentence: 'Whether or not we can catch up on sleep—on the weekend, say—is a hotly debated topic among sleep researchers.', translation: '我们是否能在周末补觉是睡眠研究人员中热烈争论的话题。', meaning: 'n. 周末', source: '2015年12月六级第1套' }
     ],
@@ -34236,7 +34238,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:weight': {
-    examCount: 8,
+    examCount: 9,
     examExamples: [
       { sentence: 'H) In fact, along with her colleague Connie Bales, Starr recently conducted a small study that found that adding extra protein foods to the diet of obese older individuals who were trying to lose weight strengthened their muscles.', translation: '斯塔尔最近和同事进行了一项小型研究，发现在试图减肥的肥胖老年人饮食中添加额外蛋白质食物可以增强肌肉。', meaning: 'n. 重量（lose weight）', source: '2019年12月六级第2套' }
     ],
@@ -34250,7 +34252,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:well': {
-    examCount: 33,
+    examCount: 34,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34279,7 +34281,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:what': {
-    examCount: 90,
+    examCount: 92,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34289,12 +34291,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:when': {
-    examCount: 114,
+    examCount: 125,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:where': {
-    examCount: 35,
+    examCount: 40,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34311,17 +34313,17 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:whether': {
-    examCount: 26,
+    examCount: 30,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:which': {
-    examCount: 93,
+    examCount: 95,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:while': {
-    examCount: 37,
+    examCount: 39,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34345,12 +34347,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:who': {
-    examCount: 108,
+    examCount: 124,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:whole': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'But now, as then, powerful forces are ideologically opposed to the whole idea of government action.', translation: '但现在和当时一样，强大的力量在意识形态上反对政府行动的整个想法。', meaning: 'adj. 整个的', source: '2016年6月六级第1套' }
     ],
@@ -34362,7 +34364,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:whom': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34372,24 +34374,24 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:why': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:wide': {
-    examCount: 5,
+    examCount: 6,
     examExamples: [
       { sentence: 'On humans, wide faces are associated with dominance.', translation: '在人类身上，宽脸与支配地位相关联。', meaning: 'adj. 宽的（wide faces）', source: '2019年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:widely': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:widespread': {
-    examCount: 1,
+    examCount: 2,
     examExamples: [
       { sentence: 'Despite the widespread fears about trade, a recent report showed that just 13 percent of jobs lost in manufacturing are due to trade—the rest of the losses have been due to advances in technology.', translation: '尽管对贸易存在广泛的恐惧，但最近的一份报告显示，制造业失去的工作中只有13%是由于贸易，其余的损失是由于技术进步。', meaning: 'adj. 广泛的', source: '2021年12月六级第1套' }
     ],
@@ -34422,7 +34424,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:will': {
-    examCount: 112,
+    examCount: 118,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34432,7 +34434,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:win': {
-    examCount: 4,
+    examCount: 8,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34487,12 +34489,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:wish': {
-    examCount: 3,
+    examCount: 4,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:with': {
-    examCount: 272,
+    examCount: 302,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34507,14 +34509,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:within': {
-    examCount: 10,
+    examCount: 11,
     examExamples: [
       { sentence: 'Within Italy, the great focus was Rome, whose ancient ruins and more recent achievements were shown to every Grand Tourist.', translation: '在意大利境内，最大的焦点是罗马，其古老的废墟和较新的成就被展示给每一位大陆游学者。', meaning: 'prep. 在…之内', source: '2017年6月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:without': {
-    examCount: 29,
+    examCount: 31,
     examExamples: [
       { sentence: 'G) Few political libraries are without a copy of Nudge: Improving Decisions About Health, Wealth and Happiness, by Richard Thaler and Cass Sunstein.', translation: '很少有政治图书馆没有理查德·塞勒和卡斯·桑斯坦的《助推》一书。', meaning: 'prep. 没有', source: '2015年12月六级第1套' }
     ],
@@ -34557,14 +34559,14 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:word': {
-    examCount: 8,
+    examCount: 11,
     examExamples: [
       { sentence: 'In other words, optimism may foster good habits that bolster health.', translation: '换句话说，乐观可能会培养促进健康的好习惯。', meaning: 'n. 话（In other words）', source: '2021年12月六级第2套' }
     ],
     meaningFrequencies: {}
   },
 'cet6:work': {
-    examCount: 84,
+    examCount: 91,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34583,7 +34585,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:world': {
-    examCount: 65,
+    examCount: 74,
     examExamples: [
       { sentence: 'The study\'s most striking findings shed light on the racial biases permeating the professional world.', translation: '该研究最惊人的发现揭示了渗透在职业世界中的种族偏见。', meaning: 'n. 世界，领域', source: '2015年12月六级第2套' }
     ],
@@ -34623,7 +34625,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:would': {
-    examCount: 52,
+    examCount: 54,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34640,12 +34642,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:write': {
-    examCount: 15,
+    examCount: 17,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:writer': {
-    examCount: 2,
+    examCount: 3,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34657,7 +34659,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:year': {
-    examCount: 80,
+    examCount: 85,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34681,7 +34683,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:yet': {
-    examCount: 19,
+    examCount: 21,
     examExamples: [
       { sentence: 'Yet there are doubts whether people watching television, a "lean back" medium, crave interaction.', translation: '然而，人们怀疑看电视的人——一种后仰媒介——是否渴望互动。', meaning: 'adv. 然而', source: '2016年6月六级第1套' }
     ],
@@ -34693,7 +34695,7 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:you': {
-    examCount: 128,
+    examCount: 140,
     examExamples: [],
     meaningFrequencies: {}
   },
@@ -34705,12 +34707,12 @@ export const EXAM_DATA: { [key: string]: ExamEntry } = {
     meaningFrequencies: {}
   },
 'cet6:your': {
-    examCount: 87,
+    examCount: 93,
     examExamples: [],
     meaningFrequencies: {}
   },
 'cet6:yourself': {
-    examCount: 12,
+    examCount: 13,
     examExamples: [
       { sentence: 'K) The technology, your boss, and your friends, all influence how often you find yourself using (or overusing) these gadgets.', translation: '技术、你的老板和你的朋友，都影响你多久发现自己在使用这些小工具。', meaning: 'pron. 你自己', source: '2017年12月六级第1套' }
     ],

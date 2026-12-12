@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback, useSyncExternalStore } from 'react';
 import { BOOKS } from '@/data/books';
 import { buildWordsForBook, ALL_WORDS, type IWord } from '@/data/wordPool';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
 import { WordStoreContext, type WordStoreValue, type WordProgress, type DailyRecord } from '@/hooks/useWordStore';
 import { dataKeys, getCurrentUser, migrateLegacyStorage } from '@/data/accountStore';
 
@@ -117,12 +118,16 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
   });
   const [progress, setProgress] = useState<Record<string, WordProgress>>(() => loadProgress(uid));
   const [dailyRecords, setDailyRecords] = useState<DailyRecord[]>(() => loadDailyRecords(uid));
+  const japaneseLevel = useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel);
 
   // 已过的词按“单词拼写”共享，而不是按词书 id 分开。
   // 这样四级里过了的词，切到六级/考研后不会要求再背一遍。
+  // 日语例外：同一汉字在不同级别可能是不同读音/词义，只按日语自己的词条 id 记进度，
+  // 否则 N5 过了「生」，N3 的「生」也会被误判成已掌握。
   const passedLemmas = useMemo(() => {
     const set = new Set<string>();
     for (const w of ALL_WORDS) {
+      if (w.bookId === 'japanese') continue;
       if (progress[w.id]?.status === 'passed') set.add(normalizeWord(w.word));
     }
     return set;
@@ -377,6 +382,7 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
   const unpassWord = useCallback((id: string) => {
     const target = ALL_WORDS.find((w) => w.id === id);
     const lemma = target ? normalizeWord(target.word) : null;
+    const sharedAcrossBooks = target?.bookId !== 'japanese';
     setProgress((prev) => {
       const next = { ...prev };
       let cleared = 0;
@@ -384,7 +390,11 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
         const item = next[key];
         if (item?.status !== 'passed') continue;
         const w = ALL_WORDS.find((x) => x.id === key);
-        const sameLemma = lemma !== null && w !== undefined && normalizeWord(w.word) === lemma;
+        const sameLemma = sharedAcrossBooks
+          && lemma !== null
+          && w !== undefined
+          && w.bookId !== 'japanese'
+          && normalizeWord(w.word) === lemma;
         if (key === id || sameLemma) {
           next[key] = {
             ...item,
@@ -418,9 +428,9 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
     (bookId: string) => {
       const book = BOOKS.find((b) => b.id === bookId);
       if (!book) return [];
-      return applyProgress(buildWordsForBook(book.id), progress, passedLemmas);
+      return applyProgress(buildWordsForBook(book.id, japaneseLevel), progress, passedLemmas);
     },
-    [progress, passedLemmas]
+    [progress, passedLemmas, japaneseLevel]
   );
 
   const getAllWords = useCallback(
@@ -433,7 +443,7 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
       const counts = new Set<number>();
       const book = BOOKS.find((b) => b.id === bookId);
       if (!book) return [];
-      const words = applyProgress(buildWordsForBook(book.id), progress, passedLemmas);
+      const words = applyProgress(buildWordsForBook(book.id, japaneseLevel), progress, passedLemmas);
       for (const w of words) {
         if (w.reviewCount !== null && w.reviewCount > 0 && w.status !== 'passed') {
           counts.add(w.reviewCount);
@@ -441,7 +451,7 @@ export default function WordStoreProvider({ children }: { children: React.ReactN
       }
       return Array.from(counts).sort((a, b) => a - b);
     },
-    [progress, passedLemmas]
+    [progress, passedLemmas, japaneseLevel]
   );
 
   const getBookStats = useCallback(

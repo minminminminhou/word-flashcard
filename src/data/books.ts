@@ -1,4 +1,5 @@
 // EXPORTS: IBook{id,name,description,color,category,wordLevel,wordCount}, BOOK_CATEGORIES, BOOKS
+import { JP_BOOK_ID, JP_TOTAL_WORD_COUNT } from './japanese';
 
 export interface IBook {
   id: string;
@@ -13,6 +14,7 @@ export interface IBook {
 export const BOOK_CATEGORIES = [
   { id: 'college', name: '大学', color: '#1FA971' },
   { id: 'postgrad', name: '考研', color: '#E0703A' },
+  { id: 'japanese', name: '日语', color: '#C44569' },
 ];
 
 export const BOOKS: IBook[] = [
@@ -42,5 +44,14 @@ export const BOOKS: IBook[] = [
     category: 'postgrad',
     wordLevel: 6,
     wordCount: 4555,
+  },
+  {
+    id: JP_BOOK_ID,
+    name: '日语 JLPT',
+    description: '入门五十音 + N5—N1 过级词汇，书内直接切换级别',
+    color: '#C44569',
+    category: 'japanese',
+    wordLevel: 5,
+    wordCount: JP_TOTAL_WORD_COUNT,
   },
 ];

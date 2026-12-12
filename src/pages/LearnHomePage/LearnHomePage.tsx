@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, ChevronDown, Flame, BookMarked, RefreshCw, Target, Check } from 'lucide-react';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
 import { getCurrentBookId, setCurrentBookId, subscribeCurrentBook } from '@/data/currentBook';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
@@ -35,6 +37,8 @@ export default function LearnHomePage() {
   const [bookId, setBookId] = useState<string>(() => getCurrentBookId());
   const [showBookSheet, setShowBookSheet] = useState(false);
   const book = BOOKS.find((b) => b.id === bookId) ?? BOOKS[0];
+  const isJapanese = book.id === JP_BOOK_ID;
+  const jpLevel = getJPLevel(useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel));
   const stats = getBookStats(book.id);
   const totalStats = getTotalStats();
   const todayStats = getTodayStats();
@@ -112,6 +116,9 @@ export default function LearnHomePage() {
             <span className="text-[10px] font-normal text-muted-foreground leading-none mb-1">默认词书</span>
             <span className="flex items-center gap-1 text-lg font-semibold text-foreground leading-none">
               {book.name}
+              {isJapanese && (
+                <span className="text-xs font-normal text-muted-foreground">· {jpLevel.short}</span>
+              )}
               <ChevronDown className="w-4 h-4 text-muted-foreground" />
             </span>
           </span>
@@ -127,7 +134,7 @@ export default function LearnHomePage() {
       {/* 词书进度条 */}
       <div className="px-4">
         <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-          <span>词书进度 {progressPct}%</span>
+          <span>{isJapanese ? `${jpLevel.short} 进度` : '词书进度'} {progressPct}%</span>
           <span>{stats.passed}/{stats.total}</span>
         </div>
         <div className="h-2 bg-muted rounded-full overflow-hidden">
@@ -228,7 +235,9 @@ export default function LearnHomePage() {
         >
           <div className="text-left">
             <p className="font-medium text-sm text-foreground">单词分类</p>
-            <p className="text-xs text-muted-foreground mt-0.5">全部 / 未学 / 收藏 / 错词</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {isJapanese ? `全部 / 未学 / 收藏 / 错词 · 当前 ${jpLevel.short}` : '全部 / 未学 / 收藏 / 错词'}
+            </p>
           </div>
           <ChevronDown className="w-4 h-4 text-muted-foreground -rotate-90" />
         </button>
@@ -255,13 +264,16 @@ export default function LearnHomePage() {
         <SheetContent side="bottom" className="rounded-t-2xl px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
           <SheetHeader className="text-left">
             <SheetTitle className="text-lg">选择默认词书</SheetTitle>
-            <SheetDescription>之后每次打开 App 都从这本词书开始背；次数、笔记按词书保存，标过「过」的词会跨词书共享</SheetDescription>
+            <SheetDescription>
+              之后每次打开 App 都从这本词书开始背；次数、笔记按词书保存。英语词书标过「过」的词会跨书共享，日语按级别独立记录。
+            </SheetDescription>
           </SheetHeader>
           <div className="mt-4 space-y-2">
             {BOOKS.map((item) => {
               const s = getBookStats(item.id);
               const active = item.id === bookId;
               const pct = s.total > 0 ? Math.round((s.passed / s.total) * 100) : 0;
+              const itemIsJapanese = item.id === JP_BOOK_ID;
               return (
                 <button
                   key={item.id}
@@ -277,9 +289,14 @@ export default function LearnHomePage() {
                     {item.name.slice(0, 1)}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-medium text-sm text-foreground">{item.name}</span>
+                    <span className="block font-medium text-sm text-foreground">
+                      {item.name}
+                      {itemIsJapanese && <span className="ml-1 text-xs font-normal text-muted-foreground">· {jpLevel.short}</span>}
+                    </span>
                     <span className="block text-xs text-muted-foreground mt-0.5">
-                      {item.wordCount} 词 · 已学 {pct}%
+                      {itemIsJapanese
+                        ? `入门 + N5—N1 · 当前 ${jpLevel.short} · 已学 ${pct}%`
+                        : `${item.wordCount} 词 · 已学 ${pct}%`}
                     </span>
                   </span>
                   {active && <Check className="w-5 h-5 text-primary shrink-0" />}

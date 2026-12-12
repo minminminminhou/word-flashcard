@@ -1,13 +1,14 @@
 # 单词速记
 
-一个面向四六级 / 考研的背单词 Web App（可打包成 Android App）：词书、卡片学习、拼写测试、选择题、真题例句、词根词缀、词伙搭配、学习统计、账号同步。
+一个面向四六级 / 考研 / 日语 JLPT 的背单词 Web App（可打包成 Android App）：词书、卡片学习、拼写测试、选择题、真题例句、词根词缀、词伙搭配、学习统计、速刷断点续刷、账号同步。
 
 React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui，原生壳用 Capacitor。
 
 ## 功能
 
-- **词书**：CET-4、CET-6、考研核心 / 考研基础，按词书切换进度
+- **词书**：CET-4、CET-6、考研核心 / 考研基础、日语 JLPT N1–N5（N1–N3 带真题次数统计），按词书切换进度
 - **学习**：卡片式逐词学习，认识 / 模糊 / 不认识三档，自动安排复习
+- **速刷**：整列表连续刷词，支持断点续刷（退出后从第 N 个继续）、1 秒档 1.5 倍语速、已过词斜杠撤回、系统返回键 / 侧滑退出
 - **拼写测试**：听音 / 看义拼写，逐字母校验
 - **选择题**：四选一词义辨析
 - **单词详情**：释义、真题例句、词根词缀拆解、词伙搭配、近义词 / 词关系、配图
@@ -19,7 +20,7 @@ React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui，原生壳用 Capaci
 
 ## 下载
 
-- **Android APK（最新 1.24.32，versionCode 234）**：https://github.com/minminminminhou/word-flashcard/releases/latest
+- **Android APK（最新 1.24.44，versionCode 246）**：https://github.com/minminminminhou/word-flashcard/releases/latest
 - Web 版：
 pm run build 后把 dist/ 丢任意静态服务器即可，纯前端、无后端
 
@@ -51,11 +52,11 @@ public/              # manifest、图标、service worker
 ## 真题语料
 
 - `src/data/examData.ts`（CET-4/6 真题题源）、`src/data/examExamplesV2.ts`（4.4 MB 真题例句，按词反查出现位置）、`src/data/kaoyanExamData.ts`（考研真题）、`src/data/kaoyanMeaningFreq.ts`（考研词义频次）
-- `exam_papers/`：2015–2025 四六级真题原文（105 份 md / html），是上面语料的原始来源，便于核对与再抽取
+- `exam_papers/`：2015–2025 四六级真题原文（107 份 md / html），是上面语料的原始来源，便于核对与再抽取
 
 ## 配图
 
-`public/word-images-512/` 已入库：5179 张 512px 配图（约 249 MB），路径规则 `/word-images-512/<单词小写>.jpg`，由 `src/data/wordImages.ts` 映射、`src/data/imageGate.ts` 做相关性闸门（约 1827 个词被判定配图不相关，直接不显示，不请求文件）。跑起来就有图。`src/data/contentSafety.ts` 是人工逐张复核后的内容安全名单，额外挡住 86 张性暗示/裸露/血腥/尸体/恐怖怪物/灾难/手术类配图，构建时直接不打进包，运行时也不请求。
+`public/word-images-512/` 已入库：5219 张 512px 配图（约 252 MB），路径规则 `/word-images-512/<单词小写>.jpg`，由 `src/data/wordImages.ts` 映射、`src/data/imageGate.ts` 做相关性闸门（约 1827 个词被判定配图不相关，直接不显示，不请求文件）。跑起来就有图。`src/data/contentSafety.ts` 是人工逐张复核后的内容安全名单，挡住性暗示/裸露/血腥/尸体/恐怖怪物/灾难/手术类配图，构建时直接不打进包，运行时也不请求；其中 40 个词的配图已用 `src/data/safeOverride.ts` 换成干净且贴合释义的新图。
 
 `public/word-images/`（2644 张原图，1.5 GB）是早期高清版，已被 512 版取代，不入库。
 

@@ -19,8 +19,32 @@
   animation: pageEnter 0.2s ease-out;
 }
 
+/* 长单词不再按固定字号硬撑出卡片：随屏幕宽度缩放，优先整词单行放下 */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.word-headline {
+  font-size: clamp(1.4rem, 7.5vw, 2.25rem);
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  letter-spacing: -0.01em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
     animation: none;
+  }
+}
+
+/* 桌面浏览器保持和手机完全一致的版式：不加外框、不加桌面背景、不做缩放 */
+@media (min-width: 768px) {
+  html,
+  body {
+    min-height: 100%;
+    background: var(--background);
   }
 }

@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, ChevronRight, SpellCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Search, ChevronRight, SpellCheck, CheckCircle2, Layers } from 'lucide-react';
 import { BOOKS, BOOK_CATEGORIES } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
 import { getCurrentBookId, setCurrentBookId } from '@/data/currentBook';
 import { useWordStore } from '@/hooks/useWordStore';
 import { toast } from 'sonner';
@@ -9,6 +11,7 @@ import { toast } from 'sonner';
 export default function BooksPage() {
   const navigate = useNavigate();
   const { getBookStats } = useWordStore();
+  const jpLevel = getJPLevel(useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel));
   const [currentBookId, setCurrentBookIdState] = useState<string>(() => getCurrentBookId());
   const [activeCat, setActiveCat] = useState<string>(() => {
     const current = BOOKS.find((b) => b.id === getCurrentBookId());
@@ -84,6 +87,7 @@ export default function BooksPage() {
             const stats = getBookStats(book.id);
             const pct = stats.total > 0 ? Math.round((stats.passed / stats.total) * 100) : 0;
             const isCurrent = book.id === currentBookId;
+            const isJapanese = book.id === JP_BOOK_ID;
             return (
               <div
                 key={book.id}
@@ -109,7 +113,9 @@ export default function BooksPage() {
                       )}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {book.wordCount} 词 · 已学 {pct}%
+                      {isJapanese
+                        ? `入门 + N5—N1 · 当前 ${jpLevel.short} · 已学 ${pct}%`
+                        : `${book.wordCount} 词 · 已学 ${pct}%`}
                     </p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
@@ -121,17 +127,27 @@ export default function BooksPage() {
                   >
                     开始学习
                   </button>
-                  <button
-                    onClick={() => {
-                      setCurrentBookId(book.id);
-                      setCurrentBookIdState(book.id);
-                      navigate(`/spelling/${book.id}`);
-                    }}
-                    className="flex-1 py-1.5 rounded-lg bg-primary/10 text-xs text-primary font-medium flex items-center justify-center gap-1 hover-elevate active-elevate-2"
-                  >
-                    <SpellCheck className="w-3 h-3" />
-                    拼写测试
-                  </button>
+                  {isJapanese ? (
+                    <button
+                      onClick={() => openBook(book.id)}
+                      className="flex-1 py-1.5 rounded-lg bg-primary/10 text-xs text-primary font-medium flex items-center justify-center gap-1 hover-elevate active-elevate-2"
+                    >
+                      <Layers className="w-3 h-3" />
+                      选择级别
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        setCurrentBookId(book.id);
+                        setCurrentBookIdState(book.id);
+                        navigate(`/spelling/${book.id}`);
+                      }}
+                      className="flex-1 py-1.5 rounded-lg bg-primary/10 text-xs text-primary font-medium flex items-center justify-center gap-1 hover-elevate active-elevate-2"
+                    >
+                      <SpellCheck className="w-3 h-3" />
+                      拼写测试
+                    </button>
+                  )}
                 </div>
               </div>
             );

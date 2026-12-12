@@ -1,7 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, Trophy, RotateCcw, Volume2 } from 'lucide-react';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
 import type { IWord } from '@/data/wordPool';
 import { useWordStore } from '@/hooks/useWordStore';
 import ReviewCountSheet from '@/components/ReviewCountSheet';
@@ -59,18 +61,24 @@ export default function LearnPage() {
   const { getWordsByBook, getTodayStats, passWord, gradeWord, setReviewCount } = useWordStore();
 
   const book = BOOKS.find((b) => b.id === bookId);
+  const isJapanese = book?.id === JP_BOOK_ID;
+  const jpLevel = getJPLevel(useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel));
 
   const remainingGoal = Math.max(0, getDailyGoal() - getTodayStats().learned);
   const savedSession = useRef<LearnSession | null>(readLearnSession(bookId)).current;
+  const restoredSession = useRef<{ queue: IWord[]; index: number } | null>(null);
   const [queue, setQueue] = useState<IWord[]>(() => {
     if (savedSession) {
       const byId = new Map(getWordsByBook(bookId).map((w) => [w.id, w]));
       const restored = savedSession.ids.map((id) => byId.get(id)).filter((w): w is IWord => Boolean(w));
-      if (restored.length > 0) return restored;
+      if (restored.length > 0) {
+        restoredSession.current = { queue: restored, index: savedSession.index };
+        return restored;
+      }
     }
     return buildSessionQueue(getWordsByBook(bookId), remainingGoal);
   });
-  const [index, setIndex] = useState(() => savedSession?.index ?? 0);
+  const [index, setIndex] = useState(() => restoredSession.current?.index ?? 0);
   const [showMeaning, setShowMeaning] = useState(() => savedSession?.showMeaning ?? false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -148,7 +156,14 @@ export default function LearnPage() {
 
   const handlePronounce = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (current && !speakWord(current.word)) {
+    if (
+      current &&
+      !speakWord(
+        current.word,
+        1,
+        current.bookId === 'japanese' ? { lang: 'ja', reading: current.phonetic } : undefined,
+      )
+    ) {
       toast.info('当前设备不支持语音朗读，可换用系统浏览器打开');
     }
   };
@@ -243,6 +258,7 @@ export default function LearnPage() {
           <ArrowLeft className="w-5 h-5 text-foreground" />
         </button>
         <span className="text-sm text-muted-foreground">
+          {isJapanese && <span className="mr-1 text-xs">{jpLevel.short} ·</span>}
           {index + 1} / {queue.length}
         </span>
         <div className="w-9" />
@@ -274,7 +290,7 @@ export default function LearnPage() {
         >
           {/* 单词区域（点击进入详情页） */}
           <div className="text-center mt-4" onClick={handleWordTap}>
-            <h2 className="text-4xl font-bold text-foreground hover:text-primary transition-colors cursor-pointer">
+            <h2 className="word-headline font-bold text-foreground hover:text-primary transition-colors cursor-pointer">
               {current.word}
             </h2>
             <div className="flex items-center justify-center gap-2 mt-2">

@@ -125,7 +125,7 @@ export default function ExternalWordPage() {
 
       <div className="flex-1 px-5 py-4 overflow-y-auto">
         <div className="bg-card rounded-2xl border border-border p-6 text-center">
-          <h1 className="text-4xl font-bold text-foreground break-all">{displayWord}</h1>
+          <h1 className="word-headline font-bold text-foreground">{displayWord}</h1>
           {(phonetic || translation) && (
             <div className="flex items-center justify-center gap-2 mt-3">
               {phonetic && <span className="text-muted-foreground text-sm">{phonetic}</span>}

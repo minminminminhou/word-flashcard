@@ -1,6 +1,10 @@
+import { useSyncExternalStore } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Play, Layers, Clock, ListOrdered, CheckCircle2, Star, AlertCircle, ListChecks, SpellCheck } from 'lucide-react';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID, getJPLevel } from '@/data/japanese';
+import { getJapaneseLevel, subscribeJapaneseLevel } from '@/data/japaneseLevel';
+import JapaneseLevelBar from '@/components/JapaneseLevelBar';
 import { setCurrentBookId } from '@/data/currentBook';
 import { useWordStore } from '@/hooks/useWordStore';
 import { toast } from 'sonner';
@@ -9,8 +13,11 @@ export default function BookPage() {
   const { bookId = '' } = useParams();
   const navigate = useNavigate();
   const { getBookStats, getActiveReviewCounts } = useWordStore();
+  const jpLevelId = useSyncExternalStore(subscribeJapaneseLevel, getJapaneseLevel, getJapaneseLevel);
+  const jpLevel = getJPLevel(jpLevelId);
 
   const book = BOOKS.find((b) => b.id === bookId);
+  const isJapanese = book?.id === JP_BOOK_ID;
   const stats = getBookStats(bookId);
   const activeCounts = getActiveReviewCounts(bookId);
 
@@ -82,7 +89,10 @@ export default function BookPage() {
         <button onClick={() => navigate('/books', { replace: true })} className="p-2 -ml-2 hover-elevate rounded-lg">
           <ArrowLeft className="w-5 h-5 text-foreground" />
         </button>
-        <h1 className="font-semibold text-base">{book.name}</h1>
+        <h1 className="font-semibold text-base">
+          {book.name}
+          {isJapanese && <span className="ml-1 text-xs font-normal text-muted-foreground">· {jpLevel.short}</span>}
+        </h1>
         <button
           onClick={() => navigate(`/learn/${bookId}`)}
           className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-white hover-elevate active-elevate-2"
@@ -97,7 +107,7 @@ export default function BookPage() {
       <div className="px-4">
         <div className="rounded-2xl p-5 text-white" style={{ backgroundColor: book.color }}>
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm opacity-90">学习进度</span>
+            <span className="text-sm opacity-90">{isJapanese ? `${jpLevel.name} 进度` : '学习进度'}</span>
             <span className="text-2xl font-bold">{pct}%</span>
           </div>
           <div className="h-2 bg-white/25 rounded-full overflow-hidden">
@@ -111,22 +121,53 @@ export default function BookPage() {
         </div>
       </div>
 
-      <div className="px-4 mt-3 grid grid-cols-2 gap-2">
-        <button
-          onClick={() => navigate(`/quiz/${bookId}`)}
-          className="bg-card rounded-xl border border-border p-3.5 flex items-center gap-2 hover-elevate active-elevate-2"
-        >
-          <ListChecks className="w-5 h-5 text-primary" />
-          <span className="text-sm font-medium text-foreground">选择题测试</span>
-        </button>
-        <button
-          onClick={() => navigate(`/spelling/${bookId}`)}
-          className="bg-card rounded-xl border border-border p-3.5 flex items-center gap-2 hover-elevate active-elevate-2"
-        >
-          <SpellCheck className="w-5 h-5 text-accent" />
-          <span className="text-sm font-medium text-foreground">拼写测试</span>
-        </button>
-      </div>
+      {isJapanese && (
+        <div className="px-4 mt-3">
+          <div className="bg-card rounded-2xl border border-border p-4">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm font-medium text-foreground">选择要考的级别</p>
+              <span className="text-xs text-muted-foreground">{jpLevel.name}</span>
+            </div>
+            <JapaneseLevelBar showDescription />
+            <p className="mt-2 text-[11px] text-muted-foreground/70 leading-relaxed">
+              切换后首页、词表、学习和速刷都只显示这一级；日语进度按级别独立记录，不会把 N5 的「生」当成 N3 的「生」。
+            </p>
+          </div>
+        </div>
+      )}
+
+      {isJapanese ? (
+        <div className="px-4 mt-3 space-y-2">
+          <button
+            onClick={() => navigate(`/quiz/${bookId}`)}
+            className="w-full bg-card rounded-xl border border-border p-3.5 flex items-center gap-2 hover-elevate active-elevate-2"
+          >
+            <ListChecks className="w-5 h-5 text-primary" />
+            <span className="text-sm font-medium text-foreground">选择题测试</span>
+            <span className="ml-auto text-xs text-muted-foreground">当前 {jpLevel.short}</span>
+          </button>
+          <p className="px-1 text-[11px] text-muted-foreground/70">
+            日语不考拼写，只保留选择题；入门篇的假名也会按假名→中文出选择题。
+          </p>
+        </div>
+      ) : (
+        <div className="px-4 mt-3 grid grid-cols-2 gap-2">
+          <button
+            onClick={() => navigate(`/quiz/${bookId}`)}
+            className="bg-card rounded-xl border border-border p-3.5 flex items-center gap-2 hover-elevate active-elevate-2"
+          >
+            <ListChecks className="w-5 h-5 text-primary" />
+            <span className="text-sm font-medium text-foreground">选择题测试</span>
+          </button>
+          <button
+            onClick={() => navigate(`/spelling/${bookId}`)}
+            className="bg-card rounded-xl border border-border p-3.5 flex items-center gap-2 hover-elevate active-elevate-2"
+          >
+            <SpellCheck className="w-5 h-5 text-accent" />
+            <span className="text-sm font-medium text-foreground">拼写测试</span>
+          </button>
+        </div>
+      )}
 
       {/* 三大分类入口 */}
       <div className="px-4 mt-4 space-y-3">
@@ -179,6 +220,12 @@ export default function BookPage() {
           设为默认词书
         </button>
       </div>
+
+      {isJapanese && (
+        <p className="px-8 mt-5 pb-10 text-[10px] text-muted-foreground/50 leading-relaxed text-center">
+          日语词库来源：5mdld/anki-jlpt-decks（egg rolls JLPT10k），CC BY-NC 4.0；仅供个人学习，非商业分发。
+        </p>
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, X, RefreshCw, Volume2, Eye, EyeOff, Trophy } from 'lucide-react';
 import { BOOKS } from '@/data/books';
+import { JP_BOOK_ID } from '@/data/japanese';
 import { setCurrentBookId } from '@/data/currentBook';
 import { useWordStore } from '@/hooks/useWordStore';
 import { speakWord } from '@/lib/speak';
@@ -110,6 +111,33 @@ export default function SpellingTestPage() {
     }
   };
 
+  // 日语不考拼写：直接引导回词书，避免从旧链接或手动输入路由进入
+  if (book?.id === JP_BOOK_ID) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background px-5 pt-12 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-2 mb-6">
+          <button onClick={() => navigate(`/book/${JP_BOOK_ID}`, { replace: true })} className="p-2 -ml-2 rounded-lg hover-elevate">
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <span className="font-semibold">拼写测试</span>
+        </div>
+        <div className="bg-card border border-border rounded-2xl p-6 text-center">
+          <Trophy className="w-10 h-10 text-primary mx-auto mb-3" />
+          <p className="text-base font-semibold text-foreground">日语不提供拼写测试</p>
+          <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+            日语输入法不统一，硬考拼写容易把「假名」和「汉字」混在一起。日语词书只保留选择题，按当前级别出题。
+          </p>
+        </div>
+        <button
+          onClick={() => navigate(`/quiz/${JP_BOOK_ID}`, { replace: true })}
+          className="w-full mt-4 py-3.5 rounded-xl bg-primary text-white font-medium"
+        >
+          去做日语选择题
+        </button>
+      </div>
+    );
+  }
+
   // 开始页面
   if (!started) {
     // 未选择词书时显示词书选择
@@ -136,7 +164,7 @@ export default function SpellingTestPage() {
             </div>
 
             <div className="space-y-2">
-              {BOOKS.map((b) => {
+              {BOOKS.filter((b) => b.id !== JP_BOOK_ID).map((b) => {
                 const stats = getBookStats(b.id);
                 return (
                   <button
